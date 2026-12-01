@@ -86,40 +86,20 @@
   .amenity-list{grid-template-columns:1fr}
 }
 
-/* swipe rows */
-.swipe{display:flex;gap:1.25rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:.25rem;padding:.25rem .25rem 1rem;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;outline:none}
-.swipe::-webkit-scrollbar{display:none}
-.swipe-card{flex:0 0 min(86vw,400px);scroll-snap-align:start}
-.airbnb-swipe .airbnb-card{flex:0 0 min(84vw,300px);max-width:none;display:flex}
-.swipe-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem}
-.swipe-nav{display:flex;align-items:center;gap:.5rem}
-.swipe-nav-center{justify-content:center;margin:0 0 1.25rem}
-.swipe-btn{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(246,241,231,.45);color:#fff;background:transparent;display:inline-flex;align-items:center;justify-content:center;transition:background .35s,border-color .35s,opacity .35s}
+/* per-room photo swipe */
+.room-gallery{display:block}
+.gal-swipe{display:flex;gap:.5rem;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:var(--r-m);scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;outline:none}
+.gal-swipe::-webkit-scrollbar{display:none}
+.gal-slide{flex:0 0 100%;margin:0;aspect-ratio:4/3;overflow:hidden;border-radius:var(--r-m);scroll-snap-align:start;background:var(--c-green-800)}
+.gal-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.gal-ctrl{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-top:.75rem}
+.swipe-btn{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(246,241,231,.45);color:#fff;background:transparent;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .35s,border-color .35s,opacity .35s}
 .swipe-btn:hover{background:rgba(255,255,255,.1);border-color:#fff}
 .swipe-btn[disabled]{opacity:.3;cursor:default}
-.swipe-hint{font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-faint);display:inline-flex;align-items:center;gap:.4rem;margin-right:.5rem}
-.swipe-dots{display:flex;gap:.4rem;justify-content:center;margin-top:.25rem}
+.swipe-dots{display:flex;gap:.4rem;flex:1;justify-content:center}
 .swipe-dot{width:6px;height:6px;border-radius:3px;background:rgba(246,241,231,.3);transition:width .4s,background .4s}
 .swipe-dot.on{width:20px;background:#fff}
-/* room card */
-.rs-card{background:rgba(26,61,36,.3);border:1px solid var(--border);border-radius:var(--r-m);overflow:hidden;display:flex;flex-direction:column;transition:border-color .5s}
-.rs-card:target,.rs-card:hover{border-color:rgba(246,241,231,.5)}
-.rs-img{position:relative;aspect-ratio:4/3;overflow:hidden}
-.rs-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
-.rs-card:hover .rs-img img{transform:scale(1.03)}
-.rs-img .room-tag{position:absolute;top:.75rem;left:.75rem}
-.rs-body{padding:1.25rem 1.3rem 1.4rem;display:flex;flex-direction:column;flex:1;gap:.8rem}
-.rs-name{font-family:var(--ff-serif);font-size:var(--step-3);font-weight:700;color:#fff;line-height:1.1}
-.rs-desc{font-size:var(--step--1);color:var(--text-muted);line-height:1.65}
-.rs-card .amenity-list{display:grid;grid-template-columns:1fr 1fr;gap:.45rem .75rem;margin:0}
-.rs-card .amenity-item{display:flex;align-items:center;gap:.45rem;font-size:.78rem;color:var(--text-muted)}
-.rs-card .amenity-item svg{width:15px;height:15px}
-.rs-foot{margin-top:auto;border-top:1px solid rgba(246,241,231,.08);padding-top:.9rem;display:flex;flex-direction:column;gap:.8rem}
-.rs-rate{font-family:var(--ff-serif);font-size:var(--step-2);font-weight:700;color:#fff;line-height:1.2}
-.rs-rate span{font-size:var(--step--1);color:var(--text-muted);font-weight:400}
-.rs-note{font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint);margin-top:.2rem}
-.rs-actions{display:flex;gap:.6rem;flex-wrap:wrap}
-@media(max-width:560px){.swipe-head .swipe-nav{display:none}}
+.gal-count{font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.12em;color:var(--text-faint);min-width:3ch;text-align:right}
 </style></head><body><a href="#main" class="sr-only">Skip to main content</a>
 <div id="prog" aria-hidden="true"></div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -170,91 +150,134 @@
   <div class="page-hero-content">
     <p class="page-eyebrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Accommodation</p>
     <h1 class="page-title">Find your perfect room.</h1>
-    <p class="page-sub">Four garden rooms and five furnished apartments. Swipe through, pick your space and book direct for the best rate.</p>
+    <p class="page-sub">Four room types. Every one with a private en-suite, bedroom lock, and direct garden access. Book direct for the best rate.</p>
   </div>
 </section>
 <div class="mq-wrap" role="region" aria-label="Room amenities"><div class="mq-track"><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></span><span>Free Wi-Fi</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></span><span>Hot showers</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span><span>Flat-screen TV</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><path d="M12 6c0 5 4 7 4 7"/></svg></span><span>Garden views</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><span>Private door lock</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg></span><span>Work desk</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></span><span>Kitchen in Executive suites</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><span>Daily housekeeping</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span><span>Secure parking</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="M21 2l-9.6 9.6"/><path d="M15.5 7.5l3 3L22 7l-3-3"/></svg></span><span>Car rental on request</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></span><span>Free Wi-Fi</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></span><span>Hot showers</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span><span>Flat-screen TV</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><path d="M12 6c0 5 4 7 4 7"/></svg></span><span>Garden views</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><span>Private door lock</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg></span><span>Work desk</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></span><span>Kitchen in Executive suites</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><span>Daily housekeeping</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span><span>Secure parking</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="M21 2l-9.6 9.6"/><path d="M15.5 7.5l3 3L22 7l-3-3"/></svg></span><span>Car rental on request</span></div><div class="mq-dot"></div></div></div>
 
-<!-- ROOMS: swipe row -->
-<section class="sec" id="rooms" aria-labelledby="rooms-h">
-  <div class="max">
-    <div class="swipe-head rv">
-      <div>
-        <p class="lbl">Rooms</p>
-        <h2 class="sec-title" id="rooms-h">Choose your room.</h2>
-        <p class="sec-sub">Four room types, each opening onto the gardens. Swipe through and book direct for the best rate.</p>
-      </div>
-      <div class="swipe-nav" aria-hidden="false">
-        <span class="swipe-hint">Swipe <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-        <button class="swipe-btn" type="button" data-swipe-prev="roomSwipe" aria-label="Previous room"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
-        <button class="swipe-btn" type="button" data-swipe-next="roomSwipe" aria-label="Next room"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
-      </div>
+<div class="room-full" id="room-1" aria-labelledby="room-name-1">
+  <div class="room-gallery rv-l">
+    <div class="gal-swipe" id="gal-1" tabindex="0" aria-label="Standard Room photos, swipe horizontally">
+      <figure class="gal-slide"><img src="images/bedroom.webp" alt="Standard Room bed and bedside lighting" width="900" height="675" loading="lazy"></figure>
+      <figure class="gal-slide"><img src="images/real-bedroom.webp" alt="Standard Room, second view" width="190" height="175" loading="lazy"></figure>
+      <figure class="gal-slide"><img src="images/real-verandah.webp" alt="Verandah with potted flowers outside the room" width="155" height="165" loading="lazy"></figure>
     </div>
-    <div class="swipe rv" id="roomSwipe" tabindex="0" aria-label="Room types, swipe horizontally">
-      <article class="swipe-card rs-card" id="room-1" aria-labelledby="room-name-1">
-        <div class="rs-img"><img src="images/bedroom.webp" alt="Standard Room at Friends Countryside Hotel" width="900" height="675" loading="lazy"><span class="room-tag">Best Value</span></div>
-        <div class="rs-body">
-          <h3 class="rs-name" id="room-name-1">Standard Room</h3>
-          <p class="rs-desc">Cozy and affordable, with flower-lined views that bring peace and simplicity. Wake up to the gentle beauty of nature right at your doorstep with fresh countryside air, en-suite bathroom, hot showers, and quality bedding.</p>
-          <div class="amenity-list"><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M6 12V5a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v1"/><line x1="7" y1="19" x2="7" y2="21"/><line x1="17" y1="19" x2="17" y2="21"/></svg><span>En-Suite Bathroom</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg><span>Free WiFi</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-6 0-12 3-14 9 3-1 6-1 8 1-3 1-5 3-6 6 6-1 11-6 12-16z"/><path d="M4 20c2-4 5-7 9-9"/></svg><span>Garden View</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg><span>Hot Shower</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg><span>Daily Housekeeping</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Private Door Lock</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h6"/><path d="M10 2v3l-2 3v12a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V8l-2-3V2"/></svg><span>Bottled Water</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span>Smart TV</span></div></div>
-          <div class="rs-foot">
-            <div><p class="rs-rate">Ksh 1,000 – 1,500</p><p class="rs-note">Single Occupancy · Per Night</p></div>
-            <div class="rs-actions">
-              <button class="btn btn-primary btn-sm" onclick="FCHBooking.open('Standard Room')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Book this room</button>
-              <a class="btn btn-wa btn-sm" href="https://wa.me/254708036877?text=Hello!%20I'd%20like%20to%20book%20the%20Standard%20Room." target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> WhatsApp</a>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="swipe-card rs-card" id="room-2" aria-labelledby="room-name-2">
-        <div class="rs-img"><img src="images/living.webp" alt="Deluxe Room at Friends Countryside Hotel" width="720" height="957" loading="lazy"></div>
-        <div class="rs-body">
-          <h3 class="rs-name" id="room-name-2">Deluxe Room</h3>
-          <p class="rs-desc">Extra space, opening directly to vibrant gardens filled with colorful blossoms and lush greenery. Upgraded furnishings, dedicated workspace with desk, and comfortable countryside ambiance for business or leisure.</p>
-          <div class="amenity-list"><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M6 12V5a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v1"/><line x1="7" y1="19" x2="7" y2="21"/><line x1="17" y1="19" x2="17" y2="21"/></svg><span>En-Suite Bathroom</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg><span>Free WiFi</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/></svg><span>Work Desk</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/><path d="M3 11h18v6H3z"/><line x1="5" y1="17" x2="5" y2="20"/><line x1="19" y1="17" x2="19" y2="20"/></svg><span>Lounge Chair</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg><span>Hot Shower</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg><span>Daily Housekeeping</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Private Door Lock</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span>Smart TV</span></div></div>
-          <div class="rs-foot">
-            <div><p class="rs-rate">Ksh 2,000 – 2,500</p><p class="rs-note">Single Occupancy · Per Night</p></div>
-            <div class="rs-actions">
-              <button class="btn btn-primary btn-sm" onclick="FCHBooking.open('Deluxe Room')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Book this room</button>
-              <a class="btn btn-wa btn-sm" href="https://wa.me/254708036877?text=Hello!%20I'd%20like%20to%20book%20the%20Deluxe%20Room." target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> WhatsApp</a>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="swipe-card rs-card" id="room-3" aria-labelledby="room-name-3">
-        <div class="rs-img"><img src="images/living2.webp" alt="Executive Suite at Friends Countryside Hotel" width="720" height="957" loading="lazy"><span class="room-tag">Most Popular</span></div>
-        <div class="rs-body">
-          <h3 class="rs-name" id="room-name-3">Executive Suite</h3>
-          <p class="rs-desc">Premium luxury with serene countryside panoramas, plus kitchen facilities and items for your complete comfort and independence. Includes a separate sitting area, premium bedding, and panoramic garden views.</p>
-          <div class="amenity-list"><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M6 12V5a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v1"/><line x1="7" y1="19" x2="7" y2="21"/><line x1="17" y1="19" x2="17" y2="21"/></svg><span>En-Suite Bathroom</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/><path d="M3 11h18v6H3z"/><line x1="5" y1="17" x2="5" y2="20"/><line x1="19" y1="17" x2="19" y2="20"/></svg><span>Separate Sitting Area</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg><span>Free WiFi</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg><span>Premium Linen</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3z"/><path d="M21 15v7"/></svg><span>Kitchen Access</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span>Priority Room Service</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg><span>Daily Housekeeping</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span>Smart TV</span></div></div>
-          <div class="rs-foot">
-            <div><p class="rs-rate">Ksh 3,000 – 3,500 <span style="font-size:var(--step--1);color:var(--text-muted);font-weight:normal">(Single) · Ksh 3,800 (Double)</span></p><p class="rs-note">Kitchen Facilities Included · Per Night</p></div>
-            <div class="rs-actions">
-              <button class="btn btn-primary btn-sm" onclick="FCHBooking.open('Executive Suite')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Book this room</button>
-              <a class="btn btn-wa btn-sm" href="https://wa.me/254708036877?text=Hello!%20I'd%20like%20to%20book%20the%20Executive%20Suite." target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> WhatsApp</a>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="swipe-card rs-card" id="room-4" aria-labelledby="room-name-4">
-        <div class="rs-img"><img src="images/real-room-bed.webp" alt="Family Room at Friends Countryside Hotel" width="400" height="350" loading="lazy"></div>
-        <div class="rs-body">
-          <h3 class="rs-name" id="room-name-4">Family Room</h3>
-          <p class="rs-desc">Two beds, extra floor space, and direct garden access. Thoughtful details for travelling families. Children under 13 stay completely free. Enough room for everyone to be comfortable without feeling cramped.</p>
-          <div class="amenity-list"><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M6 12V5a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v1"/><line x1="7" y1="19" x2="7" y2="21"/><line x1="17" y1="19" x2="17" y2="21"/></svg><span>En-Suite Bathroom</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg><span>Two Large Beds</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg><span>Free WiFi</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-6 0-12 3-14 9 3-1 6-1 8 1-3 1-5 3-6 6 6-1 11-6 12-16z"/><path d="M4 20c2-4 5-7 9-9"/></svg><span>Direct Garden Access</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg><span>Kids Under 13 Free</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg><span>Hot Shower</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg><span>Daily Housekeeping</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span>Smart TV</span></div></div>
-          <div class="rs-foot">
-            <div><p class="rs-rate">Ksh 3,800</p><p class="rs-note">Double / Family · Children Under 13 Free</p></div>
-            <div class="rs-actions">
-              <button class="btn btn-primary btn-sm" onclick="FCHBooking.open('Family Room')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Book this room</button>
-              <a class="btn btn-wa btn-sm" href="https://wa.me/254708036877?text=Hello!%20I'd%20like%20to%20book%20the%20Family%20Room." target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> WhatsApp</a>
-            </div>
-          </div>
-        </div>
-      </article>
+    <div class="gal-ctrl">
+      <button class="swipe-btn" type="button" data-gal-prev="gal-1" aria-label="Previous photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <div class="swipe-dots" data-gal-dots="gal-1" aria-hidden="true"></div>
+      <span class="gal-count" data-gal-count="gal-1">1 / 3</span>
+      <button class="swipe-btn" type="button" data-gal-next="gal-1" aria-label="Next photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
     </div>
-    <div class="swipe-dots" data-dots-for="roomSwipe" aria-hidden="true"></div>
   </div>
-</section>
+  <div class="room-info rv d1" style="padding-top:1rem">
+    <span class="room-tag" style="position:static;display:inline-block;margin-bottom:.75rem">Best Value</span>
+    <h2 class="room-info-name" id="room-name-1">Standard Room</h2>
+    <p class="room-info-desc">Cozy and affordable, with flower-lined views that bring peace and simplicity. Wake up to the gentle beauty of nature right at your doorstep with fresh countryside air, en-suite bathroom, hot showers, and quality bedding.</p>
+    <div class="amenity-list"><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M6 12V5a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v1"/><line x1="7" y1="19" x2="7" y2="21"/><line x1="17" y1="19" x2="17" y2="21"/></svg><span>En-Suite Bathroom</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg><span>Free WiFi</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-6 0-12 3-14 9 3-1 6-1 8 1-3 1-5 3-6 6 6-1 11-6 12-16z"/><path d="M4 20c2-4 5-7 9-9"/></svg><span>Garden View</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg><span>Hot Shower</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg><span>Daily Housekeeping</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Private Door Lock</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h6"/><path d="M10 2v3l-2 3v12a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V8l-2-3V2"/></svg><span>Bottled Water</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span>Smart TV</span></div></div>
+    <div class="room-cta-wrap">
+      <div>
+        <p class="room-cta-rate">Ksh 1,000 – 1,500</p>
+        <span style="font-family:var(--ff-mono);font-size:var(--step--1);letter-spacing:.08em;color:var(--text-muted);text-transform:uppercase">Single Occupancy · Per Night</span>
+      </div>
+      <div class="room-cta-btns">
+        <button class="btn btn-lime" onclick="FCHBooking.open('Standard Room')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Book This Room</button>
+        <a class="btn btn-wa" href="https://wa.me/254708036877?text=Hello!%20I'd%20like%20to%20book%20the%20Standard%20Room." target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="room-full" id="room-2" aria-labelledby="room-name-2">
+  <div class="room-gallery rv-r">
+    <div class="gal-swipe" id="gal-2" tabindex="0" aria-label="Deluxe Room photos, swipe horizontally">
+      <figure class="gal-slide"><img src="images/living.webp" alt="Deluxe Room with lounge seating" width="720" height="957" loading="lazy"></figure>
+      <figure class="gal-slide"><img src="images/real-living-tv.webp" alt="Deluxe Room sitting corner with TV" width="155" height="165" loading="lazy"></figure>
+      <figure class="gal-slide"><img src="images/garden.webp" alt="The gardens the Deluxe Rooms open onto" width="900" height="1196" loading="lazy"></figure>
+    </div>
+    <div class="gal-ctrl">
+      <button class="swipe-btn" type="button" data-gal-prev="gal-2" aria-label="Previous photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <div class="swipe-dots" data-gal-dots="gal-2" aria-hidden="true"></div>
+      <span class="gal-count" data-gal-count="gal-2">1 / 3</span>
+      <button class="swipe-btn" type="button" data-gal-next="gal-2" aria-label="Next photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+    </div>
+  </div>
+  <div class="room-info rv d2" style="padding-top:1rem">
+    
+    <h2 class="room-info-name" id="room-name-2">Deluxe Room</h2>
+    <p class="room-info-desc">Extra space, opening directly to vibrant gardens filled with colorful blossoms and lush greenery. Upgraded furnishings, dedicated workspace with desk, and comfortable countryside ambiance for business or leisure.</p>
+    <div class="amenity-list"><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M6 12V5a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v1"/><line x1="7" y1="19" x2="7" y2="21"/><line x1="17" y1="19" x2="17" y2="21"/></svg><span>En-Suite Bathroom</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg><span>Free WiFi</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/></svg><span>Work Desk</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/><path d="M3 11h18v6H3z"/><line x1="5" y1="17" x2="5" y2="20"/><line x1="19" y1="17" x2="19" y2="20"/></svg><span>Lounge Chair</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg><span>Hot Shower</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg><span>Daily Housekeeping</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Private Door Lock</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span>Smart TV</span></div></div>
+    <div class="room-cta-wrap">
+      <div>
+        <p class="room-cta-rate">Ksh 2,000 – 2,500</p>
+        <span style="font-family:var(--ff-mono);font-size:var(--step--1);letter-spacing:.08em;color:var(--text-muted);text-transform:uppercase">Single Occupancy · Per Night</span>
+      </div>
+      <div class="room-cta-btns">
+        <button class="btn btn-lime" onclick="FCHBooking.open('Deluxe Room')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Book This Room</button>
+        <a class="btn btn-wa" href="https://wa.me/254708036877?text=Hello!%20I'd%20like%20to%20book%20the%20Deluxe%20Room." target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="room-full" id="room-3" aria-labelledby="room-name-3">
+  <div class="room-gallery rv-l">
+    <div class="gal-swipe" id="gal-3" tabindex="0" aria-label="Executive Suite photos, swipe horizontally">
+      <figure class="gal-slide"><img src="images/living2.webp" alt="Executive Suite sitting area" width="720" height="957" loading="lazy"></figure>
+      <figure class="gal-slide"><img src="images/real-cottages.webp" alt="The suites seen from the gardens" width="195" height="175" loading="lazy"></figure>
+      <figure class="gal-slide"><img src="images/ext2.webp" alt="Suite exterior surrounded by gardens" width="900" height="1196" loading="lazy"></figure>
+    </div>
+    <div class="gal-ctrl">
+      <button class="swipe-btn" type="button" data-gal-prev="gal-3" aria-label="Previous photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <div class="swipe-dots" data-gal-dots="gal-3" aria-hidden="true"></div>
+      <span class="gal-count" data-gal-count="gal-3">1 / 3</span>
+      <button class="swipe-btn" type="button" data-gal-next="gal-3" aria-label="Next photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+    </div>
+  </div>
+  <div class="room-info rv d3" style="padding-top:1rem">
+    <span class="room-tag" style="position:static;display:inline-block;margin-bottom:.75rem">Most Popular</span>
+    <h2 class="room-info-name" id="room-name-3">Executive Suite</h2>
+    <p class="room-info-desc">Premium luxury with serene countryside panoramas, plus kitchen facilities and items for your complete comfort and independence. Includes a separate sitting area, premium bedding, and panoramic garden views.</p>
+    <div class="amenity-list"><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M6 12V5a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v1"/><line x1="7" y1="19" x2="7" y2="21"/><line x1="17" y1="19" x2="17" y2="21"/></svg><span>En-Suite Bathroom</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/><path d="M3 11h18v6H3z"/><line x1="5" y1="17" x2="5" y2="20"/><line x1="19" y1="17" x2="19" y2="20"/></svg><span>Separate Sitting Area</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg><span>Free WiFi</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg><span>Premium Linen</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3z"/><path d="M21 15v7"/></svg><span>Kitchen Access</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span>Priority Room Service</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg><span>Daily Housekeeping</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span>Smart TV</span></div></div>
+    <div class="room-cta-wrap">
+      <div>
+        <p class="room-cta-rate">Ksh 3,000 – 3,500 <span style="font-size:var(--step--1);color:var(--text-muted);font-weight:normal">(Single) · Ksh 3,800 (Double)</span></p>
+        <span style="font-family:var(--ff-mono);font-size:var(--step--1);letter-spacing:.08em;color:var(--text-muted);text-transform:uppercase">Kitchen Facilities Included · Per Night</span>
+      </div>
+      <div class="room-cta-btns">
+        <button class="btn btn-lime" onclick="FCHBooking.open('Executive Suite')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Book This Room</button>
+        <a class="btn btn-wa" href="https://wa.me/254708036877?text=Hello!%20I'd%20like%20to%20book%20the%20Executive%20Suite." target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="room-full" id="room-4" aria-labelledby="room-name-4">
+  <div class="room-gallery rv-r">
+    <div class="gal-swipe" id="gal-4" tabindex="0" aria-label="Family Room photos, swipe horizontally">
+      <figure class="gal-slide"><img src="images/real-room-bed.webp" alt="Family Room beds" width="155" height="165" loading="lazy"></figure>
+      <figure class="gal-slide"><img src="images/real-gazebo-lawn.webp" alt="Lawn and gazebo beside the rooms" width="160" height="165" loading="lazy"></figure>
+    </div>
+    <div class="gal-ctrl">
+      <button class="swipe-btn" type="button" data-gal-prev="gal-4" aria-label="Previous photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <div class="swipe-dots" data-gal-dots="gal-4" aria-hidden="true"></div>
+      <span class="gal-count" data-gal-count="gal-4">1 / 2</span>
+      <button class="swipe-btn" type="button" data-gal-next="gal-4" aria-label="Next photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+    </div>
+  </div>
+  <div class="room-info rv d4" style="padding-top:1rem">
+    
+    <h2 class="room-info-name" id="room-name-4">Family Room</h2>
+    <p class="room-info-desc">Two beds, extra floor space, and direct garden access. Thoughtful details for travelling families. Children under 13 stay completely free. Enough room for everyone to be comfortable without feeling cramped.</p>
+    <div class="amenity-list"><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M6 12V5a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v1"/><line x1="7" y1="19" x2="7" y2="21"/><line x1="17" y1="19" x2="17" y2="21"/></svg><span>En-Suite Bathroom</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg><span>Two Large Beds</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg><span>Free WiFi</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-6 0-12 3-14 9 3-1 6-1 8 1-3 1-5 3-6 6 6-1 11-6 12-16z"/><path d="M4 20c2-4 5-7 9-9"/></svg><span>Direct Garden Access</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg><span>Kids Under 13 Free</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg><span>Hot Shower</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg><span>Daily Housekeeping</span></div><div class="amenity-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span>Smart TV</span></div></div>
+    <div class="room-cta-wrap">
+      <div>
+        <p class="room-cta-rate">Ksh 3,800</p>
+        <span style="font-family:var(--ff-mono);font-size:var(--step--1);letter-spacing:.08em;color:var(--text-muted);text-transform:uppercase">Double / Family · Children Under 13 Free</span>
+      </div>
+      <div class="room-cta-btns">
+        <button class="btn btn-lime" onclick="FCHBooking.open('Family Room')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Book This Room</button>
+        <a class="btn btn-wa" href="https://wa.me/254708036877?text=Hello!%20I'd%20like%20to%20book%20the%20Family%20Room." target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- AIRBNBS & FURNISHED APARTMENTS (SIAYA TOWN & COUNTRYSIDE) -->
 <section class="sec" style="background:var(--bg-deep)" id="airbnbs" aria-labelledby="airbnb-h">
@@ -264,10 +287,9 @@
       <h2 style="font-family:var(--ff-serif);font-size:var(--step-5);font-weight:700;color:var(--c-ivory);margin-top:.25rem" id="airbnb-h">Airbnbs &amp; Furnished Apartments</h2>
       <p style="font-size:var(--step-0);color:var(--text-muted);max-width:58ch;margin:.75rem auto 0;line-height:1.75">Conveniently located in both <strong>Siaya Town</strong> and the peaceful <strong>Ng’iya Countryside</strong>. Fully equipped kitchens, high-speed WiFi, dedicated workspace, and 24/7 security for short and long-term stays.</p>
     </div>
-    <div class="swipe-nav swipe-nav-center rv"><span class="swipe-hint">Swipe <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><button class="swipe-btn" type="button" data-swipe-prev="aptSwipe" aria-label="Previous apartment"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button><button class="swipe-btn" type="button" data-swipe-next="aptSwipe" aria-label="Next apartment"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button></div>
 
-    <div class="swipe airbnb-swipe rv" id="aptSwipe" tabindex="0" aria-label="Furnished apartments, swipe horizontally">
-      <div class="airbnb-card swipe-card">
+    <div class="airbnb-grid rv">
+      <div class="airbnb-card">
         <span class="airbnb-pill">Studio Unit</span>
         <h3 class="airbnb-type">Studio Apartment</h3>
         <p class="airbnb-rate">Ksh 2,000</p>
@@ -285,7 +307,7 @@
         </div>
       </div>
 
-      <div class="airbnb-card swipe-card" style="border-color:var(--accent);background:rgba(246,241,231,.05)">
+      <div class="airbnb-card" style="border-color:var(--accent);background:rgba(246,241,231,.05)">
         <span class="airbnb-pill">Most Popular</span>
         <h3 class="airbnb-type">1-Bedroom Flat</h3>
         <p class="airbnb-rate">Ksh 3,000</p>
@@ -303,7 +325,7 @@
         </div>
       </div>
 
-      <div class="airbnb-card swipe-card">
+      <div class="airbnb-card">
         <span class="airbnb-pill">For Families</span>
         <h3 class="airbnb-type">2-Bedroom Flat</h3>
         <p class="airbnb-rate">Ksh 4,000</p>
@@ -321,7 +343,7 @@
         </div>
       </div>
 
-      <div class="airbnb-card swipe-card">
+      <div class="airbnb-card">
         <span class="airbnb-pill">Group Stays</span>
         <h3 class="airbnb-type">3-Bedroom Flat</h3>
         <p class="airbnb-rate">Ksh 4,500</p>
@@ -339,7 +361,7 @@
         </div>
       </div>
 
-      <div class="airbnb-card swipe-card">
+      <div class="airbnb-card">
         <span class="airbnb-pill">Exclusive House</span>
         <h3 class="airbnb-type">5-Bedroom Villa</h3>
         <p class="airbnb-rate">Ksh 8,000</p>
@@ -357,7 +379,6 @@
         </div>
       </div>
     </div>
-    <div class="swipe-dots" data-dots-for="aptSwipe" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -452,26 +473,24 @@
      Drop this block in just before 
 <script>
 (function(){
-  function setup(track){
-    var id = track.id, cards = Array.prototype.slice.call(track.querySelectorAll('.swipe-card'));
-    var prev = document.querySelector('[data-swipe-prev="'+id+'"]'), next = document.querySelector('[data-swipe-next="'+id+'"]');
-    var dots = document.querySelector('[data-dots-for="'+id+'"]');
-    if (dots) dots.innerHTML = cards.map(function(){ return '<span class="swipe-dot"></span>'; }).join('');
-    function step(){ var c = cards[0]; return c ? c.getBoundingClientRect().width + 20 : 320; }
+  document.querySelectorAll('.gal-swipe').forEach(function(track){
+    var id = track.id, slides = track.querySelectorAll('.gal-slide'), n = slides.length;
+    var prev = document.querySelector('[data-gal-prev="'+id+'"]'), next = document.querySelector('[data-gal-next="'+id+'"]');
+    var dots = document.querySelector('[data-gal-dots="'+id+'"]'), count = document.querySelector('[data-gal-count="'+id+'"]');
+    if (dots) dots.innerHTML = Array.prototype.map.call(slides, function(){ return '<span class="swipe-dot"></span>'; }).join('');
+    function idx(){ return Math.min(n - 1, Math.max(0, Math.round(track.scrollLeft / track.clientWidth))); }
     function update(){
-      var max = track.scrollWidth - track.clientWidth - 2;
-      if (prev) prev.disabled = track.scrollLeft <= 2;
-      if (next) next.disabled = track.scrollLeft >= max;
-      if (dots){ var i = Math.round(track.scrollLeft / step()); Array.prototype.forEach.call(dots.children, function(d, k){ d.classList.toggle('on', k === Math.min(i, cards.length - 1)); }); }
+      var i = idx();
+      if (prev) prev.disabled = i === 0; if (next) next.disabled = i === n - 1;
+      if (dots) Array.prototype.forEach.call(dots.children, function(d, k){ d.classList.toggle('on', k === i); });
+      if (count) count.textContent = (i + 1) + ' / ' + n;
     }
-    if (prev) prev.addEventListener('click', function(){ track.scrollBy({ left: -step(), behavior: 'smooth' }); });
-    if (next) next.addEventListener('click', function(){ track.scrollBy({ left: step(), behavior: 'smooth' }); });
+    function go(i){ track.scrollTo({ left: Math.min(n - 1, Math.max(0, i)) * track.clientWidth, behavior: 'smooth' }); }
+    if (prev) prev.addEventListener('click', function(){ go(idx() - 1); });
+    if (next) next.addEventListener('click', function(){ go(idx() + 1); });
+    if (dots) Array.prototype.forEach.call(dots.children, function(d, k){ d.addEventListener('click', function(){ go(k); }); });
     track.addEventListener('scroll', update, { passive: true }); window.addEventListener('resize', update); update();
-  }
-  document.querySelectorAll('.swipe').forEach(setup);
-  // deep links such as rooms.html#room-3 land on the right card
-  function goHash(){ if (!location.hash) return; var el = document.querySelector(location.hash); if (el && el.classList.contains('swipe-card')) setTimeout(function(){ el.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'center' }); }, 150); }
-  window.addEventListener('hashchange', goHash); goHash();
+  });
 })();
 </script>
 </body> on every page.
