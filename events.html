@@ -50,7 +50,7 @@
   max-width:48ch;margin-top:.5rem;animation:fadeUp 1.2s var(--ease-out) .5s both}
 
 .events-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:1.25rem}
-.ev-card{background:rgba(26,61,36,.3);border:1px solid var(--border);
+.ev-card{display:flex;flex-direction:column;background:rgba(26,61,36,.3);border:1px solid var(--border);
   border-top:3px solid var(--c-blush);border-radius:0 0 var(--r-m) var(--r-m);
   padding:clamp(1.25rem,2.5vw,1.75rem);
   transition:transform .25s var(--ease-out),box-shadow .25s}
@@ -60,10 +60,8 @@
 .ev-name{font-family:var(--ff-serif);font-size:var(--step-3);font-weight:700;
   color:var(--c-ivory);margin-bottom:.5rem}
 .ev-desc{font-size:var(--step-0);color:var(--text-muted);line-height:1.7;margin-bottom:1.25rem}
-.ev-link{font-family:var(--ff-mono);font-size:var(--step--1);letter-spacing:.2em;
-  text-transform:uppercase;color:var(--accent);
-  display:inline-flex;align-items:center;gap:.4rem;transition:gap .2s}
-.ev-link:hover{gap:.7rem}
+.ev-link{display:inline-flex;align-items:center;gap:.5rem;padding:.6em 1.25em;border:1.5px solid rgba(246,241,231,.45);border-radius:var(--r-pill);font-size:var(--step--1);font-weight:600;color:#fff;background:transparent;white-space:nowrap;margin-top:auto;align-self:flex-start;transition:background .35s ease,border-color .35s ease,transform .35s ease,gap .3s}
+.ev-link:hover{background:rgba(255,255,255,.1);border-color:#fff;transform:translateY(-1px);gap:.7rem}
 
 /* Venue specs */
 .specs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:1rem}
