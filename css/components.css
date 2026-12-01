@@ -790,3 +790,9 @@ body { background: #0A2015; }
 .hub-card:hover img { transform: scale(1.025); }
 .friends-val-card:hover, .airbnb-card:hover, .est-card:hover, .dish-card:hover, .ev-stat:hover, .vchip:hover, .airbnb-banner:hover, .pkg-card:hover, .spec-card:hover, .ev-card:hover, .rev-card:hover, .room-card:hover { transform: translateY(-2px); }
 .wa-float.pulse { animation-duration: 7s; }
+
+
+/* ── V5 DISH PHOTOS ─────────────────────────────────────────── */
+.dish-img { margin: calc(-1 * clamp(1.25rem, 2.5vw, 1.75rem)) calc(-1 * clamp(1.25rem, 2.5vw, 1.75rem)) 1.1rem; aspect-ratio: 16 / 10; overflow: hidden; background: var(--c-green-800); }
+.dish-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s ease; }
+.dish-card:hover .dish-img img { transform: scale(1.03); }
