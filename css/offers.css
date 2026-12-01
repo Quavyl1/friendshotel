@@ -23,7 +23,7 @@
 .offer-card:hover {
   transform: translateY(-6px);
   box-shadow: 0 24px 60px rgba(3,12,6,.5);
-  border-color: rgba(127,185,142,.3);
+  border-color: rgba(246,241,231,.3);
 }
 
 .offer-img-wrap {
@@ -50,7 +50,7 @@
 }
 /* Category color coding — quick visual scan, not just text */
 .offer-badge.chef-special  { background: rgba(196,98,58,.85);  color: #fff; }
-.offer-badge.sunday-family { background: rgba(127,185,142,.9);  color: var(--c-green-900); }
+.offer-badge.sunday-family { background: rgba(246,241,231,.9);  color: var(--c-green-900); }
 .offer-badge.seasonal      { background: rgba(234,88,152,.85); color: #fff; }
 .offer-badge.event         { background: rgba(146,64,14,.88);  color: #fff; }
 .offer-badge.room-package  { background: rgba(34,197,94,.85);  color: #fff; }
@@ -111,7 +111,7 @@
 .offer-cta.cta-lime:hover { background: var(--c-lime-300); transform: translateY(-1px); box-shadow: 0 8px 20px var(--accent-glow); }
 .offer-cta.cta-wa { background: var(--c-wa); color: #041009; }
 .offer-cta.cta-wa:hover { background: #1DBE5A; transform: translateY(-1px); box-shadow: 0 8px 20px rgba(37,211,102,.35); }
-.offer-cta.cta-dark { background: var(--c-green-900); color: var(--c-ivory); border: 1px solid rgba(127,185,142,.2); }
+.offer-cta.cta-dark { background: var(--c-green-900); color: var(--c-ivory); border: 1px solid rgba(246,241,231,.2); }
 .offer-cta.cta-dark:hover { background: var(--c-green-700); transform: translateY(-1px); }
 
 .offer-cta-row { display: flex; gap: .5rem; flex-wrap: wrap; }
@@ -130,7 +130,7 @@
   -webkit-overflow-scrolling: touch;
 }
 .offers-strip-scroll::-webkit-scrollbar { height: 5px; }
-.offers-strip-scroll::-webkit-scrollbar-thumb { background: rgba(127,185,142,.25); border-radius: var(--r-pill); }
+.offers-strip-scroll::-webkit-scrollbar-thumb { background: rgba(246,241,231,.25); border-radius: var(--r-pill); }
 .offers-strip-scroll .offer-card { min-width: 280px; scroll-snap-align: start; }
 
 @media (min-width: 861px) {

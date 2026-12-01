@@ -64,22 +64,22 @@
     css.id = 'fchConsentCss';
     css.textContent =
       '.fchc{position:fixed;left:1rem;bottom:1rem;z-index:250;width:min(440px,calc(100vw - 2rem));' +
-      'background:#0f2414;border:1px solid rgba(127,185,142,.25);border-radius:16px;padding:1.15rem 1.2rem 1.1rem;' +
+      'background:#0f2414;border:1px solid rgba(246,241,231,.25);border-radius:16px;padding:1.15rem 1.2rem 1.1rem;' +
       'box-shadow:0 20px 60px rgba(0,0,0,.55);color:#F7F4EE;font-family:"Outfit",system-ui,sans-serif;' +
       'transform:translateY(24px);opacity:0;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .35s}' +
       '.fchc.show{transform:none;opacity:1}' +
       '.fchc-title{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.3rem;font-weight:700;margin:0 0 .3rem;line-height:1.15}' +
       '.fchc-text{font-size:.84rem;line-height:1.6;color:rgba(247,244,238,.8);margin:0 0 .9rem}' +
-      '.fchc-text a{color:#7FB98E;text-decoration:underline;text-underline-offset:2px}' +
+      '.fchc-text a{color:#F6F1E7;text-decoration:underline;text-underline-offset:2px}' +
       '.fchc-row{display:flex;gap:.55rem;flex-wrap:wrap}' +
       '.fchc-btn{flex:1;min-width:130px;padding:.7em 1em;border-radius:10px;font:600 .84rem "Outfit",system-ui,sans-serif;cursor:pointer;' +
       'transition:transform .18s cubic-bezier(.34,1.56,.64,1),background .2s,border-color .2s}' +
       '.fchc-btn:hover{transform:translateY(-1px)}' +
-      '.fchc-accept{background:#7FB98E;color:#041009;border:1.5px solid #7FB98E}' +
-      '.fchc-accept:hover{background:#A8D3B3;border-color:#A8D3B3}' +
+      '.fchc-accept{background:#F6F1E7;color:#041009;border:1.5px solid #F6F1E7}' +
+      '.fchc-accept:hover{background:#FFFFFF;border-color:#FFFFFF}' +
       '.fchc-reject{background:transparent;color:#F7F4EE;border:1.5px solid rgba(247,244,238,.35)}' +
       '.fchc-reject:hover{background:rgba(247,244,238,.08)}' +
-      '.fchc-btn:focus-visible{outline:2px solid #7FB98E;outline-offset:3px}' +
+      '.fchc-btn:focus-visible{outline:2px solid #F6F1E7;outline-offset:3px}' +
       '@media(max-width:520px){.fchc{left:.6rem;right:.6rem;bottom:.6rem;width:auto}}';
     document.head.appendChild(css);
   }

@@ -124,8 +124,8 @@ To provide quality, affordable, safe, and comfortable accommodation through pers
 
 ## Design System
 
-- **Palette** (“Deep Forest · Warm Cream · Blush Pink”): forest greens (`--c-green-950…700`), a warm cream ground (`--bg-cream` #F8F2EA), **blush pink** (`--c-blush` #EEB8B0, light #F7D6D0) as the single accent for primary CTAs, prices and pins — with a dusty-rose ink (`--c-rose-ink` #8E4A52) for accent text on cream — and a muted sage leaf-green (`--accent` #7FB98E) for nature labels/icons.
-- **CTA hierarchy**: `.btn-primary` (solid blush, bold, larger) vs `.btn-secondary` / `.btn-wa` (outlined, lighter, smaller) — one primary action per block.
+- **Palette** (“Deep Forest · Cream · White”): vertical dark-green gradients for every dark section (`--bg-base`, `--bg-deep`), warm cream (`--bg-cream` #F6F1E7) and white for light sections, text and fills. No third hue: primary buttons are cream on dark surfaces and dark green on light ones; secondaries are outlined. Motion is deliberately slow (75 s band, 48 s Ken Burns, 1 s reveals).
+- **CTA hierarchy**: `.btn-primary` (solid cream on dark / solid green on light, bold, larger) vs `.btn-secondary` / `.btn-wa` (outlined, lighter, smaller) — one primary action per block.
 - **Navbar**: always visible; the emblem logo sits alone in the centre, links split left/right, Call + Reserve on the right, hamburger on ≤960 px.
 - **Footer**: emblem centred above the wordmark, embedded Google Maps pin, full site links, FAQ.
 

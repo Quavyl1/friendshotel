@@ -8,40 +8,40 @@
   --c-green-900: #06160D;
   --c-green-800: #0E2A1A;
   --c-green-700: #1B4128;
-  --c-blush:       #EEB8B0;
-  --c-rose-ink:    #8E4A52;
-  --c-blush-light: #F7D6D0;
-  --c-blush-dark:  #B5646C;
+  --c-blush:       #F6F1E7;
+  --c-rose-ink:    #1B4128;
+  --c-blush-light: #FFFFFF;
+  --c-blush-dark:  #1B4128;
   --primary:      var(--c-blush);
-  --primary-ink:   #2B1418;
-  --blush-glow:    rgba(238,184,176,.32);
-  --bg-cream:      #F8F2EA;
+  --primary-ink:   #06160D;
+  --blush-glow:    rgba(246,241,231,.32);
+  --bg-cream:      #F6F1E7;
   --c-green-600: #22543a;
   --c-green-500: #2d7a4f;
-  --c-lime-400:  #7FB98E;
-  --c-lime-300:  #A8D3B3;
-  --c-lime-500:  #5E9E70;
+  --c-lime-400:  #F6F1E7;
+  --c-lime-300:  #FFFFFF;
+  --c-lime-500:  #3C8C5A;
   --c-amber:     #92400e;
-  --c-terra:     #B5646C;
+  --c-terra:     #1B4128;
   --c-wa:        #25D366;
-  --c-ivory:     #F7F4EE;
-  --c-cream:     #F8F2EA;
+  --c-ivory:     #FFFFFF;
+  --c-cream:     #F6F1E7;
   --c-sand:      #F0EBE0;
   --c-fog:       #9ca38f;
   --c-white:     #FFFFFF;
 
   /* ── Semantic tokens ────────────────────────────────────── */
-  --bg-base:     var(--c-green-800);
-  --bg-deep:     var(--c-green-900);
+  --bg-base:     linear-gradient(180deg, #0F2C1C 0%, #0A2015 100%);
+  --bg-deep:     linear-gradient(180deg, #081C11 0%, #06160D 100%);
   --bg-light:    var(--c-cream);
   --bg-sand:     var(--c-sand);
-  --accent:      var(--c-lime-400);
-  --accent-dim:  rgba(127,185,142,.12);
-  --accent-glow: rgba(127,185,142,.25);
+  --accent:      var(--c-cream);
+  --accent-dim:  rgba(246,241,231,.12);
+  --accent-glow: rgba(246,241,231,.25);
   --text-primary: var(--c-ivory);
-  --text-muted:  rgba(247,244,238,.74);
-  --text-faint:  rgba(247,244,238,.62);
-  --border:      rgba(127,185,142,.1);
+  --text-muted:  rgba(246,241,231,.8);
+  --text-faint:  rgba(246,241,231,.62);
+  --border:      rgba(246,241,231,.1);
   --border-light: rgba(26,61,36,.1);
 
   /* ── Typography scale (fluid, Utopia-inspired) ──────────── */
@@ -77,7 +77,7 @@
   --ease-spring:cubic-bezier(.34,1.56,.64,1);
   --dur-fast:   0.2s;
   --dur-base:   0.4s;
-  --dur-slow:   0.75s;
+  --dur-slow:   1s;
 
   /* ── Fonts ──────────────────────────────────────────────── */
   --ff-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
@@ -139,10 +139,10 @@ input, select, textarea { font: inherit; }
 }
 
 /* ── SCROLL REVEAL ──────────────────────────────────────────── */
-.rv   { opacity:0; transform:translateY(28px);  transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out); }
-.rv-l { opacity:0; transform:translateX(-28px); transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out); }
-.rv-r { opacity:0; transform:translateX(28px);  transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out); }
-.rv-s { opacity:0; transform:scale(.94);        transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out); }
+.rv   { opacity:0; transform:translateY(14px);  transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out); }
+.rv-l { opacity:0; transform:translateX(-14px); transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out); }
+.rv-r { opacity:0; transform:translateX(14px);  transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out); }
+.rv-s { opacity:0; transform:scale(.97);        transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out); }
 .rv.in, .rv-l.in, .rv-r.in, .rv-s.in { opacity:1; transform:none; }
 .d1{transition-delay:.08s} .d2{transition-delay:.16s}
 .d3{transition-delay:.24s} .d4{transition-delay:.32s}
