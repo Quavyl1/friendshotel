@@ -26,7 +26,7 @@
     },
     cancel: {
       title: 'Cancellation Policy',
-      html: `<h3>Direct Bookings (Website / WhatsApp / Phone)</h3><p><strong style="color:#4ade80">Free cancellation:</strong> Cancel 48 or more hours before your check-in date — no charge whatsoever.</p><p><strong style="color:#4ade80">Late cancellation:</strong> Within 48 hours of check-in — 100% of the total booking cost is charged.</p><p><strong style="color:#4ade80">No-show:</strong> If you do not arrive and have not cancelled, the full booking amount is charged.</p><h3>Group Bookings (4+ Rooms)</h3><p>Group cancellation terms are agreed individually at the time of booking. Please contact us directly for group rates and terms.</p><h3>How to Cancel</h3><p>WhatsApp us at <a href="https://wa.me/254733606872">+254 733 606 872</a> / <a href="https://wa.me/254722644946">+254 722 644 946</a> or email friendscountryside2025@gmail.com with your booking name and dates. We confirm all cancellations in writing.</p><h3>Modifications</h3><p>Date changes are subject to availability and the rate at the time of modification. Contact us as early as possible and we will always try our best to accommodate changes.</p><p><em>Last updated: October 2026</em></p>`
+      html: `<h3>Direct Bookings (Website / WhatsApp / Phone)</h3><p><strong style="color:#4ade80">Free cancellation:</strong> Cancel 48 or more hours before your check-in date — no charge whatsoever.</p><p><strong style="color:#4ade80">Late cancellation:</strong> Within 48 hours of check-in — 100% of the total booking cost is charged.</p><p><strong style="color:#4ade80">No-show:</strong> If you do not arrive and have not cancelled, the full booking amount is charged.</p><h3>Group Bookings (4+ Rooms)</h3><p>Group cancellation terms are agreed individually at the time of booking. Please contact us directly for group rates and terms.</p><h3>How to Cancel</h3><p>WhatsApp us at <a href="https://wa.me/254708036877">+254 708 036 877</a> / <a href="https://wa.me/254722644946">+254 722 644 946</a> or email friendscountryside2025@gmail.com with your booking name and dates. We confirm all cancellations in writing.</p><h3>Modifications</h3><p>Date changes are subject to availability and the rate at the time of modification. Contact us as early as possible and we will always try our best to accommodate changes.</p><p><em>Last updated: October 2026</em></p>`
     },
     cookies: {
       title: 'Cookie Policy',
@@ -166,7 +166,7 @@
     const msg = encodeURIComponent(
       `Hello Friends Countryside Hotel!\n\nBooking Request:\nName: ${fn} ${ln}\nPhone: ${ph}\nRoom: ${rt}\nCheck-in: ${ci}\nCheck-out: ${co}\nRequests: ${notes}`
     );
-    window.open(`https://wa.me/254733606872?text=${msg}`, '_blank');
+    window.open(`https://wa.me/254708036877?text=${msg}`, '_blank');
     const formWrap = document.getElementById('formWrap');
     const success  = document.getElementById('fSuccess');
     if (formWrap) formWrap.style.display = 'none';
@@ -280,7 +280,7 @@
           }).catch(err => console.warn('Newsletter signup save failed (WhatsApp still proceeds):', err));
         }
 
-        window.open(`https://wa.me/254733606872?text=${encodeURIComponent(msgs[type] || email)}`, '_blank');
+        window.open(`https://wa.me/254708036877?text=${encodeURIComponent(msgs[type] || email)}`, '_blank');
         form.reset();
         showToast(toasts[type] || '✓ Sent!');
       });

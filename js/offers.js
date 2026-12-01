@@ -14,7 +14,7 @@
 (function () {
   'use strict';
 
-  var HOTEL_PHONE = '254733606872';
+  var HOTEL_PHONE = '254708036877';
 
   // ── CATEGORY CONFIG ──────────────────────────────────────
   // Single source of truth for label, badge color class, and

@@ -1,71 +1,121 @@
 # Friends Countryside Hotel
 
-> *“Where Friendship Meets Nature”*
+> *“Where Friendship Meets Nature and Hospitality Feels Like Home”*  
+> *“Twice the Comfort”*
 
-Official website for **Friends Countryside Hotel**, located 700 meters from Ng’iya Center, near Wagwer Secondary School, Siaya County, Kenya.
+Official website for **Friends Countryside Hotel**, located 700 meters from Ng’iya Market, towards Wagwer Secondary School, Off Siaya–Kisumu Road, Siaya County, Kenya.
 
 ---
 
 ## Overview
 
-Friends Countryside Hotel is a serene countryside retreat blending modern comfort with the freshness of nature. The property features lush flower gardens, mature trees, vegetable gardens supplying farm-to-table dining, and peaceful accommodations for business travellers, families, and retreats.
+Friends Countryside Hotel is a premier 5-star rated countryside retreat blending modern comfort with the freshness of nature. Surrounded by colorful flowers, lush greenery, and flourishing vegetable gardens, the property offers authentic farm-to-table dining, executive conferencing, and peaceful accommodations for business travellers, families, and retreats.
 
-### Contact Information
-- **Location**: 700m from Ng’iya Center – Wagwer Sec School, Siaya County, Kenya
-- **Phone**: 0733 606 872 / 0722 644 946 (Intl: +254 733 606 872)
-- **WhatsApp**: [+254 733 606 872](https://wa.me/254733606872)
+### Official Contact Information
+- **Official Phone / WhatsApp**: [+254 708 036 877](https://wa.me/254708036877) / +254 0722 644 946
+- **Secondary Phone**: 0722 644 946 / 0733 606 872
 - **Email**: friendscountryside2025@gmail.com
+- **Location**: 700m from Ng’iya Market, towards Wagwer Secondary School, Off Siaya–Kisumu Rd., Siaya County, Kenya
+
+---
+
+## Our Establishments Network
+
+*Stay • Dine • Meet • Swim • Celebrate • Camp • Relax • Connect*
+
+1. **Friends Countryside Hotel** • Ng’iya (Flagship retreat with garden rooms, conference halls, farm-to-table dining)
+2. **Friends Guest House** • Siaya Town (Town-center bed & breakfast convenience)
+3. **Friends Town Airbnbs** • Siaya Town (Studio to 5-Bedroom furnished self-catering apartments)
+4. **Friends Countryside Airbnbs** • Ng’iya (Furnished vacation homes and cottages)
 
 ---
 
 ## Accommodation & Rates
 
-All rooms include:
-- Free high-speed Wi-Fi
-- Flat-screen TV
-- Hot showers
-- Outdoor flowers & greenery views
-- Comfortable countryside ambiance
-- Spacious rooms with private locks
+### 01 Hotel Accommodation (Countryside Hotel — Ng'iya)
+All hotel rooms include free high-speed Wi-Fi, flat-screen TV, hot showers, comfortable beds, spacious interiors, garden views, and peaceful countryside ambiance.
 
 | Room Type | Occupancy | Daily Rate (Ksh) | Key Features |
 | :--- | :--- | :--- | :--- |
 | **Standard Room** | Single | 1,000 – 1,500 | Cozy, affordable, flower-lined views, en-suite bathroom |
-| **Deluxe Room** | Single | 2,000 – 2,500 | Extra space, garden access, work desk, lounge seating |
-| **Executive Suite** | Single | 3,000 – 3,500 | Countryside panoramas, private kitchen facilities & items, sitting area |
-| **Executive Suite** | Double | 3,800 | Full suite comfort for two guests with kitchen facilities |
+| **Deluxe Room** | Single | 2,000 – 2,500 | Spacious rooms overlooking vibrant flower gardens, work desk |
+| **Executive Room** | Single | 3,000 – 3,500 | Premium rooms with private kitchen facilities & countryside panoramas |
+| **Executive Room** | Double | 3,800 | Premium luxury suite with kitchen facilities for two guests |
 | **Family Room** | Family | 3,800 | Two large beds, direct garden access; children under 13 stay free |
+
+### 02 Airbnbs & Furnished Accommodation (Siaya Town & Countryside)
+Fully furnished, self-catering accommodation for short and extended stays with equipped kitchens, housekeeping, Wi-Fi, and 24/7 security.
+
+| Unit Type | Daily Rate (Ksh) | Specifications |
+| :--- | :--- | :--- |
+| **Studio Apartment** | 2,000 | Kitchenette, en-suite bathroom, Wi-Fi, TV, secure parking |
+| **One-Bedroom** | 3,000 | Private bedroom, living room, full kitchen, dedicated workspace |
+| **Two-Bedroom** | 4,000 | 2 bedrooms, family sitting area, dining & full kitchen |
+| **Three-Bedroom** | 4,500 | 3 bedrooms, spacious lounge, balcony/garden access |
+| **Five-Bedroom Villa** | 8,000 | Standalone executive compound for 10+ guests, private lawn |
+
+---
+
+## Dining in Nature & Signature Dishes
+
+*“Fresh from Our Gardens, Prepared with Care, Served with Friendship.”*
+
+- **01 Friends Signature Tilapia**: Fresh Lake Victoria tilapia, expertly prepared and served with ugali and traditional vegetables.
+- **02 Friends Kienyeji Chicken**: Traditionally prepared free-range village chicken, rich in natural flavours, served with accompaniments.
+- **03 Friends Countryside Special Omena**: Lake Victoria omena, deliciously seasoned and served with ugali and indigenous greens.
+- **04 Whole Millet Ugali & Indigenous Vegetables**: Nutritious whole-grain millet ugali served with freshly prepared indigenous vegetables (Osuga, Managu, Mitoo, Kunde).
+- **05 Friends Traditional Breakfast**: Wholesome selection of sweet potatoes, arrowroots (nduma), cooked bananas, eggs, millet porridge, and African tea.
 
 ---
 
 ## Conference & Meeting Packages
 
-| Package / Service | Inclusions | Rate (Ksh) |
+| Package / Service | Details / Inclusions | Daily Rate (Ksh) |
 | :--- | :--- | :--- |
-| **Full Day Conference Package** | Writing materials, 10 o'clock tea & snacks, 4 o'clock tea & snacks, buffet lunch with soft drink, 2 x 500ml mineral water | **2,500** / person |
-| **Half Day Conference Package** | Writing materials, 10 o'clock tea & snacks, buffet lunch with soft drink, 2 x 500ml water | **2,500** / person |
+| **Full Day Conference Package** | Writing materials, 10am tea & snacks, 4pm tea & snacks, buffet lunch with soft drink, 2 x 500ml water | **2,500** / person |
+| **Half Day Conference Package** | Writing materials, 10am tea & snacks, buffet lunch with soft drink, 2 x 500ml water | **2,500** / person |
 | **A la Carte (10 O'clock Tea)** | Tea, mandazi, egg, cooked bananas | **500** / person |
 | **A la Carte (Lunch)** | 1 protein, 1 starch, vegetables, fruit, soda & water | **700** / person |
 | **Conference Hall Hire (30+ pax)** | Full day hall hire | **5,000** / day |
 | **Conference Hall Hire (<30 pax)** | Full day hall hire | **3,000** / day |
 | **Boardroom Hire (10 pax)** | Executive boardroom | **1,000** / day |
 | **LCD Projector Hire** | High-definition projector & screen | **3,000** / day |
-| **PA System Hire** | Full sound system with mics | **5,000** / day |
+| **PA System Hire** | Full sound system with microphones | **5,000** / day |
 | **Garden Grounds Hire** | Landscaped lawns & gardens | **10,000** / day |
 | **Wedding Reception Venue** | Exclusive garden venue (exc. meals) | **10,000** / day |
 | **Photography & Photo Shooting** | Scenic gardens access for photoshoots | **5,000** / day |
+| **Camping & Picnic Sites** | Secure campsite grounds under mature trees | Subject to confirmation |
 | **Parking & Security** | Secure parking & 24/7 manned security | **Included** |
+
+---
+
+## Vision, Mission & Core Values
+
+### Our Vision
+To be a preferred destination for exceptional hospitality, outstanding comfort, and memorable guest experiences in a welcoming natural environment.
+
+### Our Mission
+To provide quality, affordable, safe, and comfortable accommodation through personalized service, professionalism, genuine hospitality, and environmental responsibility.
+
+### The F.R.I.E.N.D.S Values
+- **F — Friendliness**: Warm and welcoming environment where every guest feels valued.
+- **R — Respect**: Treating guests, team, and community with dignity, fairness, and courtesy.
+- **I — Integrity**: Upholding honesty, transparency, trust, and accountability.
+- **E — Efficiency**: Delivering prompt, reliable service through professionalism and innovation.
+- **N — Nurturing Connections**: Building lasting relationships through genuine care.
+- **D — Dedication**: Unwavering commitment to guest delight and peace of mind.
+- **S — Safety Assured & Sustained**: Maintaining a secure, clean, and sustainable environment.
 
 ---
 
 ## Website Architecture
 
-- `index.html`: Home page featuring hotel highlights, room preview, dining in nature, and gallery
-- `rooms.html`: Detailed accommodation page with live room selector and interactive 3-step booking modal
-- `events.html`: Conferences, wedding venues, packages, equipment rental, and quotation form
-- `about.html`: Hotel heritage, core values, farm-to-table garden story, and staff introduction
+- `index.html`: Conversion-optimized home page featuring trust badges, hotel rooms, furnished Airbnbs, signature dining, and real photo gallery
+- `rooms.html`: Detailed accommodation page with hotel rooms, furnished Airbnb rates, and 3-step interactive booking modal
+- `events.html`: Conferences, wedding venues, packages, equipment rental, camping recreation, and quote form
+- `about.html`: Hotel story, Vision & Mission, F.R.I.E.N.D.S core values, and establishments network
 - `explore.html`: Siaya County guide (Kit Mikayi, Lake Victoria, Ndere Island, Kogelo)
-- `contact.html`: Contact channels, WhatsApp direct links, and step-by-step driving directions
+- `contact.html`: Official contacts, WhatsApp direct links, and step-by-step driving directions
 - `staff/dashboard.html`: Staff portal for managing seasonal offers and room rates
 - `netlify.toml`: Deployment and security headers configuration
 
@@ -75,7 +125,7 @@ All rooms include:
 
 This site is statically generated and ready for direct Netlify deployment:
 
-1. **Option A (GitHub Integration)**:
+1. **Option A (GitHub Integration - Recommended)**:
    - Push this repository to GitHub.
    - Connect the repository in [Netlify](https://app.netlify.com).
    - Netlify will read `netlify.toml` with `publish = "."` and deploy automatically on every push.

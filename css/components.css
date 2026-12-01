@@ -446,3 +446,63 @@
 .room-tag{display:inline-block;background:var(--accent);color:var(--c-green-900);
   font-family:var(--ff-mono);font-size:var(--step--1);letter-spacing:.14em;text-transform:uppercase;
   font-weight:600;padding:.25em .75em;border-radius:var(--r-pill)}
+
+
+/* ── BRAND LOGO ────────────────────────────────────────────── */
+.cnav-logo { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; }
+.cnav-logo-img { width: 40px; height: 40px; border-radius: 50%; object-fit: contain; flex-shrink: 0; background: rgba(3,12,6,.6); border: 1.5px solid var(--accent); }
+.cnav-logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+.cnav-logo-title { font-family: var(--ff-serif); font-size: var(--step-1); font-weight: 700; color: var(--c-ivory); }
+.cnav-logo-sub { font-family: var(--ff-mono); font-size: .65rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+
+.ft-logo-wrap { display: flex; align-items: center; gap: .85rem; margin-bottom: .75rem; }
+.ft-logo-img { width: 56px; height: 56px; border-radius: 50%; object-fit: contain; flex-shrink: 0; background: rgba(3,12,6,.5); border: 2px solid var(--accent); }
+.ft-logo-text { display: flex; flex-direction: column; }
+
+/* ── TRUST BAR (CONVERSION) ────────────────────────────────── */
+.trust-bar { background: rgba(13,40,24,.85); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 1rem var(--gutter); position: relative; z-index: 5; }
+.trust-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 1rem; max-width: 1200px; margin: 0 auto; }
+.trust-item { display: flex; align-items: center; gap: .75rem; }
+.trust-icon { width: 34px; height: 34px; border-radius: 50%; background: var(--accent-dim); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.trust-text { display: flex; flex-direction: column; line-height: 1.25; }
+.trust-title { font-size: var(--step--1); font-weight: 600; color: var(--c-ivory); }
+.trust-sub { font-family: var(--ff-mono); font-size: .7rem; color: var(--text-muted); }
+
+/* ── ESTABLISHMENTS NETWORK BAR ───────────────────────────── */
+.est-strip { background: var(--bg-deep); border-bottom: 1px solid var(--border); padding: 1.5rem var(--gutter); text-align: center; }
+.est-title { font-family: var(--ff-mono); font-size: var(--step--1); letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+.est-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1rem; max-width: 1200px; margin: 0 auto; }
+.est-card { background: rgba(26,61,36,.25); border: 1px solid var(--border); border-radius: var(--r-s); padding: 1rem 1.2rem; text-align: left; transition: transform .2s, border-color .2s; }
+.est-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+.est-badge { font-family: var(--ff-mono); font-size: .65rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: .25rem; display: inline-block; }
+.est-name { font-family: var(--ff-serif); font-size: var(--step-1); font-weight: 700; color: var(--c-ivory); margin-bottom: .25rem; }
+.est-loc { font-size: var(--step--1); color: var(--text-muted); }
+
+/* ── SIGNATURE DISHES GRID ────────────────────────────────── */
+.dishes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 1.5rem; margin-top: 2rem; }
+.dish-card { background: rgba(26,61,36,.25); border: 1px solid var(--border); border-radius: var(--r-m); padding: clamp(1.25rem, 2.5vw, 1.75rem); display: flex; flex-direction: column; transition: transform .25s var(--ease-out), box-shadow .25s; position: relative; overflow: hidden; }
+.dish-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(3,12,6,.5); border-color: rgba(74,222,128,.4); }
+.dish-num { font-family: var(--ff-mono); font-size: var(--step--1); letter-spacing: .18em; color: var(--accent); margin-bottom: .5rem; }
+.dish-name { font-family: var(--ff-serif); font-size: var(--step-3); font-weight: 700; color: var(--c-ivory); line-height: 1.15; margin-bottom: .6rem; }
+.dish-desc { font-size: var(--step-0); color: var(--text-muted); line-height: 1.65; margin-bottom: 1.25rem; flex: 1; }
+.dish-foot { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(247,244,238,.08); padding-top: 1rem; gap: .75rem; flex-wrap: wrap; }
+.dish-tag { font-family: var(--ff-mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--c-green-900); background: var(--accent); padding: .25em .65em; border-radius: var(--r-pill); font-weight: 600; }
+
+/* ── AIRBNB & FURNISHED ACCOMMODATION GRID ────────────────── */
+.airbnb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 1.25rem; margin-top: 2rem; }
+.airbnb-card { background: rgba(26,61,36,.3); border: 1px solid var(--border); border-radius: var(--r-m); padding: 1.5rem; text-align: center; display: flex; flex-direction: column; transition: transform .2s, border-color .2s; }
+.airbnb-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+.airbnb-pill { font-family: var(--ff-mono); font-size: .68rem; letter-spacing: .15em; text-transform: uppercase; color: var(--accent); margin-bottom: .5rem; }
+.airbnb-type { font-family: var(--ff-serif); font-size: var(--step-2); font-weight: 700; color: var(--c-ivory); margin-bottom: .5rem; }
+.airbnb-rate { font-family: var(--ff-serif); font-size: var(--step-4); font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: .25rem; }
+.airbnb-note { font-family: var(--ff-mono); font-size: var(--step--1); color: var(--text-muted); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 1rem; }
+.airbnb-features { list-style: none; font-size: var(--step--1); color: var(--text-muted); line-height: 1.6; margin-bottom: 1.25rem; flex: 1; text-align: left; padding: 0 .25rem; }
+.airbnb-features li::before { content: "✓ "; color: var(--accent); }
+
+/* ── VALUES F.R.I.E.N.D.S GRID ────────────────────────────── */
+.friends-val-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 1.25rem; margin-top: 2rem; }
+.friends-val-card { background: rgba(26,61,36,.25); border: 1px solid var(--border); border-radius: var(--r-m); padding: 1.5rem; display: flex; flex-direction: column; transition: transform .2s, border-color .2s; position: relative; }
+.friends-val-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+.friends-val-letter { width: 44px; height: 44px; border-radius: var(--r-s); background: var(--accent); color: var(--c-green-900); font-family: var(--ff-serif); font-size: var(--step-3); font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; }
+.friends-val-name { font-family: var(--ff-serif); font-size: var(--step-2); font-weight: 700; color: var(--c-ivory); margin-bottom: .4rem; }
+.friends-val-desc { font-size: var(--step--1); color: var(--text-muted); line-height: 1.65; }
