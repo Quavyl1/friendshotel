@@ -76,17 +76,17 @@
 .sec-head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
 .sec-title{font-family:var(--ff-serif);font-size:var(--step-4);font-weight:700;line-height:1.1;margin-top:.35rem;color:#fff}
 .sec-sub{font-size:var(--step-0);color:var(--text-muted);line-height:1.7;max-width:56ch;margin-top:.5rem}
-.link-arrow{display:inline-flex;align-items:center;gap:.45rem;font-size:var(--step--1);font-weight:600;color:#fff;border-bottom:1px solid rgba(246,241,231,.35);padding-bottom:.15rem;transition:gap .3s,border-color .3s}
-.link-arrow:hover{gap:.7rem;border-color:#fff}
+.link-arrow{display:inline-flex;align-items:center;gap:.5rem;padding:.7em 1.4em;border:1.5px solid rgba(246,241,231,.45);border-radius:var(--r-pill);font-size:var(--step--1);font-weight:600;color:#fff;background:transparent;white-space:nowrap;transition:background .35s ease,border-color .35s ease,transform .35s ease,gap .3s}
+.link-arrow:hover{background:rgba(255,255,255,.1);border-color:#fff;transform:translateY(-1px);gap:.7rem}
 .sec-cream .sec-title{color:var(--c-green-900)}
 .sec-cream .sec-sub{color:rgba(14,42,26,.75)}
-.sec-cream .link-arrow{color:var(--c-green-800);border-color:rgba(14,42,26,.35)}
-.sec-cream .link-arrow:hover{border-color:var(--c-green-900)}
+.sec-cream .link-arrow{color:var(--c-green-800);border-color:rgba(14,42,26,.4)}
+.sec-cream .link-arrow:hover{background:rgba(14,42,26,.06);border-color:var(--c-green-700);color:var(--c-green-900)}
 
 /* ── ABOUT ────────────────────────────────────────────────── */
 .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,6vw,5rem);align-items:center}
 .about-body{font-size:var(--step-0);color:var(--text-muted);line-height:1.8;margin:1rem 0 0;max-width:52ch}
-.about-grid .link-arrow{margin-top:1.5rem}
+.about-grid .link-arrow{margin-top:1.6rem}
 .about-img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-m)}
 
 /* ── ROOMS ────────────────────────────────────────────────── */
@@ -104,9 +104,8 @@
 .room-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:.75rem;border-top:1px solid rgba(246,241,231,.08);padding-top:.8rem;margin-top:.9rem}
 .rate-lbl{font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-faint)}
 .rate{font-family:var(--ff-serif);font-size:var(--step-1);font-weight:700;color:#fff}
-.rooms-more{margin-top:1.75rem;font-size:var(--step--1);color:var(--text-muted);max-width:70ch}
-.rooms-more a{color:#fff;border-bottom:1px solid rgba(246,241,231,.35);display:inline-flex;align-items:center;gap:.4rem;font-weight:600}
-.rooms-more a:hover{border-color:#fff}
+.rooms-more{margin-top:1.75rem;font-size:var(--step-0);color:var(--text-muted);display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.room-foot .link-arrow{padding:.5em 1.05em;font-size:.76rem}
 
 /* ── DISCOVER SPLITS ──────────────────────────────────────── */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center;padding:clamp(2.25rem,5vh,3.5rem) 0}
@@ -223,7 +222,7 @@
       <div>
         <p class="lbl">Rooms</p>
         <h2 class="sec-title" id="rooms-h">Four ways to stay.</h2>
-        <p class="sec-sub">Every room has a private bathroom, hot shower, flat-screen TV and garden views.</p>
+        <p class="sec-sub">Four room types, each opening onto the gardens — choose the space that fits your stay.</p>
       </div>
       <a class="link-arrow" href="rooms.html">All rooms &amp; Airbnbs <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
     </div>
@@ -261,7 +260,7 @@
         </div>
       </article>
     </div>
-    <p class="rooms-more rv">Staying longer? <a href="rooms.html#airbnbs">Explore our fully furnished BnB options <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></p>
+    <p class="rooms-more rv"><span>Staying longer?</span> <a class="link-arrow" href="rooms.html#airbnbs">Explore our fully furnished BnB options <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></p>
   </div>
 </section>
 
