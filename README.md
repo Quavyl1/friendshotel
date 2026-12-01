@@ -124,8 +124,8 @@ To provide quality, affordable, safe, and comfortable accommodation through pers
 
 ## Design System
 
-- **Palette**: forest greens (`--c-green-950…700`) with a **gold primary** (`--c-gold` #E6B94F) for the single primary CTA and prices, leaf-green (`--accent`) for nature labels/icons, and a cream section (`--bg-cream`) for rhythm.
-- **CTA hierarchy**: `.btn-primary` (solid gold, bold, larger) vs `.btn-secondary` / `.btn-wa` (outlined, lighter, smaller) — one primary action per block.
+- **Palette** (“Deep Forest · Warm Cream · Countryside Clay”): forest greens (`--c-green-950…700`), a warm cream ground (`--bg-cream` #F5EFE3), **terracotta clay** (`--c-clay` #C9704B) as the single accent for primary CTAs and prices, and a muted sage leaf-green (`--accent` #7FB98E) for nature labels/icons. Chosen from green-and-cream hospitality references, where terracotta is the standard warm third colour.
+- **CTA hierarchy**: `.btn-primary` (solid clay, bold, larger) vs `.btn-secondary` / `.btn-wa` (outlined, lighter, smaller) — one primary action per block.
 - **Navbar**: always visible; the emblem logo sits alone in the centre, links split left/right, Call + Reserve on the right, hamburger on ≤960 px.
 - **Footer**: emblem centred above the wordmark, embedded Google Maps pin, full site links, FAQ.
 
