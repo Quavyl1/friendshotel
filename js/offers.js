@@ -1,8 +1,8 @@
 /* ============================================================
-   FRIENDS COUNTRYSIDE HOTEL — OFFERS ENGINE
+   FRIENDS COUNTRYSIDE HOTEL. OFFERS ENGINE
    ============================================================
    Renders offer cards on the public site. The CTA on every card
-   is driven by the offer's category, not hardcoded — this is the
+   is driven by the offer's category, not hardcoded. This is the
    core requirement from the brief: "the CTA should depend on the
    offer, not be Learn More for everything."
 
@@ -19,7 +19,7 @@
   // ── CATEGORY CONFIG ──────────────────────────────────────
   // Single source of truth for label, badge color class, and
   // default CTA per category. Staff can still override the CTA
-  // label per individual offer (see dashboard) — this is only
+  // label per individual offer (see dashboard). This is only
   // the sensible default so nobody has to think about it.
   var CATEGORIES = {
     'chef-special': {
@@ -226,13 +226,13 @@
     if (!container) return;
 
     if (!offers || !offers.length) {
-      container.innerHTML = '<p class="offers-empty">No current offers — check back soon, or ' +
+      container.innerHTML = '<p class="offers-empty">No current offers. Check back soon, or ' +
         '<a href="https://wa.me/' + HOTEL_PHONE + '" target="_blank" rel="noopener" style="color:var(--accent)">ask us on WhatsApp</a>.</p>';
       return;
     }
 
     var html = offers.map(renderCard).filter(Boolean).join('');
-    container.innerHTML = html || '<p class="offers-empty">No current offers — check back soon.</p>';
+    container.innerHTML = html || '<p class="offers-empty">No current offers. Check back soon.</p>';
 
     // Wire up CTA clicks
     container.querySelectorAll('[data-offer-idx]').forEach(function (btn) {
@@ -255,11 +255,11 @@
 
   // ── DEMO / FALLBACK DATA ──────────────────────────────────
   // Shown until the live read-endpoint is wired (see README at
-  // bottom). Replace or remove once OFFERS_READ_URL is live —
+  // bottom). Replace or remove once OFFERS_READ_URL is live. 
   // the fetch attempt below will silently prefer real data.
   var DEMO_OFFERS = [
     {
-      title: 'Chef\'s Special — Grilled Tilapia',
+      title: 'Chef\'s Special. Grilled Tilapia',
       category: 'chef-special',
       description: 'Fresh Lake Victoria tilapia, grilled to order with ugali and sukuma wiki. Today\'s signature dish from our kitchen.',
       price: '850',
@@ -270,7 +270,7 @@
     {
       title: 'Sunday Family Lunch Buffet',
       category: 'sunday-family',
-      description: 'Unlimited buffet spread every Sunday — nyama choma, pilau, fresh salads, and dessert. Kids under 8 eat free.',
+      description: 'Unlimited buffet spread every Sunday. Nyama choma, pilau, fresh salads, and dessert. Kids under 8 eat free.',
       price: '1500',
       endDate: '',
       imageUrl: 'images/living2.webp',
@@ -292,7 +292,7 @@
   // endpoint) that returns an array of offer objects matching
   // the shape used above. Until that scenario is built, this
   // fetch will fail silently and the demo offers display instead
-  // — the section never appears broken or empty to a visitor.
+  //. The section never appears broken or empty to a visitor.
   var OFFERS_READ_URL = null; // e.g. 'https://hook.eu1.make.com/xxxxx'
 
   function init(containerId) {
@@ -331,12 +331,12 @@
 
      1. Trigger: Webhook → new webhook, "Get Active Offers"
      2. Module: Data Store → Search Records
-          data store: Friends Countryside — Bookings (189939)
+          data store: Friends Countryside. Bookings (189939)
           filter: recordType = "offer" AND status = "published"
      3. Module: Webhook Response → return the records as JSON
      4. Copy that new webhook's URL into OFFERS_READ_URL above
 
    Until then, the offers section always shows the 3 demo cards,
-   so the site never looks broken — but new offers published from
+   so the site never looks broken. But new offers published from
    the staff dashboard won't appear publicly until this is wired.
    ============================================================ */

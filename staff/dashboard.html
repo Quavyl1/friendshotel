@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0D2818">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Staff Dashboard — Friends Countryside Hotel</title>
+<title>Staff Dashboard | Friends Countryside Hotel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700&family=Outfit:wght@300;400;500;600;700&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
@@ -308,7 +308,7 @@ body {
       Offers &amp; Promotions
     </p>
     <h1 class="staff-title">Update offers without a developer.</h1>
-    <p class="staff-sub">Create a new offer, choose a category, and publish. It appears on the website right away — no code, no waiting for a Monday deploy.</p>
+    <p class="staff-sub">Create a new offer, choose a category, and publish. It appears on the website right away. No code, no waiting for a Monday deploy.</p>
   </div>
 
   <div class="staff-tabs">
@@ -330,7 +330,7 @@ body {
 
         <!-- CATEGORY -->
         <div class="staff-fg">
-          <label class="staff-flbl">Category <span class="req">*</span> <span class="staff-fhint">— this decides the default button below</span></label>
+          <label class="staff-flbl">Category <span class="req">*</span> <span class="staff-fhint">. This decides the default button below</span></label>
           <div class="cat-grid" id="catGrid">
             <div class="cat-option">
               <input type="radio" name="category" id="cat-chef" value="chef-special" checked>
@@ -366,7 +366,7 @@ body {
         <!-- DESCRIPTION -->
         <div class="staff-fg">
           <label class="staff-flbl" for="f-desc">Description <span class="req">*</span></label>
-          <textarea class="staff-fta" id="f-desc" placeholder="One or two sentences guests will see on the card. Keep it simple — what is it, what's included." maxlength="180" required></textarea>
+          <textarea class="staff-fta" id="f-desc" placeholder="One or two sentences guests will see on the card. Keep it simple, what is it, what's included." maxlength="180" required></textarea>
           <div class="staff-char-count" id="descCount">0 / 180</div>
         </div>
 
@@ -380,7 +380,7 @@ body {
             </div>
           </div>
           <div class="staff-fg">
-            <label class="staff-flbl" for="f-image-url">Image <span class="staff-fhint">— upload below</span></label>
+            <label class="staff-flbl" for="f-image-url">Image <span class="staff-fhint">. Upload below</span></label>
             <input class="staff-fin" type="text" id="f-image-url" placeholder="Auto-filled after upload" readonly style="opacity:.6">
           </div>
         </div>
@@ -391,7 +391,7 @@ body {
             <input class="staff-fin" type="date" id="f-start" required>
           </div>
           <div class="staff-fg">
-            <label class="staff-flbl" for="f-end">End Date <span class="staff-fhint">(optional — leave blank if ongoing)</span></label>
+            <label class="staff-flbl" for="f-end">End Date <span class="staff-fhint">(optional. Leave blank if ongoing)</span></label>
             <input class="staff-fin" type="date" id="f-end">
             <p class="date-hint" id="dateHint"></p>
           </div>
@@ -420,7 +420,7 @@ body {
 
         <!-- CTA — auto from category, staff can override -->
         <div class="staff-fg">
-          <label class="staff-flbl">Call to Action <span class="staff-fhint">— set automatically from the category</span></label>
+          <label class="staff-flbl">Call to Action <span class="staff-fhint">. Set automatically from the category</span></label>
           <div class="cta-preview" id="ctaPreview">
             <span class="cta-preview-label">Guests will see:</span>
             <div class="cta-preview-btns" id="ctaPreviewBtns"></div>
@@ -509,7 +509,7 @@ body {
   var HOTEL_WHATSAPP = '254708036877';
 
   // Same category → default CTA map as the public site's offers.js
-  // Kept in sync manually since this dashboard is a separate app —
+  // Kept in sync manually since this dashboard is a separate app. 
   // if you add a category here, add it to js/offers.js too.
   var CATEGORY_CONFIG = {
     'chef-special':  { label: 'Chef Special',   defaultCTA: 'order-whatsapp' },
@@ -587,7 +587,7 @@ body {
   });
   document.getElementById('f-cta-override').addEventListener('change', renderCtaPreview);
 
-  // ── LIVE PREVIEW — title/desc/price mirror as you type ───
+  // ── LIVE PREVIEW. Title/desc/price mirror as you type ───
   document.getElementById('f-title').addEventListener('input', function () {
     document.getElementById('miniTitle').textContent = this.value || 'Offer title';
   });
@@ -614,7 +614,7 @@ body {
       hint.textContent = days >= 0 ? 'Runs for ' + days + ' day' + (days === 1 ? '' : 's') : 'End date is before start date';
       hint.style.color = days >= 0 ? '' : '#f87171';
     } else if (start && !end) {
-      hint.textContent = 'No end date — this offer stays live until you remove it';
+      hint.textContent = 'No end date. This offer stays live until you remove it';
       hint.style.color = '';
     } else {
       hint.textContent = '';
@@ -755,12 +755,12 @@ body {
       body: JSON.stringify(payload)
     })
       .then(function () {
-        showToast(status === 'published' ? '✓ Offer published — live on the site' : '✓ Saved as draft');
+        showToast(status === 'published' ? '✓ Offer published. Live on the site' : '✓ Saved as draft');
         resetForm();
       })
       .catch(function (err) {
         console.warn('Offer save failed:', err);
-        showToast('⚠ Could not save — check your connection and try again');
+        showToast('⚠ Could not save. Check your connection and try again');
       })
       .finally(function () {
         btn.disabled = false;
@@ -776,7 +776,7 @@ body {
     submitOffer('draft');
   });
 
-  // ── MANAGE TAB — list existing offers ────────────────────
+  // ── MANAGE TAB. List existing offers ────────────────────
   // Reads directly are not available client-side without exposing
   // API credentials in the browser (unsafe), so this tab shows
   // offers submitted THIS SESSION as immediate confirmation, and
@@ -795,7 +795,7 @@ body {
         '<p style="margin-bottom:.75rem">No offers published this session yet.</p>' +
         '<p style="font-size:.8rem;max-width:48ch;margin:0 auto;line-height:1.6">' +
         'Once you publish an offer above, it\'ll show here for confirmation. ' +
-        'The full offers list lives in your Make data store — ask your developer to share ' +
+        'The full offers list lives in your Make data store. Ask your developer to share ' +
         'a direct link if you\'d like to browse the complete history.</p>' +
         '</div>';
       countEl.textContent = 'No offers this session';

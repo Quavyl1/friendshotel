@@ -1,5 +1,5 @@
 /* ============================================================
-   FRIENDS COUNTRYSIDE HOTEL — SHARED JS
+   FRIENDS COUNTRYSIDE HOTEL. SHARED JS
    ============================================================ */
 (function () {
   'use strict';
@@ -26,7 +26,7 @@
     },
     cancel: {
       title: 'Cancellation Policy',
-      html: `<h3>Direct Bookings (Website / WhatsApp / Phone)</h3><p><strong style="color:#F6F1E7">Free cancellation:</strong> Cancel 48 or more hours before your check-in date — no charge whatsoever.</p><p><strong style="color:#F6F1E7">Late cancellation:</strong> Within 48 hours of check-in — 100% of the total booking cost is charged.</p><p><strong style="color:#F6F1E7">No-show:</strong> If you do not arrive and have not cancelled, the full booking amount is charged.</p><h3>Group Bookings (4+ Rooms)</h3><p>Group cancellation terms are agreed individually at the time of booking. Please contact us directly for group rates and terms.</p><h3>How to Cancel</h3><p>WhatsApp us at <a href="https://wa.me/254708036877">+254 708 036 877</a> / <a href="https://wa.me/254722644946">+254 722 644 946</a> or email friendscountryside2025@gmail.com with your booking name and dates. We confirm all cancellations in writing.</p><h3>Modifications</h3><p>Date changes are subject to availability and the rate at the time of modification. Contact us as early as possible and we will always try our best to accommodate changes.</p><p><em>Last updated: October 2026</em></p>`
+      html: `<h3>Direct Bookings (Website / WhatsApp / Phone)</h3><p><strong style="color:#F6F1E7">Free cancellation:</strong> Cancel 48 or more hours before your check-in date. No charge whatsoever.</p><p><strong style="color:#F6F1E7">Late cancellation:</strong> Within 48 hours of check-in. 100% of the total booking cost is charged.</p><p><strong style="color:#F6F1E7">No-show:</strong> If you do not arrive and have not cancelled, the full booking amount is charged.</p><h3>Group Bookings (4+ Rooms)</h3><p>Group cancellation terms are agreed individually at the time of booking. Please contact us directly for group rates and terms.</p><h3>How to Cancel</h3><p>WhatsApp us at <a href="https://wa.me/254708036877">+254 708 036 877</a> / <a href="https://wa.me/254722644946">+254 722 644 946</a> or email friendscountryside2025@gmail.com with your booking name and dates. We confirm all cancellations in writing.</p><h3>Modifications</h3><p>Date changes are subject to availability and the rate at the time of modification. Contact us as early as possible and we will always try our best to accommodate changes.</p><p><em>Last updated: October 2026</em></p>`
     },
     cookies: {
       title: 'Cookie Policy',
@@ -234,7 +234,7 @@
   }
 
   /* ── LEAD FORMS ────────────────────────────────────────── */
-  // Live webhook — every newsletter/offer/deals signup gets saved
+  // Live webhook. Every newsletter/offer/deals signup gets saved
   // here regardless of which form on the site it came from, so the
   // hotel has one real mailing list instead of emails only ever
   // existing inside a WhatsApp message thread.
@@ -256,11 +256,11 @@
         const toasts = {
           earlybird: '✓ Thank you! Early rates coming your way.',
           deals:     '✓ You\'re on the list! Watch for weekend deals.',
-          newsletter:'✓ Subscribed — talk soon.',
-          guide:     '🗺️ Guide request sent — check your WhatsApp!',
+          newsletter:'✓ Subscribed. Talk soon.',
+          guide:     '🗺️ Guide request sent. Check your WhatsApp!',
         };
 
-        // Save to the real mailing list — fire-and-forget, never
+        // Save to the real mailing list. Fire-and-forget, never
         // blocks the WhatsApp handoff even if this call is slow
         // or fails on a poor connection.
         // Spam protection (js/guard.js): bots get nothing, quick repeats skip the save.
