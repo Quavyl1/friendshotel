@@ -51,267 +51,85 @@
 }</script>
 <style>
 /* ── HERO ─────────────────────────────────────────────────── */
-.hero{position:relative;width:100%;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
-  justify-content:flex-end;overflow:hidden;background:var(--c-green-900)}
-.hero-bg{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;object-position:center 60%;
-  animation:kenBurns 96s ease-in-out infinite alternate;filter:brightness(.82) saturate(1.08)}
-@keyframes kenBurns{from{transform:scale(1)}to{transform:scale(1.04) translate(-.6%,-.3%)}}
-.hero-grad{position:absolute;inset:0;
-  background:linear-gradient(to right,rgba(4,14,8,.9) 0%,rgba(4,14,8,.5) 50%,rgba(4,14,8,.12) 100%),
-             linear-gradient(to top,rgba(4,14,8,.96) 0%,rgba(4,14,8,.15) 45%,rgba(4,14,8,.4) 100%)}
-.hero-line{position:absolute;bottom:0;left:0;right:0;height:3px;
-  background:linear-gradient(90deg,var(--c-blush-dark),var(--c-blush) 40%,transparent 100%)}
-.hero-content{position:relative;z-index:2;max-width:min(840px,92vw);
-  padding:calc(var(--space-l) + 80px) var(--gutter) clamp(3.5rem,9vh,6rem)}
-.hero-eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--ff-mono);font-size:var(--step--1);
-  letter-spacing:.3em;text-transform:uppercase;color:var(--c-blush-light);margin-bottom:1rem;
-  animation:fadeUp 1.1s var(--ease-out) .15s both}
-.hero-title{display:block;font-family:var(--ff-serif);font-size:var(--step-7);font-weight:700;line-height:.95;
-  letter-spacing:-.02em;color:var(--c-ivory);margin-bottom:.35em;animation:fadeUp 1.3s var(--ease-out) .3s both}
-.hero-title em{font-style:italic;font-weight:400;color:var(--c-blush-light)}
-.hero-sub{font-size:var(--step-1);color:rgba(247,244,238,.8);max-width:46ch;line-height:1.6;margin-bottom:1.8rem;
-  animation:fadeUp 1.2s var(--ease-out) .55s both}
-.hero-sub strong{color:var(--c-ivory);font-weight:600}
-.hero-actions{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;animation:fadeUp 1.2s var(--ease-out) .75s both}
+.hero{position:relative;min-height:84vh;min-height:84svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--c-green-900)}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;filter:brightness(.8) saturate(1.05);animation:kenBurns 48s ease-in-out infinite alternate}
+@keyframes kenBurns{from{transform:scale(1)}to{transform:scale(1.04)}}
+.hero-grad{position:absolute;inset:0;background:linear-gradient(to right,rgba(4,14,8,.88) 0%,rgba(4,14,8,.45) 55%,rgba(4,14,8,.15) 100%),linear-gradient(to top,rgba(4,14,8,.95) 0%,rgba(4,14,8,.1) 50%,rgba(4,14,8,.35) 100%)}
+.hero-content{position:relative;z-index:2;max-width:min(760px,92vw);padding:calc(var(--space-l) + 80px) var(--gutter) clamp(3rem,8vh,5rem)}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--ff-mono);font-size:var(--step--1);letter-spacing:.28em;text-transform:uppercase;color:rgba(246,241,231,.85);margin-bottom:1rem;animation:fadeUp 1.1s var(--ease-out) .15s both}
+.hero-title{font-family:var(--ff-serif);font-size:var(--step-7);font-weight:700;line-height:.95;letter-spacing:-.02em;color:#fff;margin-bottom:.4em;animation:fadeUp 1.3s var(--ease-out) .3s both}
+.hero-title em{font-style:italic;font-weight:400;color:var(--c-cream)}
+.hero-sub{font-size:var(--step-1);color:rgba(246,241,231,.8);max-width:46ch;line-height:1.6;margin-bottom:1.8rem;animation:fadeUp 1.2s var(--ease-out) .55s both}
+.hero-actions{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap;animation:fadeUp 1.2s var(--ease-out) .75s both}
 .hero-actions .btn-primary{font-size:var(--step-1);padding:.9em 2.1em}
-.hero-scroll{position:absolute;bottom:1.6rem;left:50%;transform:translateX(-50%);z-index:2;pointer-events:none;
-  animation:fadeUp 1.4s var(--ease-out) 1.4s both;transition:opacity .4s}
-.hero-scroll.gone{opacity:0!important}
-.bounce{animation:bounceY 3.2s ease-in-out infinite;color:rgba(247,244,238,.6)}
-@keyframes bounceY{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.hero-link{display:inline-flex;align-items:center;gap:.5rem;font-size:var(--step--1);color:rgba(246,241,231,.85);border-bottom:1px solid rgba(246,241,231,.35);padding-bottom:.15rem;transition:color .3s,border-color .3s}
+.hero-link:hover{color:#fff;border-color:#fff}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-/* ── SECTION HEADS / LINKS ────────────────────────────────── */
-.sec-head{margin-bottom:clamp(2rem,5vh,3.25rem)}
+/* ── FACTS LINE ───────────────────────────────────────────── */
+.facts{background:linear-gradient(90deg,rgba(6,22,13,.98),rgba(14,42,26,.98) 50%,rgba(6,22,13,.98));border-top:1px solid rgba(246,241,231,.12);border-bottom:1px solid rgba(246,241,231,.08);padding:1rem var(--gutter)}
+.facts-row{max-width:1200px;margin:0 auto;display:flex;justify-content:center;align-items:center;gap:.9rem 2.4rem;flex-wrap:wrap;font-family:var(--ff-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(246,241,231,.82)}
+.facts-row span{display:inline-flex;align-items:center;gap:.5rem}
+.facts-row svg{color:var(--c-cream);opacity:.9;flex-shrink:0}
+
+/* ── SECTION HEADS & LINKS ────────────────────────────────── */
+.sec-head{margin-bottom:clamp(1.75rem,4vh,2.75rem)}
 .sec-head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
-.sec-title{font-family:var(--ff-serif);font-size:var(--step-5);font-weight:700;line-height:1.08;margin-top:.3rem;color:var(--c-ivory)}
-.sec-title em{font-style:italic;color:var(--c-blush-light)}
-.sec-sub{font-size:var(--step-0);color:var(--text-muted);line-height:1.7;max-width:56ch;margin-top:.6rem}
+.sec-title{font-family:var(--ff-serif);font-size:var(--step-4);font-weight:700;line-height:1.1;margin-top:.35rem;color:#fff}
+.sec-sub{font-size:var(--step-0);color:var(--text-muted);line-height:1.7;max-width:56ch;margin-top:.5rem}
+.link-arrow{display:inline-flex;align-items:center;gap:.45rem;font-size:var(--step--1);font-weight:600;color:#fff;border-bottom:1px solid rgba(246,241,231,.35);padding-bottom:.15rem;transition:gap .3s,border-color .3s}
+.link-arrow:hover{gap:.7rem;border-color:#fff}
 .sec-cream .sec-title{color:var(--c-green-900)}
 .sec-cream .sec-sub{color:rgba(14,42,26,.75)}
-.link-arrow{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--ff-mono);font-size:var(--step--1);
-  letter-spacing:.14em;text-transform:uppercase;color:var(--c-blush-light);transition:gap .2s,color .2s}
-.link-arrow:hover{gap:.75rem;color:var(--c-blush)}
-.sec-cream .link-arrow{color:var(--c-green-700)}
-.about-links{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;margin-top:1.5rem}
-
-/* ── HUB CARDS ────────────────────────────────────────────── */
-.hub-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
-.hub-card{display:flex;flex-direction:column;background:#fff;border-radius:var(--r-m);overflow:hidden;
-  border:1px solid rgba(14,42,26,.08);box-shadow:0 10px 30px rgba(14,42,26,.07);
-  transition:transform .3s var(--ease-out),box-shadow .3s}
-.hub-card:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(14,42,26,.16)}
-.hub-card img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s var(--ease-out)}
-.hub-card:hover img{transform:scale(1.05)}
-.hub-body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;flex:1}
-.hub-kicker{font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--c-blush-dark)}
-.hub-body h3{font-family:var(--ff-serif);font-size:var(--step-2);font-weight:700;color:var(--c-green-900);margin:.25rem 0 .35rem}
-.hub-body p{font-size:var(--step--1);color:rgba(14,42,26,.72);line-height:1.6;flex:1}
-.hub-cta{display:inline-flex;align-items:center;gap:.4rem;margin-top:.9rem;font-size:var(--step--1);font-weight:600;color:var(--c-green-700);transition:gap .2s}
-.hub-card:hover .hub-cta{gap:.7rem;color:var(--c-green-900)}
-
-/* ── ROOM CARD EXTRAS ─────────────────────────────────────── */
-.room-img{display:block}
-.room-name a:hover{color:var(--c-blush-light)}
-.room-foot-actions{display:flex;align-items:center;gap:.85rem}
-.room-more{display:inline-flex;align-items:center;gap:.35rem;font-size:var(--step--1);color:var(--text-muted);transition:color .2s,gap .2s}
-.room-more:hover{color:var(--c-blush-light);gap:.6rem}
-.airbnb-banner{margin-top:2rem;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1.25rem;
-  background:linear-gradient(135deg,rgba(246,241,231,.14),rgba(246,241,231,.04));border:1px solid rgba(246,241,231,.4);
-  border-radius:var(--r-m);padding:1.25rem 1.5rem;transition:transform .25s,border-color .25s}
-.airbnb-banner:hover{transform:translateY(-3px);border-color:var(--c-blush)}
-.airbnb-banner-ic{width:54px;height:54px;border-radius:50%;background:var(--c-blush);color:var(--primary-ink);display:flex;align-items:center;justify-content:center}
-.airbnb-banner-text h3{font-family:var(--ff-serif);font-size:var(--step-2);font-weight:700;color:var(--c-ivory)}
-.airbnb-banner-text p{font-size:var(--step--1);color:var(--text-muted);margin-top:.15rem}
-.airbnb-banner-text strong{color:var(--c-blush-light)}
-.airbnb-banner-cta{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--ff-mono);font-size:var(--step--1);letter-spacing:.14em;text-transform:uppercase;color:var(--c-blush-light);white-space:nowrap}
-
-/* ── DISH TEASER ──────────────────────────────────────────── */
-.dishes-3{grid-template-columns:repeat(3,1fr);margin-top:0}
-.dish-more{display:inline-flex;align-items:center;gap:.35rem;font-size:var(--step--1);font-weight:600;color:var(--c-green-700);transition:gap .2s}
-.dish-more:hover{gap:.6rem;color:var(--c-green-900)}
-
-/* ── EVENTS TEASER ────────────────────────────────────────── */
-.ev-teaser{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4rem);align-items:center}
-.ev-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-.ev-stat{display:flex;flex-direction:column;gap:.3rem;background:rgba(26,61,36,.3);border:1px solid var(--border);
-  border-radius:var(--r-m);padding:1.25rem;transition:transform .25s,border-color .25s}
-.ev-stat:hover{transform:translateY(-3px);border-color:rgba(246,241,231,.55)}
-.ev-stat-val{font-family:var(--ff-serif);font-size:var(--step-4);font-weight:700;color:var(--c-blush-light);line-height:1}
-.ev-stat-key{font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)}
-
-/* ── VALUES STRIP ─────────────────────────────────────────── */
-.vstrip{padding:var(--space-xl) var(--gutter);background:linear-gradient(135deg,var(--c-green-800),var(--c-green-700));
-  border-top:1px solid rgba(246,241,231,.14);border-bottom:1px solid rgba(246,241,231,.14)}
-.vstrip-inner{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
-.vstrip-title{font-family:var(--ff-serif);font-size:var(--step-3);font-weight:700;color:var(--c-ivory);margin-top:.25rem}
-.vchips{display:flex;gap:.5rem;flex-wrap:wrap}
-.vchip{display:inline-flex;align-items:center;gap:.5rem;background:rgba(4,14,8,.35);border:1px solid rgba(247,244,238,.12);
-  border-radius:var(--r-pill);padding:.35rem .9rem .35rem .35rem;transition:transform .2s,border-color .2s,background .2s}
-.vchip:hover{transform:translateY(-2px);border-color:var(--c-blush);background:rgba(246,241,231,.12)}
-.vchip-l{width:30px;height:30px;border-radius:50%;background:var(--c-blush);color:var(--primary-ink);font-family:var(--ff-serif);font-weight:700;font-size:1rem;display:flex;align-items:center;justify-content:center}
-.vchip-t{font-size:var(--step--1);color:var(--c-ivory)}
-
-/* ── RESPONSIVE (new blocks) ──────────────────────────────── */
-@media(max-width:1100px){.hub-grid{grid-template-columns:repeat(2,1fr)}.dishes-3{grid-template-columns:1fr 1fr}}
-@media(max-width:900px){.ev-teaser{grid-template-columns:1fr}}
-@media(max-width:720px){.airbnb-banner{grid-template-columns:auto 1fr}.airbnb-banner-cta{grid-column:2}.dishes-3{grid-template-columns:1fr}.ev-stats{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.hub-grid{grid-template-columns:1fr}.ev-stats{grid-template-columns:1fr}.hero-actions .btn-primary{width:100%;justify-content:center}}
+.sec-cream .link-arrow{color:var(--c-green-800);border-color:rgba(14,42,26,.35)}
+.sec-cream .link-arrow:hover{border-color:var(--c-green-900)}
 
 /* ── ABOUT ────────────────────────────────────────────────── */
-.about-grid{display:grid;grid-template-columns:1fr 1fr;
-  gap:clamp(2.5rem,6vw,5rem);align-items:center}
-.about-title{font-family:var(--ff-serif);font-size:var(--step-5);font-weight:700;
-  line-height:1.08;color:var(--c-ivory);margin-top:.4rem;margin-bottom:1.2rem}
-.about-title em{font-style:italic;color:var(--accent)}
-.about-body{font-size:var(--step-0);color:var(--text-muted);line-height:1.8;margin-bottom:.9rem}
-.stats{display:flex;gap:2rem;padding-top:1.75rem;margin-top:1.75rem;
-  border-top:1px solid rgba(247,244,238,.07)}
-.stat-val{font-family:var(--ff-serif);font-size:var(--step-5);
-  font-weight:700;color:var(--c-blush-light);line-height:1}
-.stat-key{font-family:var(--ff-mono);font-size:var(--step--1);
-  letter-spacing:.2em;text-transform:uppercase;color:var(--text-faint);margin-top:.3rem}
-.about-img-wrap{position:relative}
-.about-img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r-m)}
-.about-pull{position:absolute;bottom:-1.25rem;left:-1.25rem;
-  background:var(--c-blush);color:var(--primary-ink);
-  padding:1rem 1.2rem;border-radius:var(--r-s);max-width:188px;
-  box-shadow:0 8px 32px rgba(0,0,0,.3)}
-.about-pull-q{font-family:var(--ff-serif);font-style:italic;
-  font-size:var(--step-0);line-height:1.5;margin-bottom:.35rem}
-.about-pull-s{font-family:var(--ff-mono);font-size:var(--step--1);
-  letter-spacing:.18em;text-transform:uppercase;opacity:.7}
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.about-body{font-size:var(--step-0);color:var(--text-muted);line-height:1.8;margin:1rem 0 0;max-width:52ch}
+.about-grid .link-arrow{margin-top:1.5rem}
+.about-img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-m)}
 
-/* ── ROOMS GRID ───────────────────────────────────────────── */
-.rooms-grid{display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(min(100%,275px),1fr));gap:1.25rem}
-.room-card{background:rgba(26,61,36,.4);border:1px solid var(--border);
-  border-radius:var(--r-m);overflow:hidden;
-  transition:transform .3s var(--ease-out),box-shadow .3s,border-color .3s}
-.room-card:hover{transform:translateY(-3px);
-  box-shadow:0 24px 60px rgba(3,12,6,.5);border-color:rgba(246,241,231,.3)}
-.room-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--c-green-700)}
-.room-img img{width:100%;height:100%;object-fit:cover;
-  transition:transform .6s var(--ease-out)}
+/* ── ROOMS ────────────────────────────────────────────────── */
+.rooms-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
+.room-card{background:rgba(26,61,36,.25);border:1px solid var(--border);border-radius:var(--r-m);overflow:hidden;display:flex;flex-direction:column;transition:transform .5s ease,border-color .5s}
+.room-card:hover{transform:translateY(-2px);border-color:rgba(246,241,231,.35)}
+.room-img{display:block;aspect-ratio:4/3;overflow:hidden;position:relative}
+.room-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
 .room-card:hover .room-img img{transform:scale(1.03)}
-.room-tag{position:absolute;top:.75rem;left:.75rem;background:var(--accent);
-  color:var(--c-green-900);font-family:var(--ff-mono);font-size:var(--step--1);
-  letter-spacing:.14em;text-transform:uppercase;padding:.25em .6em;border-radius:8px}
-.room-body{padding:.75rem 1rem 1.2rem}
-.room-name{font-family:var(--ff-serif);font-size:var(--step-2);font-weight:700;
-  color:var(--c-ivory);margin-bottom:.35rem}
-.room-desc{font-size:var(--step--1);color:var(--text-muted);line-height:1.65;margin-bottom:.7rem}
-.chips{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.9rem}
-.chip{font-family:var(--ff-mono);font-size:var(--step--1);letter-spacing:.1em;
-  text-transform:uppercase;color:var(--accent);
-  background:var(--accent-dim);padding:.2em .5em;border-radius:8px}
-.room-foot{display:flex;align-items:center;justify-content:space-between;
-  border-top:1px solid rgba(247,244,238,.07);padding-top:.75rem;gap:.5rem;flex-wrap:wrap}
-.rate-lbl{font-family:var(--ff-mono);font-size:var(--step--1);
-  letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint)}
-.rate{font-family:var(--ff-serif);font-size:var(--step-1);font-weight:700;color:var(--c-blush-light)}
+.room-img .room-tag{position:absolute;top:.75rem;left:.75rem}
+.room-body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;flex:1}
+.room-name{font-family:var(--ff-serif);font-size:var(--step-2);font-weight:700;color:#fff;margin-bottom:.25rem}
+.room-name a:hover{color:var(--c-cream)}
+.room-desc{font-size:var(--step--1);color:var(--text-muted);line-height:1.6;flex:1}
+.room-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:.75rem;border-top:1px solid rgba(246,241,231,.08);padding-top:.8rem;margin-top:.9rem}
+.rate-lbl{font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-faint)}
+.rate{font-family:var(--ff-serif);font-size:var(--step-1);font-weight:700;color:#fff}
+.rooms-more{margin-top:1.75rem;font-size:var(--step--1);color:var(--text-muted);max-width:70ch}
+.rooms-more a{color:#fff;border-bottom:1px solid rgba(246,241,231,.35)}
 
-/* ── GALLERY ──────────────────────────────────────────────── */
-.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);
-  gap:clamp(.5rem,1vw,.875rem)}
-.g-item{overflow:hidden;border-radius:var(--r-s);cursor:zoom-in;position:relative}
-.g-item img{width:100%;height:100%;object-fit:cover;display:block;
-  transition:transform 1s ease,filter .5s}
-.g-item:hover img{transform:scale(1.02);filter:brightness(1.06)}
-.g-ov{position:absolute;inset:0;background:rgba(3,12,6,0);
-  display:flex;align-items:center;justify-content:center;transition:background .3s}
-.g-item:hover .g-ov{background:rgba(3,12,6,.28)}
-.g-ov-i{opacity:0;transform:scale(.7);color:#fff;
-  transition:opacity .3s,transform .3s}
-.g-item:hover .g-ov-i{opacity:1;transform:scale(1)}
-.g-wide{grid-column:span 2}
-
-/* ── NATURE CALLOUT ───────────────────────────────────────── */
-.nature{position:relative;padding:clamp(5rem,14vh,9rem) var(--gutter);
-  display:flex;align-items:center;min-height:480px;overflow:hidden}
-.nature-bg{position:absolute;inset:0;width:100%;height:100%;
-  object-fit:cover;object-position:center 30%;filter:brightness(.4)}
-.nature-ov{position:absolute;inset:0;
-  background:linear-gradient(135deg,rgba(3,12,6,.9) 0%,rgba(13,40,24,.45) 60%,transparent 100%)}
-.nature-content{position:relative;z-index:2;max-width:560px}
-.nature-title{font-family:var(--ff-serif);font-size:var(--step-6);font-weight:700;
-  color:var(--c-ivory);line-height:1.05;margin:.5rem 0 1rem}
-.nature-title em{font-style:italic;color:var(--accent)}
-.nature-body{font-size:var(--step-0);color:rgba(247,244,238,.7);
-  line-height:1.8;max-width:44ch;margin-bottom:2rem}
-.nature-list{display:flex;flex-direction:column;gap:.65rem;margin-bottom:2rem}
-.nature-li{display:flex;align-items:center;gap:.75rem;
-  font-size:var(--step-0);color:rgba(247,244,238,.8)}
-.nature-li svg{color:var(--accent);flex-shrink:0}
-
-/* ── LEAD MAGNETS ─────────────────────────────────────────── */
-.lead{padding:var(--space-xl) var(--gutter);position:relative;overflow:hidden}
-.lead-green{background:linear-gradient(135deg,var(--c-green-900) 0%,var(--c-green-700) 100%)}
-.lead-green::after{content:'';position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(ellipse 60% 80% at 80% 50%,rgba(246,241,231,.1) 0%,transparent 70%)}
-.lead-amber{background:#92400e}
-.lead-row{display:flex;align-items:center;justify-content:space-between;
-  gap:2rem;flex-wrap:wrap;max-width:1200px;margin:0 auto;position:relative;z-index:1}
-.lead-pill{display:inline-flex;align-items:center;gap:.4rem;
-  background:var(--c-blush);color:var(--primary-ink);
-  padding:.25em .8em;border-radius:var(--r-pill);
-  font-family:var(--ff-mono);font-size:var(--step--1);
-  letter-spacing:.18em;text-transform:uppercase;font-weight:600;margin-bottom:.75rem}
-.lead-amber .lead-pill{background:rgba(255,255,255,.2);color:#fff}
-.lead-amber .lead-sub{color:rgba(255,255,255,.92)}
-.lead-amber .lead-note{color:rgba(255,255,255,.82)}
-.lead-title{font-family:var(--ff-serif);font-size:var(--step-4);font-weight:700;
-  color:var(--c-ivory);line-height:1.1;margin-bottom:.5rem}
-.lead-sub{font-size:var(--step-0);color:var(--text-muted);max-width:42ch}
-.lead-note{font-family:var(--ff-mono);font-size:var(--step--1);
-  letter-spacing:.12em;text-transform:uppercase;color:var(--text-faint);margin-top:.6rem}
-.lead-form{display:flex;gap:.6rem;flex-wrap:wrap}
-.lead-inp{padding:.75em 1em;border-radius:var(--r-s);
-  border:1.5px solid rgba(246,241,231,.25);background:rgba(247,244,238,.07);
-  color:var(--c-ivory);font-family:var(--ff-sans);font-size:var(--step-0);
-  flex:1;min-width:200px;backdrop-filter:blur(4px);
-  transition:border-color .2s,background .2s}
-.lead-inp::placeholder{color:var(--text-faint)}
-.lead-inp:focus{outline:none;border-color:var(--accent);background:rgba(247,244,238,.1)}
-.lead-amber .lead-inp{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.1)}
-.lead-amber .lead-inp:focus{border-color:#fff;background:rgba(255,255,255,.2)}
+/* ── DISCOVER SPLITS ──────────────────────────────────────── */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center;padding:clamp(2.25rem,5vh,3.5rem) 0}
+.split + .split{border-top:1px solid rgba(14,42,26,.1)}
+.split-media img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-m);display:block}
+.split.rev .split-media{order:2}
+.split-text p:not(.lbl){font-size:var(--step-0);line-height:1.75;color:rgba(14,42,26,.75);margin:.85rem 0 1.4rem;max-width:50ch}
+.split-text .sec-title{font-size:var(--step-3)}
 
 /* ── REVIEWS ──────────────────────────────────────────────── */
-.rev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));
-  gap:1.25rem;margin-bottom:2rem}
-.rev-card{background:rgba(26,61,36,.35);border:1px solid var(--border);
-  border-left:3px solid var(--c-blush);border-radius:var(--r-s);
-  padding:clamp(1.2rem,2.5vw,1.75rem);
-  transition:transform .25s var(--ease-out),box-shadow .25s}
-.rev-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(3,12,6,.4)}
-.rev-stars{color:var(--c-blush-light);font-size:var(--step-0);letter-spacing:.1em;margin-bottom:.75rem}
-.rev-text{font-family:var(--ff-serif);font-style:italic;
-  font-size:var(--step-1);color:var(--c-ivory);line-height:1.65;margin-bottom:1rem}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.rev-card{background:rgba(26,61,36,.25);border:1px solid var(--border);border-radius:var(--r-m);padding:1.5rem}
+.rev-stars{color:var(--c-cream);letter-spacing:.1em;font-size:var(--step--1);margin-bottom:.7rem}
+.rev-text{font-family:var(--ff-serif);font-style:italic;font-size:var(--step-1);color:#fff;line-height:1.6;margin-bottom:1rem}
 .rev-author{display:flex;align-items:center;gap:.6rem}
-.rev-av{width:34px;height:34px;border-radius:50%;background:var(--c-blush);
-  display:flex;align-items:center;justify-content:center;
-  font-family:var(--ff-serif);font-size:var(--step-0);font-weight:700;
-  color:var(--primary-ink);flex-shrink:0}
-.rev-name{font-size:var(--step-0);font-weight:600;color:var(--c-ivory)}
-.rev-src{font-family:var(--ff-mono);font-size:var(--step--1);
-  letter-spacing:.12em;text-transform:uppercase;color:var(--text-faint)}
-.rev-trust{text-align:center;padding:1.2rem;
-  background:var(--accent-dim);border:1px solid rgba(246,241,231,.15);border-radius:var(--r-s)}
-.rev-trust p{font-size:var(--step-0);color:var(--text-muted);max-width:54ch;margin:0 auto}
-.rev-trust strong{color:var(--c-ivory)}
-
+.rev-av{width:32px;height:32px;border-radius:50%;background:var(--c-cream);color:var(--c-green-900);display:flex;align-items:center;justify-content:center;font-family:var(--ff-serif);font-weight:700;flex-shrink:0}
+.rev-name{font-size:var(--step--1);font-weight:600;color:#fff}
+.rev-src{font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-faint)}
 
 /* ── RESPONSIVE ───────────────────────────────────────────── */
-@media(max-width:860px){
-  .about-grid{grid-template-columns:1fr}
-  .about-img-wrap{order:-1}
-  .about-pull{position:static;margin-top:1rem;max-width:100%}
-  .gal-grid{grid-template-columns:1fr 1fr}.g-wide{grid-column:auto}
-}
-@media(max-width:580px){
-  .gal-grid{grid-template-columns:1fr}
-  .lead-row{flex-direction:column;align-items:flex-start}
-}
+@media(max-width:1100px){.rooms-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.about-grid,.split{grid-template-columns:1fr}.split.rev .split-media{order:0}.rev-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.rooms-grid{grid-template-columns:1fr}.hero-actions .btn-primary{width:100%;justify-content:center}}
 </style></head><body><a href="#main" class="sr-only">Skip to main content</a>
 <div id="prog" aria-hidden="true"></div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -360,322 +178,152 @@
 
 <!-- HERO -->
 <section class="hero" aria-label="Welcome to Friends Countryside Hotel">
-  <img class="hero-bg" src="images/hero.webp" srcset="images/hero_mob.webp 800w, images/hero.webp 1400w" sizes="100vw"
-       alt="Friends Countryside Hotel — lush gardens and cottages in Ng'iya" width="1400" height="933" fetchpriority="high">
+  <img class="hero-bg" src="images/hero.webp" srcset="images/hero_mob.webp 800w, images/hero.webp 1400w" sizes="100vw" alt="Friends Countryside Hotel gardens and cottages in Ng'iya" width="1400" height="933" fetchpriority="high">
   <div class="hero-grad" aria-hidden="true"></div>
-  <div class="hero-line" aria-hidden="true"></div>
   <div class="hero-content">
-    <p class="hero-eyebrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> Ng'iya · Siaya County · Kenya</p>
+    <p class="hero-eyebrow"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> Ng'iya · Siaya County · Kenya</p>
     <h1 class="hero-title">Where Friendship<br><em>Meets Nature.</em></h1>
-    <p class="hero-sub"><strong>Twice the comfort.</strong> A serene garden retreat in Ng'iya where every stay feels like visiting a friend.</p>
+    <p class="hero-sub">A quiet garden retreat with eleven rooms, a farm-to-table kitchen and room to meet — twice the comfort, always like visiting a friend.</p>
     <div class="hero-actions">
       <button class="btn btn-primary" onclick="FCHBooking.open()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Reserve a Room</button>
-      <a class="btn btn-wa" href="https://wa.me/254708036877?text=Hello!%20I'd%20like%20to%20book." target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> WhatsApp Us</a>
+      <a class="hero-link" href="https://wa.me/254708036877?text=Hello!%20I'd%20like%20to%20book." target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> or message us on WhatsApp</a>
     </div>
   </div>
-  <div class="hero-scroll" id="heroScroll" aria-hidden="true"><div class="bounce"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></div></div>
 </section>
 
-<!-- ICON BAND -->
-<div class="mq-wrap" role="region" aria-label="Hotel highlights">
-  <div class="mq-track"><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span><span>Rooms from Ksh 1,000</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span><span>Pay on arrival</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><span>Free cancellation 48h</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>24/7 security</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span><span>Free secure parking</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></span><span>Free Wi-Fi</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><path d="M12 6c0 5 4 7 4 7"/></svg></span><span>Farm-to-table dining</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span><span>Conference halls</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span><span>Garden weddings</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span><span>Furnished Airbnbs</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span>Kids under 13 free</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span><span>Rooms from Ksh 1,000</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span><span>Pay on arrival</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><span>Free cancellation 48h</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>24/7 security</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span><span>Free secure parking</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></span><span>Free Wi-Fi</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><path d="M12 6c0 5 4 7 4 7"/></svg></span><span>Farm-to-table dining</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span><span>Conference halls</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span><span>Garden weddings</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span><span>Furnished Airbnbs</span></div><div class="mq-dot"></div><div class="mq-item"><span class="mq-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span>Kids under 13 free</span></div><div class="mq-dot"></div></div>
+<!-- FACTS (static) -->
+<div class="facts" role="region" aria-label="Key facts">
+  <p class="facts-row">
+    <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg> Rooms from Ksh 1,000</span>
+    <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg> Pay on arrival</span>
+    <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Free cancellation 48h</span>
+    <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg> Free Wi-Fi &amp; parking</span>
+    <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> 24/7 security</span>
+  </p>
 </div>
 
 <!-- ABOUT -->
 <section class="sec" id="about" aria-labelledby="about-h">
-  <div class="max">
-    <div class="about-grid">
-      <div>
-        <p class="lbl rv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Our Story</p>
-        <h2 class="about-title rv" id="about-h">A home in the heart of<br>the <em>Siaya countryside.</em></h2>
-        <p class="about-body rv">Surrounded by colourful flowers, lush greenery and flourishing vegetable gardens, Friends Countryside Hotel blends modern comfort with the freshness of nature. Business trip, family retreat or a quiet weekend — here you don't just stay, you belong.</p>
-        <div class="stats rv">
-          <div><div class="stat-val">11</div><div class="stat-key">Garden rooms</div></div>
-          <div><div class="stat-val">4</div><div class="stat-key">Establishments</div></div>
-          <div><div class="stat-val">5</div><div class="stat-key">Signature dishes</div></div>
-        </div>
-        <div class="about-links rv">
-          <a class="btn btn-secondary" href="about.html">Our story &amp; values <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-          <a class="link-arrow" href="about.html#establishments">The Friends Hotels network <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-        </div>
-      </div>
-      <div class="about-img-wrap rv-r d2">
-        <img class="about-img" src="images/ext2.webp" alt="Friends Countryside Hotel exterior surrounded by gardens" width="900" height="1196" loading="lazy">
-        <div class="about-pull">
-          <p class="about-pull-q">"Exceptional check-in. Unbeatable location."</p>
-          <p class="about-pull-s">— Airbnb guest, 5★</p>
-        </div>
-      </div>
+  <div class="max about-grid">
+    <div class="rv">
+      <p class="lbl">Friends Countryside Hotel</p>
+      <h2 class="sec-title" id="about-h">A home in the heart of<br>the Siaya countryside.</h2>
+      <p class="about-body">Set among flower gardens and vegetable plots on the edge of Ng'iya, the hotel blends modern comfort with the freshness of the countryside — the produce on your plate is grown a few steps from your room.</p>
+      <p class="about-body">Whether you're here for work, a family weekend or a retreat, you'll find warm, personal hospitality and gardens that make leaving harder than it should be.</p>
+      <a class="link-arrow" href="about.html">Our story &amp; values <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
     </div>
+    <div class="rv d2"><img class="about-img" src="images/ext2.webp" alt="The hotel exterior surrounded by gardens" width="900" height="1196" loading="lazy"></div>
   </div>
 </section>
 
-<!-- PLAN YOUR STAY (internal hub) -->
-<section class="sec sec-cream" id="plan" aria-labelledby="plan-h">
-  <div class="max">
-    <div class="sec-head rv">
-      <p class="lbl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> Plan your stay</p>
-      <h2 class="sec-title" id="plan-h">Everything you need, one tap away.</h2>
-    </div>
-    <div class="hub-grid">
-      <a class="hub-card rv d1" href="rooms.html">
-        <img src="images/bedroom.webp" alt="" width="900" height="675" loading="lazy">
-        <div class="hub-body"><span class="hub-kicker">Stay</span><h3>Rooms &amp; Airbnbs</h3><p>Standard to Executive garden rooms, plus self-catering apartments in town and countryside.</p><span class="hub-cta">See rooms <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div>
-      </a>
-      <a class="hub-card rv d2" href="dining.html">
-        <img src="images/dining/tilapia.webp" alt="Whole fried tilapia with ugali, sautéed greens and lime" width="612" height="408" loading="lazy">
-        <div class="hub-body"><span class="hub-kicker">Dine</span><h3>Signature Dining</h3><p>Lake Victoria tilapia, kienyeji chicken and millet ugali — fresh from our gardens.</p><span class="hub-cta">View the menu <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div>
-      </a>
-      <a class="hub-card rv d3" href="events.html">
-        <img src="images/real-boardroom.webp" alt="" width="430" height="350" loading="lazy">
-        <div class="hub-body"><span class="hub-kicker">Meet &amp; celebrate</span><h3>Events &amp; Conferencing</h3><p>Bright halls, a 10-seat boardroom and landscaped venues for meetings, celebrations and retreats.</p><span class="hub-cta">Packages &amp; rates <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div>
-      </a>
-      <a class="hub-card rv d4" href="explore.html">
-        <img src="images/explore/kit-mikayi-wide.webp" alt="" width="1000" height="667" loading="lazy">
-        <div class="hub-body"><span class="hub-kicker">Discover</span><h3>Explore Siaya</h3><p>Kit Mikayi, Lake Victoria, Ndere Island and Kogelo — all within reach.</p><span class="hub-cta">Things to do <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ROOMS PREVIEW -->
+<!-- ROOMS -->
 <section class="sec" style="background:var(--bg-deep)" id="rooms" aria-labelledby="rooms-h">
   <div class="max">
     <div class="sec-head sec-head-row rv">
       <div>
-        <p class="lbl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Accommodation</p>
-        <h2 class="sec-title" id="rooms-h">Your room is waiting.</h2>
-        <p class="sec-sub">Flat-screen TV, hot showers and garden views in every room. Book direct for the best rate.</p>
+        <p class="lbl">Rooms</p>
+        <h2 class="sec-title" id="rooms-h">Four ways to stay.</h2>
+        <p class="sec-sub">Every room has a private bathroom, hot shower, flat-screen TV and garden views.</p>
       </div>
-      <a class="btn btn-secondary" href="rooms.html">All rooms &amp; rates <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      <a class="link-arrow" href="rooms.html">All rooms &amp; Airbnbs <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
     </div>
     <div class="rooms-grid">
       <article class="room-card rv d1">
-        <a class="room-img" href="rooms.html#room-1" aria-label="Standard Room details"><img src="images/bedroom.webp" alt="Standard Room" width="900" height="675" loading="lazy"><span class="room-tag">Best value</span></a>
+        <a class="room-img" href="rooms.html#room-1" aria-label="Standard Room details"><img src="images/bedroom.webp" alt="Standard Room" width="900" height="675" loading="lazy"></a>
         <div class="room-body">
           <h3 class="room-name"><a href="rooms.html#room-1">Standard Room</a></h3>
           <p class="room-desc">Cozy and affordable, with flower-lined garden views.</p>
-          <ul class="chips"><li class="chip">En-suite</li><li class="chip">Hot shower</li><li class="chip">Garden view</li></ul>
-          <div class="room-foot">
-            <div><p class="rate-lbl">Per night</p><p class="rate">Ksh 1,000 – 1,500</p></div>
-            <div class="room-foot-actions">
-              <a class="room-more" href="rooms.html#room-1">Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-              <button class="btn btn-primary btn-sm" onclick="FCHBooking.open('Standard Room')">Book</button>
-            </div>
-          </div>
+          <div class="room-foot"><div><p class="rate-lbl">Per night</p><p class="rate">Ksh 1,000 – 1,500</p></div><a class="link-arrow" href="rooms.html#room-1">Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
         </div>
       </article>
       <article class="room-card rv d2">
         <a class="room-img" href="rooms.html#room-2" aria-label="Deluxe Room details"><img src="images/living.webp" alt="Deluxe Room" width="720" height="957" loading="lazy"></a>
         <div class="room-body">
           <h3 class="room-name"><a href="rooms.html#room-2">Deluxe Room</a></h3>
-          <p class="room-desc">Extra space opening onto vibrant flower gardens, with a work desk.</p>
-          <ul class="chips"><li class="chip">En-suite</li><li class="chip">Work desk</li><li class="chip">Lounge chair</li></ul>
-          <div class="room-foot">
-            <div><p class="rate-lbl">Per night</p><p class="rate">Ksh 2,000 – 2,500</p></div>
-            <div class="room-foot-actions">
-              <a class="room-more" href="rooms.html#room-2">Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-              <button class="btn btn-primary btn-sm" onclick="FCHBooking.open('Deluxe Room')">Book</button>
-            </div>
-          </div>
+          <p class="room-desc">Extra space opening onto the gardens, with a work desk.</p>
+          <div class="room-foot"><div><p class="rate-lbl">Per night</p><p class="rate">Ksh 2,000 – 2,500</p></div><a class="link-arrow" href="rooms.html#room-2">Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
         </div>
       </article>
       <article class="room-card rv d3">
         <a class="room-img" href="rooms.html#room-3" aria-label="Executive Suite details"><img src="images/living2.webp" alt="Executive Suite" width="720" height="957" loading="lazy"><span class="room-tag">Most popular</span></a>
         <div class="room-body">
           <h3 class="room-name"><a href="rooms.html#room-3">Executive Suite</a></h3>
-          <p class="room-desc">Premium comfort with countryside panoramas and kitchen facilities.</p>
-          <ul class="chips"><li class="chip">Sitting area</li><li class="chip">Kitchen</li><li class="chip">Panoramas</li></ul>
-          <div class="room-foot">
-            <div><p class="rate-lbl">Per night</p><p class="rate">Ksh 3,000 – 3,800</p></div>
-            <div class="room-foot-actions">
-              <a class="room-more" href="rooms.html#room-3">Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-              <button class="btn btn-primary btn-sm" onclick="FCHBooking.open('Executive Suite')">Book</button>
-            </div>
-          </div>
+          <p class="room-desc">Sitting area, kitchen facilities and countryside views.</p>
+          <div class="room-foot"><div><p class="rate-lbl">Per night</p><p class="rate">Ksh 3,000 – 3,800</p></div><a class="link-arrow" href="rooms.html#room-3">Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
         </div>
       </article>
       <article class="room-card rv d4">
         <a class="room-img" href="rooms.html#room-4" aria-label="Family Room details"><img src="images/real-room-bed.webp" alt="Family Room" width="400" height="350" loading="lazy"></a>
         <div class="room-body">
           <h3 class="room-name"><a href="rooms.html#room-4">Family Room</a></h3>
-          <p class="room-desc">Two large beds and direct garden access — kids under 13 stay free.</p>
-          <ul class="chips"><li class="chip">Two beds</li><li class="chip">Garden access</li><li class="chip">Kids free</li></ul>
-          <div class="room-foot">
-            <div><p class="rate-lbl">Per night</p><p class="rate">Ksh 3,800</p></div>
-            <div class="room-foot-actions">
-              <a class="room-more" href="rooms.html#room-4">Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-              <button class="btn btn-primary btn-sm" onclick="FCHBooking.open('Family Room')">Book</button>
-            </div>
-          </div>
+          <p class="room-desc">Two large beds and garden access — kids under 13 stay free.</p>
+          <div class="room-foot"><div><p class="rate-lbl">Per night</p><p class="rate">Ksh 3,800</p></div><a class="link-arrow" href="rooms.html#room-4">Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
         </div>
       </article>
     </div>
-    <a class="airbnb-banner rv" href="rooms.html#airbnbs">
-      <div class="airbnb-banner-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
-      <div class="airbnb-banner-text">
-        <h3>Airbnbs &amp; furnished apartments</h3>
-        <p>Studio to 5-bedroom self-catering homes in Siaya Town and the countryside — from <strong>Ksh 2,000 / day</strong>.</p>
-      </div>
-      <span class="airbnb-banner-cta">See apartments <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-    </a>
+    <p class="rooms-more rv">Staying longer? Furnished studios to five-bedroom homes in Siaya Town and the countryside, from Ksh 2,000 a day — <a href="rooms.html#airbnbs">see the apartments</a>.</p>
   </div>
 </section>
 
-<!-- DINING TEASER -->
-<section class="sec sec-cream" id="dining" aria-labelledby="dining-h">
+<!-- DISCOVER: dining · events · explore -->
+<section class="sec sec-cream" id="discover" aria-label="Dining, events and exploring Siaya">
   <div class="max">
-    <div class="sec-head sec-head-row rv">
-      <div>
-        <p class="lbl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg> Dining in nature</p>
-        <h2 class="sec-title" id="dining-h">Fresh from our gardens, served with friendship.</h2>
-        <p class="sec-sub">African and continental dishes, buffet or à la carte, under the trees. Non-residents welcome.</p>
-      </div>
-      <a class="btn btn-secondary" href="dining.html">Signature dishes &amp; rates <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-    </div>
-    <div class="dishes-grid dishes-3">
-      <article class="dish-card rv">
-        <div class="dish-img"><img src="images/dining/tilapia.webp" alt="Whole fried tilapia with ugali, sautéed greens and lime" width="612" height="408" loading="lazy"></div>
-        <span class="dish-num">01 · Signature</span>
-        <h3 class="dish-name">Friends Signature Tilapia</h3>
-        <p class="dish-desc">Fresh Lake Victoria tilapia with ugali and traditional vegetables.</p>
-        <div class="dish-foot"><span class="dish-tag">Lake-fresh</span><a class="dish-more" href="dining.html#dishes">Full menu <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
-      </article>
-      <article class="dish-card rv">
-        <div class="dish-img"><img src="images/dining/kienyeji-chicken.webp" alt="Kienyeji chicken stew in a rich tomato sauce" width="1200" height="800" loading="lazy"></div>
-        <span class="dish-num">02 · Countryside classic</span>
-        <h3 class="dish-name">Friends Kienyeji Chicken</h3>
-        <p class="dish-desc">Free-range village chicken, slow-cooked for deep natural flavour.</p>
-        <div class="dish-foot"><span class="dish-tag">Free-range</span><a class="dish-more" href="dining.html#dishes">Full menu <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
-      </article>
-      <article class="dish-card rv">
-        <div class="dish-img"><img src="images/dining/traditional-breakfast.webp" alt="Boiled arrowroots (nduma) for a traditional breakfast" width="680" height="482" loading="lazy"></div>
-        <span class="dish-num">05 · Mornings</span>
-        <h3 class="dish-name">Friends Traditional Breakfast</h3>
-        <p class="dish-desc">Sweet potatoes, arrowroots, cooked bananas, eggs, millet porridge and African tea.</p>
-        <div class="dish-foot"><span class="dish-tag">Farm-to-table</span><a class="dish-more" href="dining.html#dishes">Full menu <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- GALLERY -->
-<section class="sec" id="gallery" aria-labelledby="gal-h">
-  <div class="max">
-    <div class="sec-head sec-head-row rv">
-      <div>
-        <p class="lbl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> The property</p>
-        <h2 class="sec-title" id="gal-h">See it for yourself.</h2>
-      </div>
-      <a class="link-arrow" href="about.html#establishments">Our establishments <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-    </div>
-    <div class="gal-grid">
-      <div class="g-item g-wide rv" style="aspect-ratio:16/9"><img src="images/real-hero-exterior.webp" alt="Front gardens, fountain and cottages at sunset" width="833" height="355" loading="lazy"><div class="g-ov"><span class="g-ov-i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span></div></div>
-      <div class="g-item  rv" style="aspect-ratio:4/3"><img src="images/real-boardroom.webp" alt="Conference hall and executive boardroom" width="430" height="350" loading="lazy"><div class="g-ov"><span class="g-ov-i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span></div></div>
-      <div class="g-item  rv" style="aspect-ratio:4/3"><img src="images/real-bedroom.webp" alt="Guest bedroom" width="400" height="350" loading="lazy"><div class="g-ov"><span class="g-ov-i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span></div></div>
-      <div class="g-item  rv" style="aspect-ratio:4/3"><img src="images/real-gazebo-lawn.webp" alt="Lawn and thatched gazebo" width="400" height="350" loading="lazy"><div class="g-ov"><span class="g-ov-i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span></div></div>
-      <div class="g-item  rv" style="aspect-ratio:4/3"><img src="images/real-cottages.webp" alt="Garden cottages" width="400" height="350" loading="lazy"><div class="g-ov"><span class="g-ov-i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span></div></div>
-      <div class="g-item  rv" style="aspect-ratio:4/3"><img src="images/real-verandah.webp" alt="Verandah with potted flowers" width="400" height="350" loading="lazy"><div class="g-ov"><span class="g-ov-i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- EVENTS TEASER -->
-<section class="sec" style="background:var(--bg-deep)" id="events" aria-labelledby="ev-h">
-  <div class="max">
-    <div class="ev-teaser rv">
-      <div class="ev-teaser-copy">
-        <p class="lbl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg> Events &amp; conferencing</p>
-        <h2 class="sec-title" id="ev-h">Meetings, weddings and retreats — <em>among the flowers.</em></h2>
-        <p class="sec-sub">Bright, airy halls, a 10-seat boardroom, PA and projector hire, landscaped garden venues and camping grounds.</p>
-        <div class="about-links">
-          <a class="btn btn-primary" href="events.html#packages"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> View packages &amp; rates</a>
-          <a class="btn btn-secondary" href="events.html#enquire">Get a quote <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-        </div>
-      </div>
-      <div class="ev-stats">
-        <a class="ev-stat" href="events.html#packages"><span class="ev-stat-val">Ksh 2,500</span><span class="ev-stat-key">Full-day conference · per person</span></a>
-        <a class="ev-stat" href="events.html#packages"><span class="ev-stat-val">Ksh 3,000</span><span class="ev-stat-key">Hall hire · from / day</span></a>
-        <a class="ev-stat" href="events.html#packages"><span class="ev-stat-val">Ksh 10,000</span><span class="ev-stat-key">Garden wedding venue · day</span></a>
-        <a class="ev-stat" href="events.html#recreation"><span class="ev-stat-val">50+</span><span class="ev-stat-key">Delegates · theatre style</span></a>
+    <div class="split rv">
+      <div class="split-media"><img src="images/dining/tilapia.webp" alt="Whole fried tilapia with ugali, greens and lime" width="612" height="408" loading="lazy"></div>
+      <div class="split-text">
+        <p class="lbl">Dining in nature</p>
+        <h2 class="sec-title">Fresh from our gardens, served with friendship.</h2>
+        <p>Lake Victoria tilapia, kienyeji chicken and millet ugali with garden greens — African and continental dishes, buffet or à la carte, under the trees. Non-residents are welcome.</p>
+        <a class="link-arrow" href="dining.html">Signature dishes &amp; rates <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- VALUES STRIP -->
-<section class="vstrip" aria-labelledby="vals-h">
-  <div class="max vstrip-inner rv">
-    <div>
-      <p class="lbl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> What guides us</p>
-      <h2 class="vstrip-title" id="vals-h">Our F.R.I.E.N.D.S values</h2>
+    <div class="split rev rv">
+      <div class="split-media"><img src="images/garden.webp" alt="Garden venue at Friends Countryside Hotel" width="900" height="1196" loading="lazy"></div>
+      <div class="split-text">
+        <p class="lbl">Events &amp; conferencing</p>
+        <h2 class="sec-title">Meetings, weddings and retreats among the flowers.</h2>
+        <p>Bright halls, a ten-seat boardroom, PA and projector hire, landscaped garden venues and camping grounds. Full-day conference packages from Ksh 2,500 per person.</p>
+        <a class="link-arrow" href="events.html#packages">Packages &amp; hire rates <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
     </div>
-    <div class="vchips"><a class="vchip" href="about.html#values"><span class="vchip-l">F</span><span class="vchip-t">Friendliness</span></a><a class="vchip" href="about.html#values"><span class="vchip-l">R</span><span class="vchip-t">Respect</span></a><a class="vchip" href="about.html#values"><span class="vchip-l">I</span><span class="vchip-t">Integrity</span></a><a class="vchip" href="about.html#values"><span class="vchip-l">E</span><span class="vchip-t">Efficiency</span></a><a class="vchip" href="about.html#values"><span class="vchip-l">N</span><span class="vchip-t">Nurturing Networks</span></a><a class="vchip" href="about.html#values"><span class="vchip-l">D</span><span class="vchip-t">Dedication</span></a><a class="vchip" href="about.html#values"><span class="vchip-l">S</span><span class="vchip-t">Safety Assured</span></a></div>
-    <a class="link-arrow" href="about.html#values">Read our values <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    <div class="split rv">
+      <div class="split-media"><img src="images/explore/kit-mikayi-wide.webp" alt="Kit Mikayi rock formation near Kisumu" width="1000" height="667" loading="lazy"></div>
+      <div class="split-text">
+        <p class="lbl">Explore Siaya</p>
+        <h2 class="sec-title">Kit Mikayi, Lake Victoria and Kakamega Forest, all within reach.</h2>
+        <p>Six places worth the drive, how to get around from Ng'iya, and the best season to visit.</p>
+        <a class="link-arrow" href="explore.html">Plan a day out <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- REVIEWS -->
-<section class="sec sec-cream" id="reviews" aria-labelledby="rev-h">
+<section class="sec" id="reviews" aria-labelledby="rev-h">
   <div class="max">
     <div class="sec-head sec-head-row rv">
       <div>
-        <p class="lbl"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Guest reviews</p>
+        <p class="lbl">Guest reviews</p>
         <h2 class="sec-title" id="rev-h">Five stars. Every time.</h2>
-        <p class="sec-sub">Perfect scores across all six Airbnb categories — check-in, accuracy, cleanliness, communication, location and value.</p>
       </div>
-      <div class="rating-badge" aria-label="Rated 5.0 out of 5 on Airbnb">
-        <span class="rating-num">5.0</span>
-        <span><span class="rating-stars" aria-hidden="true">★★★★★</span><span class="rating-src">Airbnb · Verified stays</span></span>
-      </div>
+      <div class="rating-badge" aria-label="Rated 5.0 out of 5 on Airbnb"><span class="rating-num">5.0</span><span><span class="rating-stars" aria-hidden="true">★★★★★</span><span class="rating-src">Airbnb · Verified stays</span></span></div>
     </div>
     <div class="rev-grid">
-      <article class="rev-card rv d1">
-        <p class="rev-stars" aria-label="5 stars">★★★★★</p>
-        <p class="rev-text">"The check-in experience was exceptional — smooth, warm, and exactly as described. The location is unlike anywhere else we've stayed in Siaya."</p>
-        <div class="rev-author"><div class="rev-av" aria-hidden="true">A</div><div><p class="rev-name">Airbnb guest</p><p class="rev-src">Verified stay</p></div></div>
-      </article>
-      <article class="rev-card rv d2">
-        <p class="rev-stars" aria-label="5 stars">★★★★★</p>
-        <p class="rev-text">"100% accurate to the listing. The garden is beautiful — we spent more time outside than inside. The host was helpful and responsive throughout."</p>
-        <div class="rev-author"><div class="rev-av" aria-hidden="true">B</div><div><p class="rev-name">Airbnb guest</p><p class="rev-src">Verified stay</p></div></div>
-      </article>
-      <article class="rev-card rv d3">
-        <p class="rev-stars" aria-label="5 stars">★★★★★</p>
-        <p class="rev-text">"Best value stay in the region. Clean rooms, good Wi-Fi, free parking, and a genuinely welcoming atmosphere. Already planning our return."</p>
-        <div class="rev-author"><div class="rev-av" aria-hidden="true">C</div><div><p class="rev-name">Airbnb guest</p><p class="rev-src">Verified stay</p></div></div>
-      </article>
+      <article class="rev-card rv d1"><p class="rev-stars" aria-label="5 stars">★★★★★</p><p class="rev-text">"The check-in experience was exceptional — smooth, warm, and exactly as described. The location is unlike anywhere else we've stayed in Siaya."</p><div class="rev-author"><div class="rev-av" aria-hidden="true">A</div><div><p class="rev-name">Airbnb guest</p><p class="rev-src">Verified stay</p></div></div></article>
+      <article class="rev-card rv d2"><p class="rev-stars" aria-label="5 stars">★★★★★</p><p class="rev-text">"100% accurate to the listing. The garden is beautiful — we spent more time outside than inside. The host was helpful and responsive throughout."</p><div class="rev-author"><div class="rev-av" aria-hidden="true">B</div><div><p class="rev-name">Airbnb guest</p><p class="rev-src">Verified stay</p></div></div></article>
+      <article class="rev-card rv d3"><p class="rev-stars" aria-label="5 stars">★★★★★</p><p class="rev-text">"Best value stay in the region. Clean rooms, good Wi-Fi, free parking, and a genuinely welcoming atmosphere. Already planning our return."</p><div class="rev-author"><div class="rev-av" aria-hidden="true">C</div><div><p class="rev-name">Airbnb guest</p><p class="rev-src">Verified stay</p></div></div></article>
     </div>
   </div>
 </section>
 
-<!-- LEAD -->
-<div class="lead lead-green" role="region" aria-label="Weekend deals sign-up">
-  <div class="lead-row">
-    <div class="rv-l">
-      <div class="lead-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg> Weekend deals</div>
-      <h2 class="lead-title">Be first for weekend specials.</h2>
-      <p class="lead-sub">Last-minute rates and seasonal packages, before they're listed anywhere else.</p>
-      <p class="lead-note">No spam · Unsubscribe any time</p>
-    </div>
-    <div class="rv-r d2">
-      <form class="lead-form" data-lead="deals">
-        <input class="lead-inp" type="email" placeholder="Your email address" required aria-label="Email for weekend deals">
-        <button type="submit" class="btn btn-primary">Join the list</button>
-      </form>
-    </div>
-  </div>
-</div>
-
-<!-- CTA -->
+<!-- BOOK DIRECT -->
 <section class="cta-sec" id="book" aria-labelledby="cta-h">
   <p class="cta-eyebrow rv">Book direct</p>
   <h2 class="cta-title rv" id="cta-h">Ready to escape to the countryside?</h2>
-  <p class="cta-sub rv">Best rates guaranteed when you book with us directly — no platform fees, no deposit.</p>
+  <p class="cta-sub rv">Best rates when you book with us directly — no platform fees, no deposit.</p>
   <div class="cta-btns rv">
-    <button class="btn btn-dark" onclick="FCHBooking.open()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Reserve a Room</button>
+    <button class="btn btn-dark" onclick="FCHBooking.open()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Reserve a Room</button>
     <a class="btn btn-wa" href="https://wa.me/254708036877?text=Hello!%20I'd%20like%20to%20book." target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> WhatsApp</a>
-    <a class="btn btn-secondary" href="tel:+254708036877"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg> +254 708 036 877</a>
   </div>
 </section>
 
