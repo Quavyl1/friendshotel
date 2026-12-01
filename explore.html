@@ -99,6 +99,12 @@
 
 @media(max-width:640px){.season-grid{grid-template-columns:1fr}}
 .x-ic{color:var(--c-cream);margin-bottom:.6rem;display:flex}
+
+/* alignment: balanced rows */
+.exp-grid{grid-template-columns:repeat(3,1fr)}
+.transport-grid,.season-grid{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1000px){.exp-grid{grid-template-columns:repeat(2,1fr)}.transport-grid,.season-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.exp-grid,.transport-grid,.season-grid{grid-template-columns:1fr}}
 </style></head><body><a href="#main" class="sr-only">Skip to main content</a>
 <div id="prog" aria-hidden="true"></div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -237,7 +243,6 @@
   </div>
 </section>
 
-<p class="photo-credits" style="max-width:1200px;margin:-1.5rem auto 0;padding:0 var(--gutter) 2.5rem;font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint)">Destination photos: Wikimedia Commons, Kisumu County Tourism and travel publishers — see images/explore/SOURCES.md</p>
 
 <!-- GETTING AROUND -->
 <section class="sec" style="background:var(--bg-deep)" aria-labelledby="transport-h">

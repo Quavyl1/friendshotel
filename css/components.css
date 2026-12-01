@@ -860,3 +860,37 @@ body { background: #0A2015; }
 .airbnb-features li::before { content: none; }
 .airbnb-features li svg { flex-shrink: 0; margin-top: .2rem; color: var(--c-cream); }
 .amenity-item svg { color: var(--c-cream); flex-shrink: 0; }
+
+
+/* =============================================================
+   V8 ALIGNMENT — uniform button metrics, balanced grids,
+   consistent card alignment
+   ============================================================= */
+/* every button shares the same box: filled buttons get a transparent border so heights match outlined ones */
+.btn { border: 1.5px solid transparent; line-height: 1.2; }
+.btn-primary, .btn-lime, .btn-dark { border-color: transparent; }
+.btn-secondary, .btn-wa, .btn-ghost, .btn-outline-lime { border-width: 1.5px; }
+.link-arrow { padding: .72em 1.4em; line-height: 1.2; }
+.hero-actions .btn, .cta-btns .btn, .about-links .btn { min-height: 3.4rem; padding-top: 0; padding-bottom: 0; display: inline-flex; align-items: center; }
+.cta-btns { align-items: center; }
+.cnav-right .btn { min-height: 2.5rem; padding-top: 0 !important; padding-bottom: 0 !important; display: inline-flex; align-items: center; }
+.room-foot-actions .btn, .room-foot .link-arrow { min-height: 2.3rem; }
+
+/* cards: one alignment per card, equal heights in a row */
+.airbnb-card { text-align: left; align-items: flex-start; }
+.airbnb-card .btn { width: 100%; justify-content: center; }
+.airbnb-grid { display: flex; flex-wrap: wrap; justify-content: center; }
+.airbnb-card { flex: 1 1 220px; max-width: 300px; }
+.friends-val-grid { display: flex; flex-wrap: wrap; justify-content: center; }
+.friends-val-card { flex: 1 1 280px; max-width: 360px; }
+.dish-card, .pkg-card, .rev-card, .room-card, .ev-card, .exp-card { height: 100%; }
+.dishes-grid, .pkg-grid, .rev-grid, .rooms-grid, .events-grid { align-items: stretch; }
+
+/* footer columns start on one line */
+.ft-main > * { align-self: start; }
+.ft-col h4 { margin-top: .4rem; }
+.ft-brand2 { padding-top: 0; }
+
+/* contact action cards: anchor and button render identically */
+.contact-action { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; width: 100%; height: 100%; font: inherit; }
+.contact-actions { align-items: stretch; }
