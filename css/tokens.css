@@ -4,10 +4,17 @@
    ============================================================ */
 :root {
   /* ── Primitive colour tokens ────────────────────────────── */
-  --c-green-950: #030C06;
-  --c-green-900: #041009;
-  --c-green-800: #0D2818;
-  --c-green-700: #1A3D24;
+  --c-green-950: #040F08;
+  --c-green-900: #06160D;
+  --c-green-800: #0E2A1A;
+  --c-green-700: #1B4128;
+  --c-gold:       #E6B94F;
+  --c-gold-light: #F4D483;
+  --c-gold-dark:  #B98A2B;
+  --primary:      var(--c-gold);
+  --primary-ink:  #1B1406;
+  --gold-glow:    rgba(230,185,79,.32);
+  --bg-cream:     #F6F1E6;
   --c-green-600: #22543a;
   --c-green-500: #2d7a4f;
   --c-lime-400:  #4ade80;
@@ -110,6 +117,7 @@ input, select, textarea { font: inherit; }
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .rv, .rv-l, .rv-r, .rv-s { opacity: 1 !important; transform: none !important; }
 }
 
 /* ── UTILITY CLASSES ────────────────────────────────────────── */

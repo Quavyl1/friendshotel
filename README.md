@@ -110,7 +110,8 @@ To provide quality, affordable, safe, and comfortable accommodation through pers
 
 ## Website Architecture
 
-- `index.html`: Conversion-optimized home page featuring trust badges, hotel rooms, furnished Airbnbs, signature dining, and real photo gallery
+- `index.html`: Simplified, conversion-first home page — hero (primary gold CTA + WhatsApp secondary), icon highlights band, story, “Plan your stay” hub linking to every page, rooms preview, dining teaser, gallery, events teaser, F.R.I.E.N.D.S strip, reviews with the 5.0 Airbnb badge, and a gold book-direct CTA
+- `dining.html`: Dining in Nature — culinary identity, the five signature dishes with WhatsApp ordering, and meal/tea rates
 - `rooms.html`: Detailed accommodation page with hotel rooms, furnished Airbnb rates, and 3-step interactive booking modal
 - `events.html`: Conferences, wedding venues, packages, equipment rental, camping recreation, and quote form
 - `about.html`: Hotel story, Vision & Mission, F.R.I.E.N.D.S core values, and establishments network
@@ -120,6 +121,13 @@ To provide quality, affordable, safe, and comfortable accommodation through pers
 - `netlify.toml`: Deployment and security headers configuration
 
 ---
+
+## Design System
+
+- **Palette**: forest greens (`--c-green-950…700`) with a **gold primary** (`--c-gold` #E6B94F) for the single primary CTA and prices, leaf-green (`--accent`) for nature labels/icons, and a cream section (`--bg-cream`) for rhythm.
+- **CTA hierarchy**: `.btn-primary` (solid gold, bold, larger) vs `.btn-secondary` / `.btn-wa` (outlined, lighter, smaller) — one primary action per block.
+- **Navbar**: always visible; the emblem logo sits alone in the centre, links split left/right, Call + Reserve on the right, hamburger on ≤960 px.
+- **Footer**: emblem centred above the wordmark, embedded Google Maps pin, full site links, FAQ.
 
 ## Netlify Deployment
 
