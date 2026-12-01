@@ -129,6 +129,10 @@ To provide quality, affordable, safe, and comfortable accommodation through pers
 - **Navbar**: always visible; the emblem logo sits alone in the centre, links split left/right, Call + Reserve on the right, hamburger on ≤960 px.
 - **Footer**: emblem centred above the wordmark, embedded Google Maps pin, full site links, FAQ.
 
+## Map pin
+
+All maps and "Open in Google Maps / Get directions" links use one coordinate pair: **0.04624, 34.38069** — estimated from the brochure ("700 m from Ng'iya Market towards Wagwer Secondary School") using OpenStreetMap's Ng'iya market node and the school's Plus Code. Replace it with the exact gate coordinates (right-click → "What's here?" in Google Maps) when confirmed; the old pin pointed at Friends Guest House in Siaya town.
+
 ## Netlify Deployment
 
 This site is statically generated and ready for direct Netlify deployment:

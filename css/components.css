@@ -845,3 +845,11 @@ body { background: #0A2015; }
 @media (max-width: 1100px) { .ft-main { grid-template-columns: 1fr 1fr 1fr; } .ft-brand2 { grid-column: 1 / -1; } .ft-findus { grid-column: 1 / -1; max-width: 520px; } }
 @media (max-width: 720px)  { .ft-main { grid-template-columns: 1fr 1fr; } .ft-faq-inner { grid-template-columns: 1fr; } .ft-faq .faq-grid { grid-template-columns: 1fr; } }
 @media (max-width: 480px)  { .ft-main { grid-template-columns: 1fr; } .ft-bottom2 { flex-direction: column; text-align: center; } }
+
+
+/* ── V6.1 MAP LINKS ─────────────────────────────────────────── */
+.ft-map2 .ft-map-pin { pointer-events: auto; text-decoration: none; transition: background .3s, transform .3s; }
+.ft-map2 .ft-map-pin:hover { background: #fff; transform: translateY(-1px); }
+.ft-map-go { position: absolute; right: .6rem; bottom: .6rem; display: inline-flex; align-items: center; gap: .35rem; background: rgba(4,14,8,.86); color: #fff; border: 1px solid rgba(246,241,231,.35); font-family: var(--ff-mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; padding: .38em .75em; border-radius: var(--r-pill); backdrop-filter: blur(6px); transition: background .3s, border-color .3s; }
+.ft-map-go:hover { background: var(--c-green-700); border-color: #fff; }
+.ft-dir-row { display: flex; gap: 1.1rem; flex-wrap: wrap; }
