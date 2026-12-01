@@ -337,6 +337,6 @@
      4. Copy that new webhook's URL into OFFERS_READ_URL above
 
    Until then, the offers section always shows the 3 demo cards,
-   so the site never looks broken. But new offers published from
+   so the site never looks broken, but new offers published from
    the staff dashboard won't appear publicly until this is wired.
    ============================================================ */
