@@ -57,6 +57,20 @@ a.ev-stat:hover{transform:translateY(-3px);border-color:rgba(246,241,231,.55)}
 .ev-stat-key{font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);line-height:1.5}
 .ev-stat-key svg{vertical-align:middle}
 @media(max-width:860px){.story-grid{grid-template-columns:1fr}.story-img{order:-1;aspect-ratio:16/10}}
+
+/* menu-card list */
+.menu-wrap{max-width:880px}
+.menu-list{list-style:none;border-top:1px solid rgba(246,241,231,.14)}
+.menu-row{display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:baseline;padding:1.15rem 0;border-bottom:1px solid rgba(246,241,231,.1)}
+.menu-name{font-family:var(--ff-serif);font-size:var(--step-2);font-weight:700;color:#fff;line-height:1.15}
+.menu-time{font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(246,241,231,.6);margin-left:.5rem;font-weight:400}
+.menu-desc{font-size:var(--step--1);color:var(--text-muted);line-height:1.6;margin-top:.3rem;max-width:58ch}
+.menu-price{font-family:var(--ff-mono);font-size:.8rem;letter-spacing:.08em;color:#fff;white-space:nowrap;text-align:right}
+.menu-price span{display:block;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(246,241,231,.55);margin-top:.15rem}
+.menu-row .link-arrow{display:inline-flex;align-items:center;gap:.45rem;padding:.55em 1.1em;border:1.5px solid rgba(246,241,231,.45);border-radius:var(--r-pill);font-size:.78rem;font-weight:600;color:#fff;white-space:nowrap;transition:background .35s,border-color .35s}
+.menu-row .link-arrow:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.menu-note{margin-top:1.1rem;font-size:.78rem;color:var(--text-faint);line-height:1.6}
+@media(max-width:560px){.menu-row{grid-template-columns:1fr}.menu-price{text-align:left}.menu-price span{display:inline;margin-left:.4rem}}
 </style>
 </head>
 <body>
@@ -193,20 +207,33 @@ a.ev-stat:hover{transform:translateY(-3px);border-color:rgba(246,241,231,.55)}
 
 <p class="photo-credits" style="max-width:1200px;margin:-1.5rem auto 0;padding:0 var(--gutter) 2.5rem;font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(14,42,26,.55)">Dish photos: Wikimedia Commons and Kenyan food publishers — see images/dining/SOURCES.md</p>
 
-<!-- RATES -->
+<!-- MEALS & TEAS -->
 <section class="sec" style="background:var(--bg-deep)" id="rates" aria-labelledby="rates-h">
-  <div class="max">
+  <div class="max menu-wrap">
     <div class="sec-head rv">
       <p class="lbl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg> Meals &amp; teas</p>
-      <h2 class="sec-title" id="rates-h">Simple, honest prices.</h2>
+      <h2 class="sec-title" id="rates-h">What's on, and when.</h2>
+      <p class="sec-sub">Mornings start with tea and something warm from the kitchen; lunch comes from the garden harvest and the day's catch. Everything is prepared to order.</p>
     </div>
-    <div class="ev-stats rv" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))">
-      <div class="ev-stat"><span class="ev-stat-val">Ksh 500</span><span class="ev-stat-key">10 a.m. tea · tea, mandazi, egg, cooked bananas · per person</span></div>
-      <div class="ev-stat"><span class="ev-stat-val">Ksh 700</span><span class="ev-stat-key">À la carte lunch · protein, starch, vegetables, fruit, soda &amp; water</span></div>
-      <div class="ev-stat"><span class="ev-stat-val">Ksh 2,500</span><span class="ev-stat-key">Full-day conference package incl. buffet lunch · per person</span></div>
-      <a class="ev-stat" href="events.html#packages"><span class="ev-stat-val">Catering</span><span class="ev-stat-key">Weddings, retreats &amp; outside catering · get a quote <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a>
-    </div>
-    <p class="sec-sub rv" style="margin-top:1.5rem">Buffet menus, breakfast inclusion and group rates are confirmed at booking. Prices in Kenya Shillings.</p>
+    <ul class="menu-list rv">
+      <li class="menu-row">
+        <div><p class="menu-name">Morning tea <span class="menu-time">10 a.m.</span></p><p class="menu-desc">Tea with mandazi, an egg and cooked bananas.</p></div>
+        <p class="menu-price">Ksh 500 <span>per person</span></p>
+      </li>
+      <li class="menu-row">
+        <div><p class="menu-name">Lunch, à la carte</p><p class="menu-desc">A protein, a starch, vegetables and fruit, with a soda and water.</p></div>
+        <p class="menu-price">Ksh 700 <span>per person</span></p>
+      </li>
+      <li class="menu-row">
+        <div><p class="menu-name">Breakfast &amp; dinner</p><p class="menu-desc">The traditional breakfast and evening meals for residents; non-residents are welcome with a little notice.</p></div>
+        <p class="menu-price"><span>on request</span></p>
+      </li>
+      <li class="menu-row">
+        <div><p class="menu-name">Groups, meetings &amp; catering</p><p class="menu-desc">Buffet lunches for conferences, and outside catering for weddings and retreats.</p></div>
+        <a class="link-arrow" href="events.html#packages">Packages <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </li>
+    </ul>
+    <p class="menu-note rv">Prices in Kenya shillings. Buffet menus, breakfast inclusion and group rates are confirmed when you book.</p>
   </div>
 </section>
 
