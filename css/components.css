@@ -853,3 +853,10 @@ body { background: #0A2015; }
 .ft-map-go { position: absolute; right: .6rem; bottom: .6rem; display: inline-flex; align-items: center; gap: .35rem; background: rgba(4,14,8,.86); color: #fff; border: 1px solid rgba(246,241,231,.35); font-family: var(--ff-mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; padding: .38em .75em; border-radius: var(--r-pill); backdrop-filter: blur(6px); transition: background .3s, border-color .3s; }
 .ft-map-go:hover { background: var(--c-green-700); border-color: #fff; }
 .ft-dir-row { display: flex; gap: 1.1rem; flex-wrap: wrap; }
+
+
+/* ── V7 AMENITY ICONS ───────────────────────────────────────── */
+.airbnb-features li { display: flex; align-items: flex-start; gap: .5rem; }
+.airbnb-features li::before { content: none; }
+.airbnb-features li svg { flex-shrink: 0; margin-top: .2rem; color: var(--c-cream); }
+.amenity-item svg { color: var(--c-cream); flex-shrink: 0; }
