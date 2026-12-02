@@ -534,9 +534,18 @@ body {
 }
 
 /* All main content sections on cream */
-.sec, .sec-cream {
-  background: #F6F0E3 !important;
+.sec {
+  background: #F6F0E3;
   color: #252824 !important;
+  padding: clamp(1.85rem, 3.2vw, 2.85rem) var(--gutter) !important;
+}
+.sec.sec-cream, #discover {
+  background: #F6F0E3 !important;
+  padding: clamp(1.85rem, 3.2vw, 2.85rem) var(--gutter) !important;
+}
+#rooms, #reviews, .sec-deep {
+  background: #EDE5D5 !important;
+  padding: clamp(1.85rem, 3.2vw, 2.85rem) var(--gutter) !important;
 }
 
 /* Typography on cream backgrounds */
@@ -896,6 +905,7 @@ body {
 .cta-sec {
   background: linear-gradient(135deg, #0E4D34 0%, #093322 100%) !important;
   border-top: 2px solid rgba(200, 169, 107, 0.3) !important;
+  padding: clamp(2.25rem, 4.5vw, 3.5rem) var(--gutter) !important;
 }
 .cta-eyebrow {
   color: #C8A96B !important;

@@ -69,8 +69,8 @@
   --space-s:   clamp(0.75rem, 1.5vw, 1.25rem);
   --space-m:   clamp(1.25rem, 3vw,   2rem);
   --space-l:   clamp(2rem,    5vw,   3.5rem);
-  --space-xl:  clamp(3rem,    7vw,   5rem);
-  --space-2xl: clamp(4rem,    10vw,  7rem);
+  --space-xl:  clamp(1.75rem, 3.5vw, 2.75rem);
+  --space-2xl: clamp(2rem, 4vw, 3.25rem);
 
   /* ── Page gutter ────────────────────────────────────────── */
   --gutter: clamp(1.25rem, 5vw, 4rem);
