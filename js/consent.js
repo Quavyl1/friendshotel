@@ -63,24 +63,25 @@
     var css = document.createElement('style');
     css.id = 'fchConsentCss';
     css.textContent =
-      '.fchc{position:fixed;left:1rem;bottom:1rem;z-index:250;width:min(440px,calc(100vw - 2rem));' +
-      'background:#0f2414;border:1px solid rgba(246,241,231,.25);border-radius:16px;padding:1.15rem 1.2rem 1.1rem;' +
-      'box-shadow:0 20px 60px rgba(0,0,0,.55);color:#F7F4EE;font-family:"Outfit",system-ui,sans-serif;' +
-      'transform:translateY(24px);opacity:0;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .35s}' +
+      '.fchc{position:fixed;left:1.25rem;bottom:1.25rem;z-index:999;width:min(295px,calc(100vw - 2rem));' +
+      'background:#FFFFFF;border:1.5px solid rgba(14,77,52,.22);border-radius:14px;padding:.85rem 1rem .85rem;' +
+      'box-shadow:0 12px 36px rgba(37,40,36,.2);color:#252824;font-family:"Outfit",system-ui,sans-serif;' +
+      'transform:translateY(16px);opacity:0;transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .3s}' +
       '.fchc.show{transform:none;opacity:1}' +
-      '.fchc-title{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.3rem;font-weight:700;margin:0 0 .3rem;line-height:1.15}' +
-      '.fchc-text{font-size:.84rem;line-height:1.6;color:rgba(247,244,238,.8);margin:0 0 .9rem}' +
-      '.fchc-text a{color:#F6F1E7;text-decoration:underline;text-underline-offset:2px}' +
-      '.fchc-row{display:flex;gap:.55rem;flex-wrap:wrap}' +
-      '.fchc-btn{flex:1;min-width:130px;padding:.7em 1em;border-radius:10px;font:600 .84rem "Outfit",system-ui,sans-serif;cursor:pointer;' +
-      'transition:transform .18s cubic-bezier(.34,1.56,.64,1),background .2s,border-color .2s}' +
-      '.fchc-btn:hover{transform:translateY(-1px)}' +
-      '.fchc-accept{background:#F6F1E7;color:#041009;border:1.5px solid #F6F1E7}' +
-      '.fchc-accept:hover{background:#FFFFFF;border-color:#FFFFFF}' +
-      '.fchc-reject{background:transparent;color:#F7F4EE;border:1.5px solid rgba(247,244,238,.35)}' +
-      '.fchc-reject:hover{background:rgba(247,244,238,.08)}' +
-      '.fchc-btn:focus-visible{outline:2px solid #F6F1E7;outline-offset:3px}' +
-      '@media(max-width:520px){.fchc{left:.6rem;right:.6rem;bottom:.6rem;width:auto}}';
+      '.fchc-header{display:flex;align-items:center;gap:.4rem;margin-bottom:.25rem}' +
+      '.fchc-title{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.05rem;font-weight:700;color:#0E4D34;margin:0;line-height:1.2}' +
+      '.fchc-text{font-size:.78rem;line-height:1.45;color:#252824;margin:0 0 .75rem}' +
+      '.fchc-text a{color:#0E4D34;text-decoration:underline;text-underline-offset:2px;font-weight:600}' +
+      '.fchc-text a:hover{color:#C65A35}' +
+      '.fchc-actions{display:flex;flex-direction:column;gap:.38rem}' +
+      '.fchc-btn{width:100%;padding:.48em .85em;border-radius:50px;font:600 .76rem "Outfit",system-ui,sans-serif;cursor:pointer;' +
+      'display:flex;align-items:center;justify-content:center;transition:all .2s ease;border:1.5px solid transparent}' +
+      '.fchc-accept{background:#C65A35;color:#FFFFFF;box-shadow:0 2px 8px rgba(198,90,53,.25)}' +
+      '.fchc-accept:hover{background:#AF4D2B;transform:translateY(-1px)}' +
+      '.fchc-reject{background:transparent;color:#252824;border-color:rgba(37,40,36,.3)}' +
+      '.fchc-reject:hover{background:rgba(14,77,52,.06);border-color:#0E4D34;color:#0E4D34;transform:translateY(-1px)}' +
+      '.fchc-btn:focus-visible{outline:2px solid #C65A35;outline-offset:2px}' +
+      '@media(max-width:480px){.fchc{left:.75rem;right:.75rem;bottom:.75rem;width:auto}}';
     document.head.appendChild(css);
   }
 
@@ -112,13 +113,15 @@
     banner.setAttribute('aria-live', 'polite');
     banner.setAttribute('aria-label', 'Cookie preferences');
     banner.innerHTML =
-      '<p class="fchc-title">Your cookie choice</p>' +
-      '<p class="fchc-text">Essential cookies keep this site working. With your OK we also use analytics to see which pages ' +
-      'help guests, so we can improve the site. We never use advertising cookies. ' +
-      '<a href="#" id="fchcPolicy">Read the cookie policy</a>.</p>' +
-      '<div class="fchc-row">' +
-      '<button type="button" class="fchc-btn fchc-reject" id="fchcReject">Essential only</button>' +
-      '<button type="button" class="fchc-btn fchc-accept" id="fchcAccept">Accept analytics</button>' +
+      '<div class="fchc-header">' +
+      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C8A96B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 10 10 4 4 0 0 1-5 5 4 4 0 0 1-5-5c0-2-2-4-4-4a4 4 0 0 1-4-4 10 10 0 0 1 8-2z"/></svg>' +
+      '<p class="fchc-title">Cookie Preferences</p>' +
+      '</div>' +
+      '<p class="fchc-text">Essential cookies keep this site working and secure. With your OK we also use analytics. ' +
+      '<a href="#" id="fchcPolicy">Cookie Policy</a>.</p>' +
+      '<div class="fchc-actions">' +
+      '<button type="button" class="fchc-btn fchc-accept" id="fchcAccept">Accept cookies</button>' +
+      '<button type="button" class="fchc-btn fchc-reject" id="fchcReject">Reject non-essential</button>' +
       '</div>';
     document.body.appendChild(banner);
     document.getElementById('fchcAccept').addEventListener('click', function () { choose(true); });
