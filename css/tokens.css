@@ -3,46 +3,55 @@
    Fluid type: utopia-scale  |  Palette: Nature-forward vivid
    ============================================================ */
 :root {
-  /* ── Primitive colour tokens ────────────────────────────── */
-  --c-green-950: #040F08;
-  --c-green-900: #06160D;
-  --c-green-800: #0E2A1A;
-  --c-green-700: #1B4128;
-  --c-blush:       #F6F1E7;
-  --c-rose-ink:    #1B4128;
-  --c-blush-light: #FFFFFF;
-  --c-blush-dark:  #1B4128;
-  --primary:      var(--c-blush);
-  --primary-ink:   #06160D;
-  --blush-glow:    rgba(246,241,231,.32);
-  --bg-cream:      #F6F1E7;
-  --c-green-600: #22543a;
-  --c-green-500: #2d7a4f;
-  --c-lime-400:  #F6F1E7;
-  --c-lime-300:  #FFFFFF;
-  --c-lime-500:  #3C8C5A;
-  --c-amber:     #92400e;
-  --c-terra:     #1B4128;
-  --c-wa:        #25D366;
-  --c-ivory:     #FFFFFF;
-  --c-cream:     #F6F1E7;
-  --c-sand:      #F0EBE0;
-  --c-fog:       #9ca38f;
-  --c-white:     #FFFFFF;
+  /* ── Official Brand Colour Palette ───────────────────────── */
+  --c-forest:        #1F5D45; /* Header, navigation, primary sections */
+  --c-forest-dark:   #154533; /* Deep forest contrast */
+  --c-forest-light:  #287859; /* Soft forest accent */
 
-  /* ── Semantic tokens ────────────────────────────────────── */
-  --bg-base:     linear-gradient(180deg, #0F2C1C 0%, #0A2015 100%);
-  --bg-deep:     linear-gradient(180deg, #081C11 0%, #06160D 100%);
-  --bg-light:    var(--c-cream);
-  --bg-sand:     var(--c-sand);
-  --accent:      var(--c-cream);
-  --accent-dim:  rgba(246,241,231,.12);
-  --accent-glow: rgba(246,241,231,.25);
-  --text-primary: var(--c-ivory);
-  --text-muted:  rgba(246,241,231,.8);
-  --text-faint:  rgba(246,241,231,.62);
-  --border:      rgba(246,241,231,.1);
-  --border-light: rgba(26,61,36,.1);
+  --c-cream:         #F6F0E3; /* Main backgrounds */
+  --bg-cream:        #F6F0E3; /* Main backgrounds */
+  --c-cream-card:    #FFFFFF; /* Surface cards on cream background */
+
+  --c-terracotta:    #C65A35; /* CTA buttons, highlights, offers */
+  --c-terra-hover:   #AF4D2B; /* Hover state for CTA buttons */
+  --primary:         var(--c-terracotta);
+  --primary-ink:     #FFFFFF;
+
+  --c-charcoal:      #252824; /* Body text */
+  --text-primary:    var(--c-charcoal);
+  --text-muted:      rgba(37, 40, 36, 0.82);
+  --text-faint:      rgba(37, 40, 36, 0.62);
+
+  --c-gold:          #C8A96B; /* Small luxury accents */
+  --c-gold-light:    #DFC797;
+  --accent:          var(--c-gold);
+  --accent-dim:      rgba(200, 169, 107, 0.15);
+  --accent-glow:     rgba(198, 90, 53, 0.3);
+
+  /* Legacy & Semantic mappings */
+  --c-green-950:     #154533;
+  --c-green-900:     #1F5D45;
+  --c-green-800:     #1F5D45;
+  --c-green-700:     #1F5D45;
+  --c-green-600:     #287859;
+  --c-green-500:     #1F5D45;
+  --c-terra:         #C65A35;
+  --c-blush:         #C65A35;
+  --c-blush-light:   #C65A35;
+  --c-blush-dark:    #AF4D2B;
+  --c-rose-ink:      #1F5D45;
+  --c-lime-400:      #C65A35;
+  --c-lime-300:      #AF4D2B;
+  --c-wa:            #25D366;
+  --c-white:         #FFFFFF;
+  --c-ivory:         #F6F0E3;
+
+  /* Section backgrounds */
+  --bg-base:         var(--c-cream);
+  --bg-deep:         #EDE5D5;
+  --bg-light:        #FFFFFF;
+  --border:          rgba(31, 93, 69, 0.15);
+  --border-light:    rgba(31, 93, 69, 0.08);
 
   /* ── Typography scale (fluid, Utopia-inspired) ──────────── */
   --step--1: clamp(0.75rem, 0.72rem + 0.18vw, 0.84rem);
@@ -99,8 +108,8 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust
 body {
   font-family: var(--ff-sans);
   font-size: var(--step-0);
-  background: var(--bg-base);
-  color: var(--text-primary);
+  background: var(--c-cream);
+  color: var(--c-charcoal);
   line-height: 1.65;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;

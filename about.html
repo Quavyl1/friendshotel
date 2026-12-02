@@ -63,7 +63,7 @@
 }
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .about-hero-title{
-  font-family:var(--ff-serif);font-size:var(--step-6);font-weight:700;color:var(--c-ivory);line-height:1;
+  font-family:var(--ff-serif);font-size:var(--step-6);font-weight:700;color:#1F5D45;line-height:1;
   animation:fadeUp 1.2s var(--ease-out) .38s both;
 }
 .about-hero-title em{font-style:italic;color:var(--accent)}
@@ -74,7 +74,7 @@
 
 /* ── STORY SECTION ───────────────────────────────────────── */
 .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.5rem,6vw,5rem);align-items:center}
-.story-title{font-family:var(--ff-serif);font-size:var(--step-5);font-weight:700;line-height:1.1;color:var(--c-ivory);margin-bottom:1.1rem}
+.story-title{font-family:var(--ff-serif);font-size:var(--step-5);font-weight:700;line-height:1.1;color:#1F5D45;margin-bottom:1.1rem}
 .story-title em{font-style:italic;color:var(--accent)}
 .story-body{font-size:var(--step-0);color:var(--text-muted);line-height:1.85;margin-bottom:1rem}
 .story-img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-m)}
@@ -82,7 +82,7 @@
 /* ── VALUES ──────────────────────────────────────────────── */
 .values-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:1.25rem}
 .value-card{
-  background:rgba(26,61,36,.3);border:1px solid var(--border);border-radius:var(--r-m);
+  background:#FFFFFF;border:1px solid var(--border);border-radius:var(--r-m);
   padding:clamp(1.5rem,3vw,2rem);text-align:left;
   transition:transform .25s var(--ease-out),box-shadow .25s,border-color .25s;
 }
@@ -91,7 +91,7 @@
   width:52px;height:52px;border-radius:50%;background:var(--accent-dim);
   display:flex;align-items:center;justify-content:center;color:var(--accent);margin-bottom:1.1rem;
 }
-.value-name{font-family:var(--ff-serif);font-size:var(--step-2);font-weight:700;color:var(--c-ivory);margin-bottom:.5rem}
+.value-name{font-family:var(--ff-serif);font-size:var(--step-2);font-weight:700;color:#1F5D45;margin-bottom:.5rem}
 .value-desc{font-size:var(--step--1);color:var(--text-muted);line-height:1.7}
 
 /* ── TIMELINE ────────────────────────────────────────────── */
@@ -100,8 +100,8 @@
 .tl-item{position:relative;padding-bottom:2rem}
 .tl-item:last-child{padding-bottom:0}
 .tl-dot{position:absolute;left:-2rem;top:.3rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--c-green-800), 0 0 0 5px var(--border)}
-.tl-year{font-family:var(--ff-mono);font-size:var(--step--1);letter-spacing:.18em;text-transform:uppercase;color:var(--c-blush-light);margin-bottom:.3rem}
-.tl-title{font-family:var(--ff-serif);font-size:var(--step-2);font-weight:700;color:var(--c-ivory);margin-bottom:.35rem}
+.tl-year{font-family:var(--ff-mono);font-size:var(--step--1);letter-spacing:.18em;text-transform:uppercase;color:#C65A35;margin-bottom:.3rem}
+.tl-title{font-family:var(--ff-serif);font-size:var(--step-2);font-weight:700;color:#1F5D45;margin-bottom:.35rem}
 .tl-desc{font-size:var(--step--1);color:var(--text-muted);line-height:1.7}
 
 /* ── TEAM ────────────────────────────────────────────────── */
@@ -111,7 +111,7 @@
   width:110px;height:110px;border-radius:50%;object-fit:cover;margin:0 auto 1rem;
   border:3px solid rgba(246,241,231,.25);
 }
-.team-name{font-family:var(--ff-serif);font-size:var(--step-2);font-weight:700;color:var(--c-ivory);margin-bottom:.15rem}
+.team-name{font-family:var(--ff-serif);font-size:var(--step-2);font-weight:700;color:#1F5D45;margin-bottom:.15rem}
 .team-role{font-family:var(--ff-mono);font-size:var(--step--1);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem}
 .team-bio{font-size:var(--step--1);color:var(--text-muted);line-height:1.65;max-width:26ch;margin:0 auto}
 
@@ -122,7 +122,7 @@
   display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;
 }
 .commit-stat{text-align:center}
-.commit-val{font-family:var(--ff-serif);font-size:var(--step-5);font-weight:700;color:var(--c-blush-light);line-height:1}
+.commit-val{font-family:var(--ff-serif);font-size:var(--step-5);font-weight:700;color:#C65A35;line-height:1}
 .commit-key{font-family:var(--ff-mono);font-size:var(--step--1);letter-spacing:.14em;text-transform:uppercase;color:rgba(247,244,238,.62);margin-top:.4rem;line-height:1.4}
 
 @media(max-width:860px){
@@ -218,15 +218,15 @@
 <section class="sec" style="background:var(--bg-deep)" id="vision-mission" aria-labelledby="vm-h">
   <div class="max">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:2rem" class="rv">
-      <div style="background:rgba(26,61,36,.3);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:var(--r-m);padding:clamp(1.75rem,3vw,2.5rem)">
+      <div style="background:#FFFFFF;border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:var(--r-m);padding:clamp(1.75rem,3vw,2.5rem)">
         <p class="lbl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg> Where We Are Going</p>
-        <h3 style="font-family:var(--ff-serif);font-size:var(--step-4);font-weight:700;color:var(--c-ivory);margin-top:.4rem;margin-bottom:1rem">Our Vision</h3>
+        <h3 style="font-family:var(--ff-serif);font-size:var(--step-4);font-weight:700;color:#1F5D45;margin-top:.4rem;margin-bottom:1rem">Our Vision</h3>
         <p style="font-size:var(--step-0);color:var(--text-muted);line-height:1.75">To be a preferred destination for exceptional hospitality, outstanding comfort, and memorable guest experiences in a welcoming natural environment.</p>
       </div>
 
-      <div style="background:rgba(26,61,36,.3);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:var(--r-m);padding:clamp(1.75rem,3vw,2.5rem)">
+      <div style="background:#FFFFFF;border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:var(--r-m);padding:clamp(1.75rem,3vw,2.5rem)">
         <p class="lbl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> What We Deliver Daily</p>
-        <h3 style="font-family:var(--ff-serif);font-size:var(--step-4);font-weight:700;color:var(--c-ivory);margin-top:.4rem;margin-bottom:1rem">Our Mission</h3>
+        <h3 style="font-family:var(--ff-serif);font-size:var(--step-4);font-weight:700;color:#1F5D45;margin-top:.4rem;margin-bottom:1rem">Our Mission</h3>
         <p style="font-size:var(--step-0);color:var(--text-muted);line-height:1.75">To provide quality, affordable, safe, and comfortable accommodation through personalized service, professionalism, genuine hospitality, and environmental responsibility.</p>
       </div>
     </div>
@@ -238,7 +238,7 @@
   <div class="max">
     <div class="rv" style="margin-bottom:clamp(2rem,5vh,3.5rem)">
       <p class="lbl">Our Guiding Principles</p>
-      <h2 style="font-family:var(--ff-serif);font-size:var(--step-5);font-weight:700;color:var(--c-ivory);margin-top:.25rem" id="values-h">The F.R.I.E.N.D.S Core Values</h2>
+      <h2 style="font-family:var(--ff-serif);font-size:var(--step-5);font-weight:700;color:#1F5D45;margin-top:.25rem" id="values-h">The F.R.I.E.N.D.S Core Values</h2>
       <p style="font-size:var(--step-0);color:var(--text-muted);max-width:58ch;margin-top:.75rem;line-height:1.75">Seven fundamental commitments upheld across all our properties, ensuring warmth, integrity, safety, and twice the comfort.</p>
     </div>
 
@@ -294,19 +294,19 @@
     <div style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:clamp(2rem,5vw,4rem);align-items:center" class="rv">
       <div>
         <p class="lbl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> The Friends Family</p>
-        <h2 style="font-family:var(--ff-serif);font-size:var(--step-5);font-weight:700;color:var(--c-ivory);margin-top:.25rem" id="est-h">Our Network of Establishments</h2>
+        <h2 style="font-family:var(--ff-serif);font-size:var(--step-5);font-weight:700;color:#1F5D45;margin-top:.25rem" id="est-h">Our Network of Establishments</h2>
         <p style="font-size:var(--step-0);color:var(--text-muted);line-height:1.75;margin-top:1rem;margin-bottom:1.5rem">Whether you need a tranquil countryside escape, town-center convenience, or self-catering furnished apartments for your family, Friends Hotels has the perfect accommodation across Siaya.</p>
 
         <div style="display:flex;flex-direction:column;gap:1rem;margin-bottom:2rem">
-          <div style="background:rgba(26,61,36,.25);border:1px solid var(--border);border-left:3px solid var(--accent);padding:1rem 1.25rem;border-radius:0 var(--r-s) var(--r-s) 0">
+          <div style="background:#FFFFFF;border:1px solid var(--border);border-left:3px solid var(--accent);padding:1rem 1.25rem;border-radius:0 var(--r-s) var(--r-s) 0">
             <h4 style="font-family:var(--ff-serif);font-size:var(--step-1);font-weight:700;color:var(--c-ivory)">Friends Countryside Hotel • Ng’iya</h4>
             <p style="font-size:var(--step--1);color:var(--text-muted);margin-top:.25rem">Our flagship 5-star rated retreat 700m from Ng’iya Market. Garden rooms, executive suites, farm-to-table restaurant, and conference halls.</p>
           </div>
-          <div style="background:rgba(26,61,36,.25);border:1px solid var(--border);border-left:3px solid var(--accent);padding:1rem 1.25rem;border-radius:0 var(--r-s) var(--r-s) 0">
+          <div style="background:#FFFFFF;border:1px solid var(--border);border-left:3px solid var(--accent);padding:1rem 1.25rem;border-radius:0 var(--r-s) var(--r-s) 0">
             <h4 style="font-family:var(--ff-serif);font-size:var(--step-1);font-weight:700;color:var(--c-ivory)">Friends Guest House • Siaya Town</h4>
             <p style="font-size:var(--step--1);color:var(--text-muted);margin-top:.25rem">Convenient, secure bed &amp; breakfast accommodation in the heart of Siaya Town for business and corporate visitors.</p>
           </div>
-          <div style="background:rgba(26,61,36,.25);border:1px solid var(--border);border-left:3px solid var(--accent);padding:1rem 1.25rem;border-radius:0 var(--r-s) var(--r-s) 0">
+          <div style="background:#FFFFFF;border:1px solid var(--border);border-left:3px solid var(--accent);padding:1rem 1.25rem;border-radius:0 var(--r-s) var(--r-s) 0">
             <h4 style="font-family:var(--ff-serif);font-size:var(--step-1);font-weight:700;color:var(--c-ivory)">Friends Town &amp; Countryside Airbnbs</h4>
             <p style="font-size:var(--step--1);color:var(--text-muted);margin-top:.25rem">Fully furnished Studios, 1-Bed, 2-Bed, 3-Bed flats, and an entire 5-Bedroom Executive Villa for short or extended stays.</p>
           </div>
@@ -316,7 +316,7 @@
       </div>
 
       <div style="text-align:center">
-        <div style="background:rgba(26,61,36,.3);border:1px solid var(--border);border-radius:var(--r-m);padding:1.5rem;box-shadow:0 20px 48px rgba(3,12,6,.5)">
+        <div style="background:#FFFFFF;border:1px solid var(--border);border-radius:var(--r-m);padding:1.5rem;box-shadow:0 20px 48px rgba(3,12,6,.5)">
           <img src="images/friends-flyer.webp" alt="Friends Countryside Hotel Official Brochure Flyer" width="853" height="1280" style="width:100%;max-width:340px;height:auto;border-radius:var(--r-s);margin:0 auto;display:block" loading="lazy">
           <p style="font-family:var(--ff-mono);font-size:var(--step--1);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-top:1rem">Official 2026 Brochure</p>
         </div>
@@ -331,7 +331,7 @@
   <div class="max">
     <div class="rv" style="margin-bottom:clamp(2rem,5vh,3.5rem);text-align:center">
       <p class="lbl" style="justify-content:center">Our Journey</p>
-      <h2 style="font-family:var(--ff-serif);font-size:var(--step-5);font-weight:700;color:var(--c-ivory);margin-top:.25rem" id="tl-h">How we got here.</h2>
+      <h2 style="font-family:var(--ff-serif);font-size:var(--step-5);font-weight:700;color:#1F5D45;margin-top:.25rem" id="tl-h">How we got here.</h2>
     </div>
     <div class="timeline rv">
       <div class="tl-item">
@@ -376,7 +376,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         The People Behind It
       </p>
-      <h2 style="font-family:var(--ff-serif);font-size:var(--step-5);font-weight:700;color:var(--c-ivory);margin-top:.25rem" id="team-h">Meet the team.</h2>
+      <h2 style="font-family:var(--ff-serif);font-size:var(--step-5);font-weight:700;color:#1F5D45;margin-top:.25rem" id="team-h">Meet the team.</h2>
       <p style="font-size:var(--step-0);color:var(--text-muted);max-width:55ch;margin:.75rem auto 0;line-height:1.75">The faces you'll actually meet at check-in, not a corporate org chart.</p>
     </div>
     <div class="team-grid">

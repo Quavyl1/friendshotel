@@ -124,10 +124,16 @@ To provide quality, affordable, safe, and comfortable accommodation through pers
 
 ## Design System
 
-- **Palette** (“Deep Forest · Cream · White”): vertical dark-green gradients for every dark section (`--bg-base`, `--bg-deep`), warm cream (`--bg-cream` #F6F1E7) and white for light sections, text and fills. No third hue: primary buttons are cream on dark surfaces and dark green on light ones; secondaries are outlined. Motion is deliberately slow (75 s band, 48 s Ken Burns, 1 s reveals).
-- **CTA hierarchy**: `.btn-primary` (solid cream on dark / solid green on light, bold, larger) vs `.btn-secondary` / `.btn-wa` (outlined, lighter, smaller) — one primary action per block.
-- **Navbar**: always visible; the emblem logo sits alone in the centre, links split left/right, Call + Reserve on the right, hamburger on ≤960 px.
-- **Footer**: emblem centred above the wordmark, embedded Google Maps pin, full site links, FAQ.
+### Official 5-Colour Brand Palette
+- **Forest Green** (`#1F5D45`): Header, navigation bar, primary sections (Hero, Book-direct block, Footer)
+- **Cream** (`#F6F0E3`): Main backgrounds across the site
+- **Terracotta** (`#C65A35`): CTA buttons, highlights, offers, price badges
+- **Dark Charcoal** (`#252824`): Body text on main cream backgrounds
+- **Soft Gold** (`#C8A96B`): Small luxury accents, review stars, decorative dividers, subtle borders
+
+- **CTA hierarchy**: Primary action = Terracotta `#C65A35` pill button (bold, white text); Secondary actions = Outlined pills (Forest Green `#1F5D45` on cream, Cream `#F6F0E3` on forest green)
+- **Navbar**: Centred emblem logo alone in the centre, split navigation links, Call + Reserve on the right, responsive mobile menu
+- **Footer**: Sleek 5-column grid with embedded Google Maps pin, full internal links, and common questions FAQ band
 
 ## Map pin
 
