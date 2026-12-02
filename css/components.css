@@ -676,20 +676,13 @@ body {
   border-color: rgba(200, 169, 107, 0.45) !important;
 }
 .cnav-inner {
-  max-width: 1320px;
+  max-width: 1360px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
   width: 100%;
-}
-.cnav-left {
-  display: flex;
-  align-items: center;
-  gap: clamp(1rem, 2.5vw, 2.5rem);
-  flex: 1;
-  min-width: 0;
 }
 .cnav-logo {
   display: flex;
@@ -731,10 +724,17 @@ body {
   text-transform: uppercase;
   color: #C8A96B !important;
 }
+.cnav-right {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 2rem);
+  flex-shrink: 0;
+  margin-left: auto;
+}
 .cnav-links {
   display: flex;
   align-items: center;
-  gap: clamp(.8rem, 1.5vw, 1.6rem);
+  gap: clamp(.75rem, 1.4vw, 1.5rem);
   flex-wrap: nowrap;
 }
 .cnav-links a {
@@ -766,21 +766,20 @@ body {
 .cnav-links a:hover::after, .cnav-links a.active::after {
   transform: scaleX(1);
 }
-.cnav-right {
+.cnav-actions {
   display: flex;
   align-items: center;
   gap: .65rem;
   flex-shrink: 0;
-  margin-left: auto;
 }
-.cnav-right .cnav-call {
+.cnav-actions .cnav-call {
   color: #F6F0E3 !important;
   border-color: rgba(246, 240, 227, 0.45) !important;
   border-radius: var(--r-pill) !important;
   padding: .5em 1.1em !important;
   font-size: var(--step--1) !important;
 }
-.cnav-right .cnav-call:hover {
+.cnav-actions .cnav-call:hover {
   background: rgba(246, 240, 227, 0.12) !important;
   color: #FFFFFF !important;
 }
@@ -826,8 +825,8 @@ body {
   color: #C65A35 !important;
 }
 
-@media (max-width: 1080px) {
-  .cnav-right .cnav-call {
+@media (max-width: 1100px) {
+  .cnav-actions .cnav-call {
     display: none !important;
   }
 }
