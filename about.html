@@ -74,26 +74,26 @@
 }
 
 /* ── STORY SECTION ───────────────────────────────────────── */
-.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.5rem,6vw,5rem);align-items:center}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.75rem,4vw,3.5rem);align-items:center}
 .story-title{font-family:var(--ff-serif);font-size:var(--step-5);font-weight:700;line-height:1.1;color:#0E4D34;margin-bottom:1.1rem}
 .story-title em{font-style:italic;color:var(--accent)}
 .story-body{font-size:var(--step-0);color:var(--text-muted);line-height:1.85;margin-bottom:1rem}
-.story-img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-m)}
+.story-img{width:100%;aspect-ratio:4/3;max-height:380px;object-fit:cover;border-radius:var(--r-m)}
 
 /* ── VALUES ──────────────────────────────────────────────── */
 .values-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:1.25rem}
 .value-card{
   background:#FFFFFF;border:1px solid var(--border);border-radius:var(--r-m);
-  padding:clamp(1.5rem,3vw,2rem);text-align:left;
+  padding:clamp(1.5rem,3vw,2rem);text-align:left;display:flex;flex-direction:column;height:100%;
   transition:transform .25s var(--ease-out),box-shadow .25s,border-color .25s;
 }
 .value-card:hover{transform:translateY(-4px);box-shadow:0 20px 48px rgba(3,12,6,.4);border-color:rgba(246,241,231,.3)}
 .value-icon{
-  width:52px;height:52px;border-radius:50%;background:var(--accent-dim);
-  display:flex;align-items:center;justify-content:center;color:var(--accent);margin-bottom:1.1rem;
+  width:52px;height:52px;border-radius:50%;background:rgba(14,77,52,.08);
+  display:flex;align-items:center;justify-content:center;color:#0E4D34;margin-bottom:1.1rem;
 }
 .value-name{font-family:var(--ff-serif);font-size:var(--step-2);font-weight:700;color:#0E4D34;margin-bottom:.5rem}
-.value-desc{font-size:var(--step--1);color:var(--text-muted);line-height:1.7}
+.value-desc{font-size:var(--step--1);color:var(--text-muted);line-height:1.7;flex:1}
 
 /* ── TIMELINE ────────────────────────────────────────────── */
 .timeline{position:relative;max-width:640px;margin:0 auto;padding-left:2rem}
@@ -106,22 +106,24 @@
 .tl-desc{font-size:var(--step--1);color:var(--text-muted);line-height:1.7}
 
 /* ── TEAM ────────────────────────────────────────────────── */
-.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:1.25rem}
-.team-card{text-align:center}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.team-card{text-align:center;display:flex;flex-direction:column;align-items:center;height:100%}
 .team-photo{
   width:110px;height:110px;border-radius:50%;object-fit:cover;margin:0 auto 1rem;
   border:3px solid rgba(246,241,231,.25);
 }
 .team-name{font-family:var(--ff-serif);font-size:var(--step-2);font-weight:700;color:#0E4D34;margin-bottom:.15rem}
-.team-role{font-family:var(--ff-mono);font-size:var(--step--1);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem}
-.team-bio{font-size:var(--step--1);color:var(--text-muted);line-height:1.65;max-width:26ch;margin:0 auto}
+.team-role{font-family:var(--ff-mono);font-size:var(--step--1);letter-spacing:.12em;text-transform:uppercase;color:#C65A35;margin-bottom:.6rem;font-weight:600}
+.team-bio{font-size:var(--step--1);color:var(--text-muted);line-height:1.65;max-width:32ch;margin:0 auto;flex:1}
 
 /* ── LOCAL COMMITMENT STRIP ──────────────────────────────── */
 .commit-strip{
-  background:linear-gradient(135deg, var(--c-green-900) 0%, var(--c-green-700) 100%);
-  border-radius:var(--r-l);padding:clamp(2rem,5vw,3rem);
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;
+  background:linear-gradient(135deg, #0E4D34 0%, #093322 100%);
+  border-radius:var(--r-l);padding:clamp(1.75rem,4vw,2.5rem);
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;
 }
+@media(max-width:800px){.commit-strip{grid-template-columns:repeat(2,1fr)}.team-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.commit-strip{grid-template-columns:1fr}}
 .commit-stat{text-align:center}
 .commit-val{font-family:var(--ff-serif);font-size:var(--step-5);font-weight:700;color:#C65A35;line-height:1}
 .commit-key{font-family:var(--ff-mono);font-size:var(--step--1);letter-spacing:.14em;text-transform:uppercase;color:rgba(247,244,238,.62);margin-top:.4rem;line-height:1.4}
@@ -220,17 +222,17 @@
 <!-- VISION & MISSION (FROM CORE VALUES NOV 2026) -->
 <section class="sec" style="background:var(--bg-deep)" id="vision-mission" aria-labelledby="vm-h">
   <div class="max">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:2rem" class="rv">
-      <div style="background:#FFFFFF;border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:var(--r-m);padding:clamp(1.75rem,3vw,2.5rem)">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1.5rem" class="rv">
+      <div style="background:#FFFFFF;border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:var(--r-m);padding:clamp(1.75rem,3vw,2.5rem);display:flex;flex-direction:column;height:100%">
         <p class="lbl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg> Where We Are Going</p>
         <h3 style="font-family:var(--ff-serif);font-size:var(--step-4);font-weight:700;color:#0E4D34;margin-top:.4rem;margin-bottom:1rem">Our Vision</h3>
-        <p style="font-size:var(--step-0);color:var(--text-muted);line-height:1.75">To be a preferred destination for exceptional hospitality, outstanding comfort, and memorable guest experiences in a welcoming natural environment.</p>
+        <p style="font-size:var(--step-0);color:var(--text-muted);line-height:1.75;flex:1">To be a preferred destination for exceptional hospitality, outstanding comfort, and memorable guest experiences in a welcoming natural environment.</p>
       </div>
 
-      <div style="background:#FFFFFF;border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:var(--r-m);padding:clamp(1.75rem,3vw,2.5rem)">
+      <div style="background:#FFFFFF;border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:var(--r-m);padding:clamp(1.75rem,3vw,2.5rem);display:flex;flex-direction:column;height:100%">
         <p class="lbl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> What We Deliver Daily</p>
         <h3 style="font-family:var(--ff-serif);font-size:var(--step-4);font-weight:700;color:#0E4D34;margin-top:.4rem;margin-bottom:1rem">Our Mission</h3>
-        <p style="font-size:var(--step-0);color:var(--text-muted);line-height:1.75">To provide quality, affordable, safe, and comfortable accommodation through personalized service, professionalism, genuine hospitality, and environmental responsibility.</p>
+        <p style="font-size:var(--step-0);color:var(--text-muted);line-height:1.75;flex:1">To provide quality, affordable, safe, and comfortable accommodation through personalized service, professionalism, genuine hospitality, and environmental responsibility.</p>
       </div>
     </div>
   </div>

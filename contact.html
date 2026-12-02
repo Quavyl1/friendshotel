@@ -80,11 +80,11 @@
 .contact-action.secondary .contact-action-val{color:#0E4D34}
 
 /* Detail grid */
-.contact-detail-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:1rem}
+.contact-detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
 .contact-detail{background:#FFFFFF;border:1px solid var(--border);
-  border-radius:var(--r-s);padding:1.25rem}
+  border-radius:var(--r-s);padding:1.25rem;display:flex;flex-direction:column;height:100%}
 .contact-detail-label{font-family:var(--ff-mono);font-size:var(--step--1);letter-spacing:.14em;text-transform:uppercase;color:#0E4D34;margin-bottom:.4rem}
-.contact-detail-val{font-size:var(--step-0);color:#252824;line-height:1.65}
+.contact-detail-val{font-size:var(--step-0);color:#252824;line-height:1.65;flex:1}
 .contact-detail-val a:hover{color:var(--accent)}
 .contact-detail-val strong{color:#0E4D34}
 
@@ -94,19 +94,20 @@
 .map-frame iframe{width:100%;height:100%;border:0;display:block}
 
 /* Directions */
-.directions-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.directions-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
 .direction-card{background:#FFFFFF;border:1px solid var(--border);
-  border-radius:var(--r-s);padding:1.25rem}
+  border-radius:var(--r-s);padding:1.25rem;display:flex;flex-direction:column;height:100%}
 .direction-from{font-family:var(--ff-mono);font-size:var(--step--1);
   letter-spacing:.18em;text-transform:uppercase;color:#0E4D34;margin-bottom:.4rem}
 .direction-time{font-family:var(--ff-serif);font-size:var(--step-3);
   font-weight:700;color:#C65A35;margin-bottom:.5rem}
-.direction-steps{display:flex;flex-direction:column;gap:.35rem}
+.direction-steps{display:flex;flex-direction:column;gap:.35rem;flex:1}
 .direction-step{font-size:var(--step-0);color:var(--text-muted);
   padding-left:1em;position:relative}
 .direction-step::before{content:'→';position:absolute;left:0;color:#C65A35;font-size:.75em;top:.15em}
 
-@media(max-width:700px){.contact-actions{grid-template-columns:1fr}.directions-grid{grid-template-columns:1fr}}
+@media(max-width:900px){.contact-detail-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.contact-actions{grid-template-columns:1fr}.directions-grid{grid-template-columns:1fr}.contact-detail-grid{grid-template-columns:1fr}}
 </style></head><body><a href="#main" class="sr-only">Skip to main content</a>
 <div id="prog" aria-hidden="true"></div>
 <div id="toast" role="status" aria-live="polite"></div>

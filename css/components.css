@@ -538,15 +538,21 @@ body {
 .sec {
   background: #F6F0E3;
   color: #252824 !important;
-  padding: clamp(1.25rem, 2.5vw, 2rem) var(--gutter) !important;
+  padding: clamp(1.85rem, 3vw, 2.75rem) var(--gutter) !important;
 }
 .sec.sec-cream, #discover {
   background: #F6F0E3 !important;
-  padding: clamp(1.85rem, 3.2vw, 2.85rem) var(--gutter) !important;
+  padding: clamp(1.85rem, 3vw, 2.75rem) var(--gutter) !important;
 }
 #rooms, #reviews, .sec-deep {
   background: #EDE5D5 !important;
-  padding: clamp(1.85rem, 3.2vw, 2.85rem) var(--gutter) !important;
+  padding: clamp(1.85rem, 3vw, 2.75rem) var(--gutter) !important;
+}
+/* Standardized Section Header Margins Across All Pages */
+.sec-head,
+.sec > .max > .rv:first-child,
+.sec > .max > div:first-child {
+  margin-bottom: clamp(1.15rem, 2.2vw, 1.65rem) !important;
 }
 
 /* Typography on cream backgrounds */
@@ -1143,15 +1149,64 @@ body {
 .cnav-right .btn { min-height: 2.5rem; padding-top: 0 !important; padding-bottom: 0 !important; display: inline-flex; align-items: center; }
 .room-foot-actions .btn, .room-foot .link-arrow { min-height: 2.3rem; }
 
-/* cards: one alignment per card, equal heights in a row */
-.airbnb-card { text-align: left; align-items: flex-start; }
-.airbnb-card .btn { width: 100%; justify-content: center; }
-.airbnb-grid { display: flex; flex-wrap: wrap; justify-content: center; }
-.airbnb-card { flex: 1 1 220px; max-width: 300px; }
-.friends-val-grid { display: flex; flex-wrap: wrap; justify-content: center; }
-.friends-val-card { flex: 1 1 280px; max-width: 360px; }
-.dish-card, .pkg-card, .rev-card, .room-card, .ev-card, .exp-card { height: 100%; }
-.dishes-grid, .pkg-grid, .rev-grid, .rooms-grid, .events-grid { align-items: stretch; }
+/* Uniform card heights and vertical flex alignment */
+.room-card, .rs-card, .dish-card, .rev-card, .hub-card, .exp-card, .ev-card, .pkg-card, .spec-card, .airbnb-card, .friends-val-card, .transport-card, .season-card, .contact-detail, .direction-card, .team-card, .value-card {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+}
+
+.room-desc, .dish-desc, .ev-desc, .rev-text, .exp-desc, .friends-val-desc, .transport-desc, .season-desc, .pkg-items, .airbnb-features, .direction-steps, .value-desc, .team-bio, .contact-detail-val {
+  flex: 1 !important;
+}
+
+.room-foot, .dish-foot, .ev-link, .exp-cta, .pkg-card .btn, .airbnb-card > div:last-child, .rev-author, .rec-cta {
+  margin-top: auto !important;
+}
+
+/* Grids: Balanced, non-lopsided CSS grids */
+.dishes-grid, .pkg-grid, .rev-grid, .rooms-grid, .events-grid, .exp-grid, .transport-grid, .season-grid, .contact-detail-grid, .directions-grid {
+  align-items: stretch !important;
+}
+
+/* Airbnb Grid: 5 columns on desktop, 3 on tablet, 2 on mobile, 1 on small screens */
+.airbnb-grid {
+  display: grid !important;
+  grid-template-columns: repeat(5, 1fr) !important;
+  gap: 1.25rem !important;
+  margin-top: 1.5rem !important;
+  align-items: stretch !important;
+}
+@media (max-width: 1200px) {
+  .airbnb-grid { grid-template-columns: repeat(3, 1fr) !important; }
+}
+@media (max-width: 768px) {
+  .airbnb-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}
+@media (max-width: 500px) {
+  .airbnb-grid { grid-template-columns: 1fr !important; }
+}
+.airbnb-card {
+  text-align: left !important;
+  align-items: stretch !important;
+  max-width: none !important;
+}
+.airbnb-card .btn {
+  width: 100% !important;
+  justify-content: center !important;
+}
+
+/* F.R.I.E.N.D.S Core Values Grid: Balanced auto-fit, no orphan centered cards */
+.friends-val-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)) !important;
+  gap: 1.25rem !important;
+  margin-top: 1.5rem !important;
+  align-items: stretch !important;
+}
+.friends-val-card {
+  max-width: none !important;
+}
 
 /* footer columns start on one line */
 .ft-main > * { align-self: start; }

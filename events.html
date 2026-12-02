@@ -99,8 +99,13 @@
 .spec-key{font-family:var(--ff-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#252824 !important}
 
 /* ── RECREATION CARDS ───────────────────────────────────────── */
+.rec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
+.rec-card{background:#FFFFFF !important;border:1px solid rgba(14,77,52,.12) !important;border-radius:var(--r-m);padding:1.5rem;display:flex;flex-direction:column;height:100%;box-shadow:0 4px 18px rgba(37,40,36,.05)}
+.rec-card p{flex:1;font-size:var(--step--1);color:#252824 !important;line-height:1.65}
 .rec-ic{color:#0E4D34 !important;margin-bottom:.75rem}
 .rec-cta{margin-top:1.5rem}
+@media(max-width:1050px){.rec-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.rec-grid{grid-template-columns:1fr}}
 
 /* ── ENQUIRY & GET A QUOTE ──────────────────────────────────── */
 .enq-wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(1.75rem,4vw,3.5rem);align-items:start}
@@ -369,29 +374,29 @@
       <p style="font-size:var(--step-0);color:var(--text-muted);max-width:58ch;margin-top:.75rem;line-height:1.75">Make the most of the grounds between sessions, or turn the weekend into a retreat. Add any of these to your booking.</p>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1.5rem" class="rv">
-      <div style="background:#FFFFFF;border:1px solid var(--border);border-radius:var(--r-m);padding:1.5rem">
+    <div class="rec-grid rv">
+      <div class="rec-card">
         <div class="rec-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18L12 4z"/><path d="M12 4v16"/></svg></div>
         <h4 style="font-family:var(--ff-serif);font-size:var(--step-2);font-weight:700;color:#0E4D34;margin-bottom:.5rem">Camping &amp; Picnic Sites</h4>
-        <p style="font-size:var(--step-0);color:var(--text-muted);line-height:1.65">Secure campsite grounds among mature trees and flowering hedges for church youth camps, scout troops and team nights under the stars. Ask about camping rates when you book.</p>
+        <p>Secure campsite grounds among mature trees and flowering hedges for church youth camps, scout troops and team nights under the stars. Ask about camping rates when you book.</p>
       </div>
 
-      <div style="background:#FFFFFF;border:1px solid var(--border);border-radius:var(--r-m);padding:1.5rem">
+      <div class="rec-card">
         <div class="rec-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 12a11.05 11.05 0 0 0-22 0z"/><path d="M12 12v7a2 2 0 0 0 4 0"/></svg></div>
         <h4 style="font-family:var(--ff-serif);font-size:var(--step-2);font-weight:700;color:#0E4D34;margin-bottom:.5rem">Gazebos &amp; Garden Lounges</h4>
-        <p style="font-size:var(--step-0);color:var(--text-muted);line-height:1.65">Shaded stone and thatched gazebos across the gardens for breakout sessions, afternoon tea and quiet conversations. Reserve one for your group.</p>
+        <p>Shaded stone and thatched gazebos across the gardens for breakout sessions, afternoon tea and quiet conversations. Reserve one for your group.</p>
       </div>
 
-      <div style="background:#FFFFFF;border:1px solid var(--border);border-radius:var(--r-m);padding:1.5rem">
+      <div class="rec-card">
         <div class="rec-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></div>
         <h4 style="font-family:var(--ff-serif);font-size:var(--step-2);font-weight:700;color:#0E4D34;margin-bottom:.5rem">Swimming &amp; Family Play</h4>
-        <p style="font-size:var(--step-0);color:var(--text-muted);line-height:1.65">Swimming, swimming lessons and a safe children's play area within the Friends Hotels network for family weekends. Add a family day to your stay.</p>
+        <p>Swimming, swimming lessons and a safe children's play area within the Friends Hotels network for family weekends. Add a family day to your stay.</p>
       </div>
 
-      <div style="background:#FFFFFF;border:1px solid var(--border);border-radius:var(--r-m);padding:1.5rem">
+      <div class="rec-card">
         <div class="rec-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
         <h4 style="font-family:var(--ff-serif);font-size:var(--step-2);font-weight:700;color:#0E4D34;margin-bottom:.5rem">Weddings &amp; Social Galas</h4>
-        <p style="font-size:var(--step-0);color:var(--text-muted);line-height:1.65">Say your vows among the flowers: full garden hire at Ksh 10,000 a day with parking, PA system and photography access. Walk the grounds before you decide, we'll show you around.</p>
+        <p>Say your vows among the flowers: full garden hire at Ksh 10,000 a day with parking, PA system and photography access. Walk the grounds before you decide, we'll show you around.</p>
       </div>
     </div>
     <p class="rec-cta rv"><a class="ev-link" href="https://wa.me/254708036877?text=Hello!%20I%27d%20like%20to%20arrange%20a%20site%20visit%20for%20an%20event." target="_blank" rel="noopener">Arrange a site visit <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></p>
