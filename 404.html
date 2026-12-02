@@ -28,18 +28,18 @@
   font-size:clamp(6rem,22vw,12rem);color:transparent;-webkit-text-stroke:2px rgba(246,241,231,.55);
   animation:nfIn .9s var(--ease-out) .1s both}
 .nf-leaf{display:inline-block;color:var(--accent);animation:nfSway 5s ease-in-out infinite;transform-origin:50% 100%}
-.nf-title{font-family:var(--ff-serif);font-size:var(--step-5);font-weight:700;color:#0E4D34;
+.nf-title{font-family:var(--ff-serif);font-size:var(--step-5);font-weight:700;color:#FFFFFF;
   line-height:1.1;margin:1rem 0 .75rem;animation:nfIn .9s var(--ease-out) .3s both}
-.nf-title em{font-style:italic;color:var(--accent)}
-.nf-sub{font-size:var(--step-0);color:var(--text-muted);line-height:1.75;max-width:46ch;margin:0 auto 2rem;
+.nf-title em{font-style:italic;color:#F6F0E3}
+.nf-sub{font-size:var(--step-0);color:rgba(246,240,227,.92);line-height:1.75;max-width:46ch;margin:0 auto 2rem;
   animation:nfIn .9s var(--ease-out) .45s both}
 .nf-actions{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;animation:nfIn .9s var(--ease-out) .6s both}
 .nf-links{margin-top:2.5rem;padding-top:1.75rem;border-top:1px solid rgba(247,244,238,.1);animation:nfIn .9s var(--ease-out) .75s both}
-.nf-links-label{font-family:var(--ff-mono);font-size:var(--step--1);letter-spacing:.22em;text-transform:uppercase;color:var(--text-faint);margin-bottom:.9rem}
+.nf-links-label{font-family:var(--ff-mono);font-size:var(--step--1);letter-spacing:.22em;text-transform:uppercase;color:#C8A96B;margin-bottom:.9rem}
 .nf-chips{display:flex;gap:.55rem;justify-content:center;flex-wrap:wrap}
-.nf-chip{padding:.5em 1.1em;border-radius:var(--r-pill);border:1px solid rgba(246,241,231,.25);
-  font-size:var(--step--1);font-weight:500;color:#0E4D34;transition:background .2s,border-color .2s,transform .2s var(--ease-spring)}
-.nf-chip:hover{background:var(--accent-dim);border-color:var(--accent);transform:translateY(-2px)}
+.nf-chip{padding:.5em 1.1em;border-radius:var(--r-pill);border:1.5px solid rgba(200,169,107,.4);
+  font-size:var(--step--1);font-weight:500;color:#F6F0E3;transition:background .2s,border-color .2s,transform .2s var(--ease-spring)}
+.nf-chip:hover{background:rgba(200,169,107,.15);border-color:#C8A96B;color:#FFFFFF;transform:translateY(-2px)}
 @keyframes nfIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes nfSway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
 </style>

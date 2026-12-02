@@ -169,11 +169,11 @@
 
 /* ── INFINITE MARQUEE ───────────────────────────────────────── */
 .mq-wrap {
-  background: rgba(3,12,6,.78);
+  background: #093322 !important;
   backdrop-filter: blur(14px) saturate(1.3);
   -webkit-backdrop-filter: blur(14px);
-  border-top: 1px solid rgba(246,241,231,.12);
-  border-bottom: 1px solid rgba(246,241,231,.07);
+  border-top: 1px solid rgba(200, 169, 107, 0.25) !important;
+  border-bottom: 1px solid rgba(200, 169, 107, 0.25) !important;
   height: 80px; overflow: hidden;
   --fade: 80px;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade), #000 calc(100% - var(--fade)), transparent 100%);
@@ -190,12 +190,13 @@
 .mq-item {
   display: flex; align-items: center; gap: .6rem;
   padding: 0 2.5rem; white-space: nowrap;
-  font-size: var(--step-0); color: var(--text-muted);
+  font-size: var(--step-0); color: #F6F0E3 !important;
+  font-weight: 500 !important;
   letter-spacing: .03em; transition: color .2s;
 }
-.mq-item:hover { color: var(--accent); }
-.mq-item svg { color: var(--accent); flex-shrink: 0; }
-.mq-dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(246,241,231,.25); margin: 0 1rem; flex-shrink: 0; }
+.mq-item:hover { color: #C8A96B !important; }
+.mq-item svg { color: #C8A96B !important; flex-shrink: 0; }
+.mq-dot { width: 4px; height: 4px; border-radius: 50%; background: #C8A96B !important; opacity: .6; margin: 0 1rem; flex-shrink: 0; }
 @media (max-width: 640px) {
   .mq-track { animation-duration: 22s; }
   .mq-item { padding: 0 1.75rem; font-size: var(--step--1); }
@@ -570,6 +571,41 @@ body {
   color: #C8A96B !important;
 }
 
+/* ── Dark Hero Titles & Subtitles (High Contrast WCAG AAA) ──── */
+.hero .hero-title,
+.page-hero .page-title,
+.about-hero .about-hero-title,
+.contact-hero .contact-hero-title,
+.nf-inner .nf-title {
+  color: #FFFFFF !important;
+}
+.hero .hero-title em,
+.page-hero .page-title em,
+.about-hero .about-hero-title em,
+.contact-hero .contact-hero-title em {
+  color: #F6F0E3 !important;
+}
+.hero .hero-eyebrow,
+.page-hero .page-eyebrow,
+.about-hero .about-eyebrow,
+.contact-hero .contact-hero-eyebrow,
+.contact-hero .lbl {
+  color: #C8A96B !important;
+}
+.hero .hero-eyebrow svg,
+.page-hero .page-eyebrow svg,
+.about-hero .about-eyebrow svg,
+.contact-hero .lbl svg {
+  color: #C8A96B !important;
+}
+.hero .hero-sub,
+.page-hero .page-sub,
+.about-hero .about-hero-sub,
+.contact-hero .contact-hero-sub,
+.nf-inner .nf-sub {
+  color: rgba(246, 240, 227, 0.92) !important;
+}
+
 /* ── Cards on Cream: Crisp White with subtle Forest Green border ── */
 .room-card, .rs-card, .dish-card, .rev-card, .hub-card, .exp-card, .ev-card, .pkg-card, .spec-card, .airbnb-card, .friends-val-card, .transport-card, .season-card, .contact-detail, .contact-action {
   background: #FFFFFF !important;
@@ -582,10 +618,22 @@ body {
   border-color: rgba(198, 90, 53, 0.4) !important;
   box-shadow: 0 10px 28px rgba(37, 40, 36, 0.1);
 }
-.room-name, .rs-name, .dish-name, .ev-name, .exp-title, .airbnb-type, .friends-val-name {
+.room-name, .rs-name, .dish-name, .ev-name, .exp-name, .exp-title, .airbnb-type, .friends-val-name, .room-info-name, .transport-name, .season-name, .contact-detail-label {
   color: #0E4D34 !important;
 }
-.room-desc, .dish-desc, .ev-desc, .rev-text, .exp-desc, .friends-val-desc, .airbnb-features {
+.contact-detail-val strong, .pkg-item strong, .hire-table td strong {
+  color: #0E4D34 !important;
+}
+.contact-action-val {
+  color: #0E4D34 !important;
+}
+.contact-action.primary .contact-action-val {
+  color: #041009 !important;
+}
+.contact-action.secondary .contact-action-val {
+  color: #0E4D34 !important;
+}
+.room-desc, .dish-desc, .ev-desc, .rev-text, .exp-desc, .friends-val-desc, .airbnb-features, .transport-desc, .season-desc, .contact-detail-val {
   color: #252824 !important;
 }
 
@@ -1074,10 +1122,11 @@ body {
 
 
 /* ── V7 AMENITY ICONS ───────────────────────────────────────── */
-.airbnb-features li { display: flex; align-items: flex-start; gap: .5rem; }
+.airbnb-features li { display: flex; align-items: flex-start; gap: .5rem; color: #252824 !important; }
 .airbnb-features li::before { content: none; }
-.airbnb-features li svg { flex-shrink: 0; margin-top: .2rem; color: var(--c-cream); }
-.amenity-item svg { color: var(--c-cream); flex-shrink: 0; }
+.airbnb-features li svg { flex-shrink: 0; margin-top: .2rem; color: #0E4D34 !important; }
+.amenity-item { color: #252824 !important; }
+.amenity-item svg { color: #0E4D34 !important; flex-shrink: 0; }
 
 
 /* =============================================================
