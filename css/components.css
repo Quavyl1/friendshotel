@@ -537,7 +537,7 @@ body {
 .sec {
   background: #F6F0E3;
   color: #252824 !important;
-  padding: clamp(1.85rem, 3.2vw, 2.85rem) var(--gutter) !important;
+  padding: clamp(1.25rem, 2.5vw, 2rem) var(--gutter) !important;
 }
 .sec.sec-cream, #discover {
   background: #F6F0E3 !important;
