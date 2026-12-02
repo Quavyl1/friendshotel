@@ -1,0 +1,10 @@
+{
+  "name": "friendscountryside",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Friends Countryside Hotel Official Website",
+  "scripts": {
+    "build": "echo 'Static website build ready for Netlify'",
+    "start": "python3 -m http.server 3000"
+  }
+}
