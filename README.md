@@ -139,14 +139,33 @@ To provide quality, affordable, safe, and comfortable accommodation through pers
 
 All maps and "Open in Google Maps / Get directions" links use one coordinate pair: **0.04624, 34.38069** — estimated from the brochure ("700 m from Ng'iya Market towards Wagwer Secondary School") using OpenStreetMap's Ng'iya market node and the school's Plus Code. Replace it with the exact gate coordinates (right-click → "What's here?" in Google Maps) when confirmed; the old pin pointed at Friends Guest House in Siaya town.
 
-## Netlify Deployment
+## Cloudflare Pages Deployment (Recommended)
 
-This site is statically generated and ready for direct Netlify deployment:
+This site is statically generated and optimized for **Cloudflare Pages** (includes pre-configured `_headers` and `_redirects`):
 
-1. **Option A (GitHub Integration - Recommended)**:
-   - Push this repository to GitHub.
-   - Connect the repository in [Netlify](https://app.netlify.com).
-   - Netlify will read `netlify.toml` with `publish = "."` and deploy automatically on every push.
+1. **Connect GitHub to Cloudflare Pages**:
+   - Log in to your [Cloudflare Dashboard](https://dash.cloudflare.com) and click **Workers & Pages** → **Create application** → **Pages** → **Connect to Git**.
+   - Select your GitHub repository: **`Quavyl1/friendshotel`**.
+2. **Build Settings**:
+   - **Framework preset**: `None`
+   - **Build command**: *(leave blank)*
+   - **Build output directory**: `.` *(single dot, meaning root directory)*
+3. **Deploy**:
+   - Click **Save and Deploy**. Cloudflare Pages will build and deploy the site globally in under 30 seconds with automatic SSL and free global CDN!
+   - Every future git push to `main` will automatically trigger an instant deployment.
 
-2. **Option B (Netlify Drop)**:
-   - Drag and drop this folder directly into [app.netlify.com/drop](https://app.netlify.com/drop).
+---
+
+## WhatsApp Agent & Booking Notifications
+
+When a guest submits a reservation request through the **Reserve a Room** modal:
+1. **Direct WhatsApp Agent Notification**: The booking details are structured with reference ID, guest contact info, room preference, dates, guest counts, and special requests, and immediately dispatched to the hotel's WhatsApp agent (**`+254 708 036 877`**).
+2. **Make.com Webhook Integration**: In parallel, the raw JSON payload is sent to the configured webhook endpoint, allowing automated WhatsApp Business API / Twilio / Make.com notifications or CRM sync.
+
+---
+
+## Netlify Deployment (Alternative)
+
+This site also supports Netlify with pre-configured `netlify.toml`:
+1. Connect repository in [Netlify](https://app.netlify.com).
+2. Or drag-and-drop the unzipped project folder into [app.netlify.com/drop](https://app.netlify.com/drop).

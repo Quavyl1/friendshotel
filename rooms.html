@@ -885,7 +885,7 @@
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
         </div>
         <h3 class="fchb-success-title">Request received</h3>
-        <p class="fchb-success-sub">Your booking details are saved. We'll confirm via WhatsApp within 2 hours. Tap below to send it now and speed things up.</p>
+        <p class="fchb-success-sub">Your reservation request has been dispatched to our WhatsApp agent. If WhatsApp did not open automatically, tap below to confirm.</p>
         <p class="fchb-success-ref" id="fchbRef"></p>
         <div class="fchb-nav">
           <a class="fchb-btn" id="fchbWaBtn" target="_blank" rel="noopener" style="background:#25D366;color:#041009">
@@ -1138,20 +1138,30 @@
       });
     }
 
-    // Build WhatsApp deep link for the guest
-    var waText = 'Hello Friends Countryside Hotel!\n\n' +
-      'Booking Request (Ref: ' + ref + ')\n' +
-      'Name: ' + fn + ' ' + ln + '\n' +
-      'Phone: ' + phone + '\n' +
-      'Email: ' + email + '\n' +
-      'Room: ' + state.room + '\n' +
-      'Check-in: ' + fmtDate(ci) + '\n' +
-      'Check-out: ' + fmtDate(co) + '\n' +
-      'Guests: ' + state.adults + ' adults, ' + state.children + ' children\n' +
-      'Requests: ' + reqs;
+    // Build WhatsApp booking notification
+    var waText = '🏨 *NEW RESERVATION REQUEST*\n' +
+      '━━━━━━━━━━━━━━━━━━━━━\n' +
+      '📌 *Reference:* ' + ref + '\n' +
+      '👤 *Guest Name:* ' + fn + ' ' + ln + '\n' +
+      '📞 *Phone:* ' + phone + '\n' +
+      '✉️ *Email:* ' + email + '\n' +
+      '🛏️ *Room / Stay:* ' + state.room + '\n' +
+      '📅 *Check-in:* ' + fmtDate(ci) + '\n' +
+      '📅 *Check-out:* ' + fmtDate(co) + '\n' +
+      '👥 *Guests:* ' + state.adults + ' adults' + (state.children > 0 ? ', ' + state.children + ' children' : '') + '\n' +
+      '📝 *Special Requests:* ' + reqs + '\n' +
+      '━━━━━━━━━━━━━━━━━━━━━\n' +
+      'Please confirm availability and booking details. Thank you!';
     var waUrl = 'https://wa.me/' + HOTEL_WHATSAPP + '?text=' + encodeURIComponent(waText);
     document.getElementById('fchbWaBtn').href = waUrl;
     document.getElementById('fchbRef').innerHTML = 'Booking reference <strong>' + ref + '</strong>';
+
+    // Direct WhatsApp Agent Notification Dispatch on Submit
+    try {
+      window.open(waUrl, '_blank');
+    } catch (popupErr) {
+      console.warn('Popup blocked by browser, guest can click WhatsApp button:', popupErr);
+    }
 
     setTimeout(function () {
       form.style.display = 'none';
