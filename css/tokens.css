@@ -4,9 +4,9 @@
    ============================================================ */
 :root {
   /* ── Official Brand Colour Palette ───────────────────────── */
-  --c-forest:        #1F5D45; /* Header, navigation, primary sections */
-  --c-forest-dark:   #154533; /* Deep forest contrast */
-  --c-forest-light:  #287859; /* Soft forest accent */
+  --c-forest:        #0E4D34; /* Header, navigation, primary sections */
+  --c-forest-dark:   #093322; /* Deep forest contrast */
+  --c-forest-light:  #166244; /* Soft forest accent */
 
   --c-cream:         #F6F0E3; /* Main backgrounds */
   --bg-cream:        #F6F0E3; /* Main backgrounds */
@@ -29,17 +29,17 @@
   --accent-glow:     rgba(198, 90, 53, 0.3);
 
   /* Legacy & Semantic mappings */
-  --c-green-950:     #154533;
-  --c-green-900:     #1F5D45;
-  --c-green-800:     #1F5D45;
-  --c-green-700:     #1F5D45;
-  --c-green-600:     #287859;
-  --c-green-500:     #1F5D45;
+  --c-green-950:     #093322;
+  --c-green-900:     #0E4D34;
+  --c-green-800:     #0E4D34;
+  --c-green-700:     #0E4D34;
+  --c-green-600:     #166244;
+  --c-green-500:     #0E4D34;
   --c-terra:         #C65A35;
   --c-blush:         #C65A35;
   --c-blush-light:   #C65A35;
   --c-blush-dark:    #AF4D2B;
-  --c-rose-ink:      #1F5D45;
+  --c-rose-ink:      #0E4D34;
   --c-lime-400:      #C65A35;
   --c-lime-300:      #AF4D2B;
   --c-wa:            #25D366;
@@ -50,8 +50,8 @@
   --bg-base:         var(--c-cream);
   --bg-deep:         #EDE5D5;
   --bg-light:        #FFFFFF;
-  --border:          rgba(31, 93, 69, 0.15);
-  --border-light:    rgba(31, 93, 69, 0.08);
+  --border:          rgba(14, 77, 52, 0.15);
+  --border-light:    rgba(14, 77, 52, 0.08);
 
   /* ── Typography scale (fluid, Utopia-inspired) ──────────── */
   --step--1: clamp(0.75rem, 0.72rem + 0.18vw, 0.84rem);

@@ -125,13 +125,13 @@ To provide quality, affordable, safe, and comfortable accommodation through pers
 ## Design System
 
 ### Official 5-Colour Brand Palette
-- **Forest Green** (`#1F5D45`): Header, navigation bar, primary sections (Hero, Book-direct block, Footer)
+- **Forest Green** (`#0E4D34`): Header, navigation bar, primary sections (Hero, Book-direct block, Footer)
 - **Cream** (`#F6F0E3`): Main backgrounds across the site
 - **Terracotta** (`#C65A35`): CTA buttons, highlights, offers, price badges
 - **Dark Charcoal** (`#252824`): Body text on main cream backgrounds
 - **Soft Gold** (`#C8A96B`): Small luxury accents, review stars, decorative dividers, subtle borders
 
-- **CTA hierarchy**: Primary action = Terracotta `#C65A35` pill button (bold, white text); Secondary actions = Outlined pills (Forest Green `#1F5D45` on cream, Cream `#F6F0E3` on forest green)
+- **CTA hierarchy**: Primary action = Terracotta `#C65A35` pill button (bold, white text); Secondary actions = Outlined pills (Forest Green `#0E4D34` on cream, Cream `#F6F0E3` on forest green)
 - **Navbar**: Centred emblem logo alone in the centre, split navigation links, Call + Reserve on the right, responsive mobile menu
 - **Footer**: Sleek 5-column grid with embedded Google Maps pin, full internal links, and common questions FAQ band
 
