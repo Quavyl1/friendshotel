@@ -252,13 +252,22 @@
           deals:     `Hello! Please add me to the weekend deals list. Email: ${email}`,
           newsletter:`Hello! Please subscribe me to the Friends Countryside newsletter. Name: ${name}, Email: ${email}`,
           guide:     `Hello! Please send me the free Siaya Guide. Name: ${name}, Email: ${email}`,
+          events:    `Hello! Event quotation enquiry: Name: ${name}, Phone: ${(form.querySelector('#ephone')||{}).value||''}, Type: ${(form.querySelector('#etype')||{}).value||''}, Group: ${(form.querySelector('#esize')||{}).value||''}, Date: ${(form.querySelector('#edate')||{}).value||''}, Details: ${(form.querySelector('#emsg')||{}).value||''}`,
         };
         const toasts = {
           earlybird: '✓ Thank you! Early rates coming your way.',
           deals:     '✓ You\'re on the list! Watch for weekend deals.',
           newsletter:'✓ Subscribed. Talk soon.',
           guide:     '🗺️ Guide request sent. Check your WhatsApp!',
+          events:    '✓ Event enquiry sent. We will reply within 2 hours!',
         };
+
+        if (type === 'events') {
+          trackEvent('event_enquiry_submit', {
+            event_type: (form.querySelector('#etype') || {}).value || '',
+            group_size: (form.querySelector('#esize') || {}).value || ''
+          });
+        }
 
         // Save to the real mailing list. Fire-and-forget, never
         // blocks the WhatsApp handoff even if this call is slow
@@ -310,12 +319,52 @@
     closeNav();
   }
 
+  /* ── GA4 EVENT TRACKING (BLUEPRINT SECTION 8.5) ────────── */
+  function trackEvent(eventName, params) {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', eventName, params || {});
+    }
+    if (window.dataLayer && Array.isArray(window.dataLayer)) {
+      window.dataLayer.push({ event: eventName, ...params });
+    }
+  }
+
+  function initAnalytics() {
+    // Track WhatsApp clicks
+    document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
+      link.addEventListener('click', () => {
+        trackEvent('click_whatsapp', {
+          link_url: link.href,
+          page_location: window.location.pathname
+        });
+      });
+    });
+
+    // Track phone call clicks
+    document.querySelectorAll('a[href^="tel:"]').forEach(link => {
+      link.addEventListener('click', () => {
+        trackEvent('click_phone', {
+          phone_number: link.href.replace('tel:', ''),
+          page_location: window.location.pathname
+        });
+      });
+    });
+
+    // Track room views & menu views
+    document.querySelectorAll('a[href*="rooms.html"]').forEach(link => {
+      link.addEventListener('click', () => trackEvent('view_room', { target: link.getAttribute('href') }));
+    });
+    document.querySelectorAll('a[href*="dining.html"]').forEach(link => {
+      link.addEventListener('click', () => trackEvent('view_menu', { target: link.getAttribute('href') }));
+    });
+  }
+
   /* ── EXPOSE GLOBALS ────────────────────────────────────── */
   window.FCH = {
     openModal, closeModal,
     openPolicy, closePolicy,
     showToast, scrollTo,
-    closeNav, IC,
+    closeNav, IC, trackEvent,
   };
 
   /* ── BOOT ──────────────────────────────────────────────── */
@@ -329,5 +378,6 @@
     initFAQ();
     initLeadForms();
     initWA();
+    initAnalytics();
   });
 })();

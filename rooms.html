@@ -281,6 +281,84 @@
   </div>
 </div>
 
+<!-- ROOM COMPARISON TABLE (BLUEPRINT 4.2) -->
+<section class="sec" id="compare" aria-labelledby="compare-h" style="background:#F6F0E3;border-top:1px solid rgba(14,77,52,.12);border-bottom:1px solid rgba(14,77,52,.12)">
+  <div class="max">
+    <div class="rv" style="text-align:center">
+      <p class="lbl" style="justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg> Room Selection Guide</p>
+      <h2 style="font-family:var(--ff-serif);font-size:var(--step-4);font-weight:700;color:#0E4D34;margin-top:.25rem" id="compare-h">Compare Room Categories &amp; Features</h2>
+      <p style="font-size:var(--step-0);color:var(--text-muted);max-width:58ch;margin:.5rem auto 0;line-height:1.65">Side-by-side comparison to help you find the right space for your stay in Ng'iya.</p>
+    </div>
+
+    <div class="room-table-wrap rv">
+      <table class="room-compare-table">
+        <thead>
+          <tr>
+            <th>Room Category</th>
+            <th>Bed Setup</th>
+            <th>Max Occupancy</th>
+            <th>In-Room Amenities</th>
+            <th>Breakfast</th>
+            <th>Nightly Rate</th>
+            <th>Booking</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Standard Room</strong></td>
+            <td>1 Queen Bed</td>
+            <td>1–2 Guests</td>
+            <td>En-suite, hot shower, Smart TV, free Wi-Fi, garden view</td>
+            <td>Available on order (Ksh 500)</td>
+            <td><strong style="color:#C65A35;font-size:1.05rem">Ksh 1,000 – 1,500</strong></td>
+            <td><button class="btn btn-primary btn-sm" onclick="FCHBooking.open('Standard Room')">Select</button></td>
+          </tr>
+          <tr>
+            <td><strong>Deluxe Room</strong></td>
+            <td>1 King Bed</td>
+            <td>2 Guests</td>
+            <td>En-suite, hot shower, Smart TV, Wi-Fi, work desk, floral verandah</td>
+            <td>Available on order (Ksh 500)</td>
+            <td><strong style="color:#C65A35;font-size:1.05rem">Ksh 2,000</strong></td>
+            <td><button class="btn btn-primary btn-sm" onclick="FCHBooking.open('Deluxe Room')">Select</button></td>
+          </tr>
+          <tr>
+            <td><strong>Executive Suite</strong></td>
+            <td>1 King Bed + Lounge</td>
+            <td>2 Guests</td>
+            <td>En-suite, kitchenette items &amp; fridge, sitting area, work desk, Wi-Fi</td>
+            <td><span style="color:#0E4D34;font-weight:600">Included (Resident)</span></td>
+            <td><strong style="color:#C65A35;font-size:1.05rem">Ksh 3,000</strong></td>
+            <td><button class="btn btn-primary btn-sm" onclick="FCHBooking.open('Executive Suite')">Select</button></td>
+          </tr>
+          <tr>
+            <td><strong>Family Room</strong></td>
+            <td>2 Large Double Beds</td>
+            <td>4 Guests</td>
+            <td>En-suite, hot shower, Smart TV, Wi-Fi, garden access (Kids &lt;13 free)</td>
+            <td>Available on order</td>
+            <td><strong style="color:#C65A35;font-size:1.05rem">Ksh 3,800</strong></td>
+            <td><button class="btn btn-primary btn-sm" onclick="FCHBooking.open('Family Room')">Select</button></td>
+          </tr>
+          <tr>
+            <td><strong>Furnished Airbnbs</strong></td>
+            <td>Studio to 5-Bed Villa</td>
+            <td>1 to 10+ Guests</td>
+            <td>Full kitchen, living room, Wi-Fi, 24/7 security, Siaya Town &amp; Ng'iya</td>
+            <td>Self-catering setup</td>
+            <td><strong style="color:#C65A35;font-size:1.05rem">From Ksh 2,000</strong></td>
+            <td><a class="btn btn-secondary btn-sm" href="#airbnbs">View Flats</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="room-policy-strip rv">
+      <p><strong>Booking Conditions:</strong> Rates are quoted in Kenya Shillings (KES) per room per night with taxes included. Children under 13 years stay completely free when sharing with parents. Direct bookings require no advance credit card deposit; payment is made on arrival via M-Pesa, card, or cash (KES). Check-in is from 2:00 PM; check-out is by 12:00 PM. Free cancellation is permitted up to 48 hours before check-in.</p>
+    </div>
+  </div>
+</section>
+
 <!-- AIRBNBS & FURNISHED APARTMENTS (SIAYA TOWN & COUNTRYSIDE) -->
 <section class="sec" style="background:var(--bg-deep)" id="airbnbs" aria-labelledby="airbnb-h">
   <div class="max">
@@ -875,6 +953,7 @@
             </button>
           </div>
           <p class="fchb-note">Free cancellation · No payment required now · Pay at hotel</p>
+          <p class="fchb-note" style="margin-top:.4rem;opacity:.8;font-size:.72rem">Notice: Submitting sends an availability request to our desk. A booking is confirmed once our reservations team verifies dates with you.</p>
         </fieldset>
 
       </form>
