@@ -27,8 +27,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,700;1,300;1,500;1,700&family=Outfit:wght@300;400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/tokens.css?v=2.5">
+<link rel="stylesheet" href="css/components.css?v=2.5">
 <script type="application/ld+json">{
   "@context":"https://schema.org",
   "@type":"LodgingBusiness",
@@ -81,6 +81,20 @@
 .sec-sub{font-size:var(--step-0);color:#252824;line-height:1.7;max-width:56ch;margin-top:.5rem}
 .link-arrow{display:inline-flex;align-items:center;gap:.5rem;padding:.7em 1.4em;border:1.5px solid #0E4D34;border-radius:var(--r-pill);font-size:var(--step--1);font-weight:600;color:#0E4D34;background:transparent;white-space:nowrap;transition:background .35s ease,border-color .35s ease,transform .35s ease,gap .3s}
 .link-arrow:hover{background:rgba(14,77,52,.08);border-color:#093322;color:#093322;transform:translateY(-1px);gap:.7rem}
+
+/* ── PATHWAYS (Stay · Dine · Gather) ────────────────────────── */
+.pathways-strip{background:#F6F0E3;padding:clamp(1.5rem,2.8vw,2.25rem) var(--gutter);border-bottom:1px solid rgba(14,77,52,.12)}
+.pathways-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2vw,1.5rem);max-width:1200px;margin:0 auto}
+.pathway-card{background:#FFFFFF !important;border:1px solid rgba(14,77,52,.14) !important;border-top:3px solid #0E4D34 !important;border-radius:0 0 var(--r-m) var(--r-m);padding:clamp(1.25rem,2vw,1.65rem);display:flex !important;flex-direction:column !important;box-shadow:0 4px 18px rgba(37,40,36,.05);text-decoration:none;color:#252824 !important;transition:transform .25s var(--ease-out),border-color .25s,box-shadow .25s}
+.pathway-card:hover{transform:translateY(-3px);border-top-color:#C65A35 !important;border-color:rgba(198,90,53,.35) !important;box-shadow:0 10px 28px rgba(37,40,36,.1)}
+.pathway-icon{width:44px;height:44px;border-radius:50%;background:rgba(14,77,52,.08);color:#0E4D34;display:flex;align-items:center;justify-content:center;margin-bottom:.85rem;transition:background .25s,color .25s}
+.pathway-card:hover .pathway-icon{background:rgba(198,90,53,.12);color:#C65A35}
+.pathway-lbl{font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:#C65A35;font-weight:700;display:block;margin-bottom:.25rem}
+.pathway-title{font-family:var(--ff-serif);font-size:var(--step-2);font-weight:700;color:#0E4D34 !important;margin-bottom:.45rem;line-height:1.2}
+.pathway-desc{font-size:var(--step--1);color:#252824 !important;line-height:1.6;margin-bottom:1rem;flex:1 !important}
+.pathway-link{font-family:var(--ff-sans);font-size:var(--step--1);font-weight:700;color:#0E4D34;display:inline-flex;align-items:center;gap:.4rem;margin-top:auto !important;transition:gap .2s,color .2s}
+.pathway-card:hover .pathway-link{color:#C65A35;gap:.65rem}
+@media(max-width:860px){.pathways-grid{grid-template-columns:1fr}}
 
 /* ── ABOUT (Main Background: Cream #F6F0E3) ────────────────── */
 .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
@@ -266,7 +280,7 @@
       </div>
       <a class="link-arrow" href="about.html">Our story &amp; values <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
     </div>
-    <div class="rv d2"><img class="about-img" src="images/ext2.webp" alt="The hotel exterior surrounded by gardens" width="900" height="1196" loading="lazy"></div>
+    <div class="rv d2"><img class="about-img" src="images/real-cottages-lawn.webp" alt="Friends Countryside Hotel cottages and manicured green lawn in Ng'iya" width="1200" height="903" loading="lazy"></div>
   </div>
 </section>
 
@@ -283,7 +297,7 @@
     </div>
     <div class="rooms-grid">
       <article class="room-card rv d1">
-        <a class="room-img" href="rooms.html#room-1" aria-label="Standard Room details"><img src="images/bedroom.webp" alt="Standard Room" width="900" height="675" loading="lazy"></a>
+        <a class="room-img" href="rooms.html#room-1" aria-label="Standard Room details"><img src="images/bedroom.webp" alt="Standard Room bed with bedside lighting" width="900" height="675" loading="lazy"></a>
         <div class="room-body">
           <h3 class="room-name"><a href="rooms.html#room-1">Standard Room</a></h3>
           <p class="room-desc">Cozy and affordable, with flower-lined garden views.</p>
@@ -291,7 +305,7 @@
         </div>
       </article>
       <article class="room-card rv d2">
-        <a class="room-img" href="rooms.html#room-2" aria-label="Deluxe Room details"><img src="images/real-bedroom-canopy.webp" alt="Deluxe Room" width="1200" height="1429" loading="lazy"></a>
+        <a class="room-img" href="rooms.html#room-2" aria-label="Deluxe Room details"><img src="images/real-bedroom-canopy.webp" alt="Deluxe Room handcrafted wooden bed with canopy net" width="1200" height="1429" loading="lazy"></a>
         <div class="room-body">
           <h3 class="room-name"><a href="rooms.html#room-2">Deluxe Room</a></h3>
           <p class="room-desc">Extra space opening onto the gardens, with a work desk.</p>
@@ -299,7 +313,7 @@
         </div>
       </article>
       <article class="room-card rv d3">
-        <a class="room-img" href="rooms.html#room-3" aria-label="Executive Suite details"><img src="images/real-suite-wide.webp" alt="Executive Suite" width="1200" height="1595" loading="lazy"><span class="room-tag">Most popular</span></a>
+        <a class="room-img" href="rooms.html#room-3" aria-label="Executive Suite details"><img src="images/real-suite-wide.webp" alt="Executive Suite with blue velvet armchair and desk" width="1200" height="1595" loading="lazy"><span class="room-tag">Most popular</span></a>
         <div class="room-body">
           <h3 class="room-name"><a href="rooms.html#room-3">Executive Suite</a></h3>
           <p class="room-desc">Sitting area, kitchen facilities and countryside views.</p>
@@ -307,9 +321,14 @@
         </div>
       </article>
       <article class="room-card rv d4">
-        <a class="room-img" href="rooms.html#room-4" aria-label="Family Room details"><img src="images/real-room-bed.webp" alt="Family Room" width="400" height="350" loading="lazy"></a>
+        <a class="room-img" href="rooms.html#room-4" aria-label="Family Room details"><img src="images/real-room-bed.webp" alt="Family Room spacious double beds with mosquito net" width="155" height="165" loading="lazy"></a>
         <div class="room-body">
           <h3 class="room-name"><a href="rooms.html#room-4">Family Room</a></h3>
+          <p class="room-desc">Two large beds and garden access, kids under 13 stay free.</p>
+          <div class="room-foot"><div><p class="rate-lbl">Per night</p><p class="rate">Ksh 3,800</p></div><a class="link-arrow" href="rooms.html#room-4">Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+        </div>
+      </article>
+    </div>
           <p class="room-desc">Two large beds and garden access, kids under 13 stay free.</p>
           <div class="room-foot"><div><p class="rate-lbl">Per night</p><p class="rate">Ksh 3,800</p></div><a class="link-arrow" href="rooms.html#room-4">Details <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
         </div>
@@ -323,7 +342,7 @@
 <section class="sec sec-cream" id="discover" aria-label="Dining, events and exploring Siaya">
   <div class="max">
     <div class="split rv">
-      <div class="split-media"><img src="images/dining/tilapia.webp" alt="Whole fried tilapia with ugali, greens and lime" width="612" height="408" loading="lazy"></div>
+      <div class="split-media"><img src="images/real-garden-dining.webp" alt="Outdoor garden dining with white ornate wrought-iron seating at Friends Countryside Hotel" width="1200" height="1595" loading="lazy"></div>
       <div class="split-text">
         <p class="lbl">Dining in nature</p>
         <h2 class="sec-title">Fresh from our gardens, served with friendship.</h2>
@@ -332,7 +351,7 @@
       </div>
     </div>
     <div class="split rev rv">
-      <div class="split-media"><img src="images/garden.webp" alt="Garden venue at Friends Countryside Hotel" width="900" height="1196" loading="lazy"></div>
+      <div class="split-media"><img src="images/real-gazebos.webp" alt="Traditional thatched-roof gazebos and landscaped grounds at Friends Countryside Hotel" width="1200" height="1595" loading="lazy"></div>
       <div class="split-text">
         <p class="lbl">Events &amp; conferencing</p>
         <h2 class="sec-title">Meetings, weddings and retreats among the flowers.</h2>
