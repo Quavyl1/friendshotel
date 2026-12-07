@@ -38,8 +38,8 @@ All hotel rooms include free high-speed Wi-Fi, flat-screen TV, hot showers, comf
 | Room Type | Occupancy | Daily Rate (Ksh) | Key Features |
 | :--- | :--- | :--- | :--- |
 | **Standard Room** | Single | 1,000 – 1,500 | Cozy, affordable, flower-lined views, en-suite bathroom |
-| **Deluxe Room** | Single | 2,000 – 2,500 | Spacious rooms overlooking vibrant flower gardens, work desk |
-| **Executive Room** | Single | 3,000 – 3,500 | Premium rooms with private kitchen facilities & countryside panoramas |
+| **Deluxe Room** | Single | 2,000 | Spacious rooms overlooking vibrant flower gardens, work desk |
+| **Executive Room** | Single | 3,000 | Premium rooms with private kitchen facilities & countryside panoramas |
 | **Executive Room** | Double | 3,800 | Premium luxury suite with kitchen facilities for two guests |
 | **Family Room** | Family | 3,800 | Two large beds, direct garden access; children under 13 stay free |
 
