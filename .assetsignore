@@ -1,0 +1,11 @@
+# Files that must not be uploaded as website assets (Cloudflare Workers/Pages).
+# The zip is a 60 MiB download bundle; the Workers asset limit is 25 MiB per file.
+friends-countryside-site.zip
+.git
+.gitignore
+.assetsignore
+netlify.toml
+wrangler.json
+package.json
+README.md
+LICENSE
