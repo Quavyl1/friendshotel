@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,700;1,300;1,500;1,700&family=Outfit:wght@300;400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/tokens.css?v=2.6">
-<link rel="stylesheet" href="css/components.css?v=2.11">
+<link rel="stylesheet" href="css/components.css?v=2.12">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"EventVenue","name":"Friends Countryside Hotel Events","address":{"@type":"PostalAddress","streetAddress":"Off Siaya–Kisumu Road, 700m from Ng'iya Market","addressLocality":"Ng'iya","addressRegion":"Siaya","addressCountry":"KE"},"telephone":"+254708036877"}</script>
 <style>
 /* ── PAGE HERO (Primary Section: Forest Green #0E4D34) ──────── */
@@ -141,9 +141,9 @@
   <a href="index.html" data-nav data-close-nav>Home</a><a href="rooms.html" data-nav data-close-nav>Rooms &amp; Airbnbs</a><a href="dining.html" data-nav data-close-nav>Signature Dining</a><a href="events.html" data-nav data-close-nav>Events &amp; Packages</a><a href="about.html" data-nav data-close-nav>About &amp; Values</a><a href="explore.html" data-nav data-close-nav>Explore Siaya</a><a href="contact.html" data-nav data-close-nav>Contact</a>
   <a href="#" class="nav-ov-book" onclick="FCHBooking.open();FCH.closeNav();return false;">Reserve a Room</a>
   <div class="nav-ov-sub">
-    <a href="#" onclick="FCH.openPolicy('privacy');FCH.closeNav();return false;">Privacy</a>
-    <a href="#" onclick="FCH.openPolicy('terms');FCH.closeNav();return false;">Terms</a>
-    <a href="#" onclick="FCH.openPolicy('cancel');FCH.closeNav();return false;">Cancellation</a>
+    <button type="button" class="ft-linkbtn" onclick="FCH.openPolicy('privacy');FCH.closeNav();">Privacy</button>
+    <button type="button" class="ft-linkbtn" onclick="FCH.openPolicy('terms');FCH.closeNav();">Terms</button>
+    <button type="button" class="ft-linkbtn" onclick="FCH.openPolicy('cancel');FCH.closeNav();">Cancellation</button>
   </div>
 </div>
 
@@ -160,7 +160,7 @@
       <nav class="cnav-links" aria-label="Main navigation">
         <a href="rooms.html">Rooms</a>
         <a href="dining.html">Dining</a>
-        <a href="events.html">Events</a>
+        <a href="events.html">Events</a><a href="offers.html">Offers</a>
         <a href="about.html">About</a>
         <a href="explore.html">Explore Siaya</a>
         <a href="contact.html">Contact</a>
@@ -393,25 +393,25 @@
     <div class="rec-grid rv">
       <div class="rec-card">
         <div class="rec-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18L12 4z"/><path d="M12 4v16"/></svg></div>
-        <h4 style="font-family:var(--ff-serif);font-size:var(--step-2);font-weight:700;color:#0E4D34;margin-bottom:.5rem">Camping &amp; Picnic Sites</h4>
+        <h3 style="font-family:var(--ff-serif);font-size:var(--step-2);font-weight:700;color:#0E4D34;margin-bottom:.5rem">Camping &amp; Picnic Sites</h3>
         <p>Secure campsite grounds among mature trees and flowering hedges for church youth camps, scout troops and team nights under the stars. Ask about camping rates when you book.</p>
       </div>
 
       <div class="rec-card">
         <div class="rec-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 12a11.05 11.05 0 0 0-22 0z"/><path d="M12 12v7a2 2 0 0 0 4 0"/></svg></div>
-        <h4 style="font-family:var(--ff-serif);font-size:var(--step-2);font-weight:700;color:#0E4D34;margin-bottom:.5rem">Gazebos &amp; Garden Lounges</h4>
+        <h3 style="font-family:var(--ff-serif);font-size:var(--step-2);font-weight:700;color:#0E4D34;margin-bottom:.5rem">Gazebos &amp; Garden Lounges</h3>
         <p>Shaded stone and thatched gazebos across the gardens for breakout sessions, afternoon tea and quiet conversations. Reserve one for your group.</p>
       </div>
 
       <div class="rec-card">
         <div class="rec-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></div>
-        <h4 style="font-family:var(--ff-serif);font-size:var(--step-2);font-weight:700;color:#0E4D34;margin-bottom:.5rem">Swimming &amp; Family Play</h4>
+        <h3 style="font-family:var(--ff-serif);font-size:var(--step-2);font-weight:700;color:#0E4D34;margin-bottom:.5rem">Swimming &amp; Family Play</h3>
         <p>Swimming, swimming lessons and a safe children's play area within the Friends Hotels network for family weekends. Add a family day to your stay.</p>
       </div>
 
       <div class="rec-card">
         <div class="rec-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
-        <h4 style="font-family:var(--ff-serif);font-size:var(--step-2);font-weight:700;color:#0E4D34;margin-bottom:.5rem">Weddings &amp; Social Galas</h4>
+        <h3 style="font-family:var(--ff-serif);font-size:var(--step-2);font-weight:700;color:#0E4D34;margin-bottom:.5rem">Weddings &amp; Social Galas</h3>
         <p>Say your vows among the flowers: full garden hire at Ksh 10,000 a day with parking, PA system and photography access. Walk the grounds before you decide, we'll show you around.</p>
       </div>
     </div>
@@ -474,24 +474,21 @@
       <a href="index.html" aria-label="Friends Countryside Hotel, Home"><img class="ft-logo-img" src="images/friends-logo-transparent.png" alt="" width="238" height="217" loading="lazy"></a>
       <p class="ft-wordmark">Friends Countryside Hotel<small>Where Friendship Meets Nature</small></p>
       <p>A countryside retreat in Ng'iya, Siaya County. Twice the comfort, and always like visiting a friend.</p>
-      <div class="ft-social-row" aria-label="Social media">
-        <a href="#" aria-label="Facebook"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a href="#" aria-label="Instagram"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a><a href="#" aria-label="TikTok"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3v2.5a4.5 4.5 0 0 0 4.5 4.5V13a7.9 7.9 0 0 1-4.5-1.4V15a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3V3z"/></svg></a><a href="#" aria-label="X"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16"/><path d="M20 4L4 20"/></svg></a>
-      </div>
       <form class="ft-nl2" data-lead="newsletter">
         <label for="ft-nl-email">Weekend deals &amp; Siaya tips</label>
         <div class="ft-nl2-form"><input id="ft-nl-email" class="ft-nl-inp" type="email" spellcheck="false" placeholder="Your email" required><button type="submit" aria-label="Subscribe">Join <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button></div>
       </form>
     </div>
     <nav class="ft-col" aria-label="Explore the site">
-      <h4>Explore</h4>
+      <h3>Explore</h3>
       <ul><li><a href="index.html">Home</a></li><li><a href="rooms.html">Rooms &amp; Airbnbs</a></li><li><a href="dining.html">Signature Dining</a></li><li><a href="events.html">Events &amp; Packages</a></li><li><a href="about.html">About &amp; Values</a></li><li><a href="explore.html">Explore Siaya</a></li><li><a href="contact.html">Contact</a></li></ul>
     </nav>
     <nav class="ft-col" aria-label="Stay and meet">
-      <h4>Stay &amp; meet</h4>
+      <h3>Stay &amp; meet</h3>
       <ul><li><a href="rooms.html#room-1">Standard Room</a></li><li><a href="rooms.html#room-2">Deluxe Room</a></li><li><a href="rooms.html#room-3">Executive Suite</a></li><li><a href="rooms.html#room-4">Family Room</a></li><li><a href="rooms.html#airbnbs">Furnished Airbnbs</a></li><li><a href="events.html#packages">Conference Packages</a></li><li><a href="events.html#recreation">Weddings, Camping &amp; Gardens</a></li></ul>
     </nav>
     <div class="ft-col">
-      <h4>Contact</h4>
+      <h3>Contact</h3>
       <ul class="ft-contact">
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.07 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+254708036877">+254 708 036 877</a></li>
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.07 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+254722644946">+254 722 644 946</a></li>
@@ -501,7 +498,7 @@
       <p class="ft-hours">Check-in from 2 PM · Check-out by 12 PM<br>WhatsApp 7 AM – 10 PM daily</p>
     </div>
     <div class="ft-col ft-findus">
-      <h4>Find us</h4>
+      <h3>Find us</h3>
       <div class="ft-map2">
         <iframe src="https://maps.google.com/maps?q=0.04624,34.38069&z=16&hl=en&output=embed" title="Map, Friends Countryside Hotel, Ng'iya, Siaya County" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen=""></iframe>
         <a class="ft-map-pin" href="https://www.google.com/maps/search/?api=1&query=0.04624%2C34.38069" target="_blank" rel="noopener" aria-label="Open our location in Google Maps"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> Ng'iya · Siaya</a><a class="ft-map-go" href="https://www.google.com/maps/dir/?api=1&destination=0.04624%2C34.38069&travelmode=driving" target="_blank" rel="noopener">Directions <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
@@ -540,11 +537,11 @@
   <div class="ft-bottom2">
     <p class="ft-copy">© 2026 Friends Countryside Hotel · Friends Hotels</p>
     <nav class="ft-legal" aria-label="Legal">
-      <a href="#" onclick="FCH.openPolicy('privacy');return false;">Privacy</a>
-      <a href="#" onclick="FCH.openPolicy('terms');return false;">Terms</a>
-      <a href="#" onclick="FCH.openPolicy('cancel');return false;">Cancellation</a>
-      <a href="#" onclick="FCH.openPolicy('cookies');return false;">Cookies</a>
-      <a href="#" onclick="FCHConsent.open();return false;">Cookie settings</a>
+      <button type="button" class="ft-linkbtn" onclick="FCH.openPolicy('privacy');">Privacy</button>
+      <button type="button" class="ft-linkbtn" onclick="FCH.openPolicy('terms');">Terms</button>
+      <button type="button" class="ft-linkbtn" onclick="FCH.openPolicy('cancel');">Cancellation</button>
+      <button type="button" class="ft-linkbtn" onclick="FCH.openPolicy('cookies');">Cookies</button>
+      <button type="button" class="ft-linkbtn" onclick="FCHConsent.open();">Cookie settings</button>
     </nav>
     <p class="ft-copy">Ng'iya · Siaya · Kenya</p>
   </div>
