@@ -505,7 +505,7 @@ body.is-locked .staff-topbar, body.is-locked .staff-wrap { display: none !import
         <div class="staff-fg">
           <label class="staff-flbl">Photo</label>
           <div class="upload-zone" id="uploadZone">
-            <input type="file" id="f-image" accept="image/*">
+            <input type="file" id="f-image" accept="image/jpeg,image/png,image/webp">
             <div id="uploadPrompt">
               <div class="upload-icon">
                 <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
@@ -609,7 +609,7 @@ body.is-locked .staff-topbar, body.is-locked .staff-wrap { display: none !import
   'use strict';
 
   // ── CONFIG ────────────────────────────────────────────────
-  var OFFER_WEBHOOK = 'https://hook.eu1.make.com/osf3p8w4847vgukwwx3ekqju0sdgek2x';
+  // Offers are saved through the Supabase offers function (staff-auth.js attaches the sign-in token).
   var HOTEL_WHATSAPP = '254708036877';
 
   // Same category → default CTA map as the public site's offers.js
@@ -801,19 +801,18 @@ body.is-locked .staff-topbar, body.is-locked .staff-wrap { display: none !import
 
   // ── PUBLISH ───────────────────────────────────────────────
   function buildOfferPayload(status) {
-    return {
-      recordType: 'offer',
+    var payload = {
       title: document.getElementById('f-title').value.trim(),
       category: currentCategory(),
       description: document.getElementById('f-desc').value.trim(),
       price: document.getElementById('f-price').value.trim(),
       startDate: document.getElementById('f-start').value,
-      endDate: document.getElementById('f-end').value,
-      imageUrl: uploadedImageData || '',
+      endDate: document.getElementById('f-end').value || '',
       ctaType: activeCtaKey(),
-      status: status,
-      createdAt: new Date().toISOString()
+      status: status
     };
+    if (uploadedImageData) payload.imageData = uploadedImageData;
+    return payload;
   }
 
   function resetForm() {
@@ -851,20 +850,21 @@ body.is-locked .staff-topbar, body.is-locked .staff-wrap { display: none !import
     var btn = status === 'published' ? document.getElementById('publishBtn') : document.getElementById('saveDraftBtn');
     var originalHtml = btn.innerHTML;
     btn.disabled = true;
-    btn.innerHTML = status === 'published' ? 'Publishing…' : 'Saving…';
+    btn.innerHTML = status === 'published' ? 'Publishing\u2026' : 'Saving\u2026';
 
-    fetch(OFFER_WEBHOOK, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    })
+    FCHStaff.callFunction('offers', 'create', payload)
       .then(function () {
-        showToast(status === 'published' ? '✓ Offer published. Live on the site' : '✓ Saved as draft');
+        showToast(status === 'published' ? '\u2713 Offer published' : '\u2713 Saved as draft');
         resetForm();
+        loadOffersList();
       })
       .catch(function (err) {
         console.warn('Offer save failed:', err);
-        showToast('⚠ Could not save. Check your connection and try again');
+        if (err.status === 401) return; // session ended; the sign-in screen takes over
+        if (err.status === 403) showToast('\u26a0 Only a manager or admin can publish offers');
+        else if (err.body && err.body.error === 'invalid_image') showToast('\u26a0 Use a JPG, PNG or WebP photo under 2 MB');
+        else if (err.body && err.body.detail === 'dates') showToast('\u26a0 Check the start and end dates');
+        else showToast('\u26a0 Could not save. Check your connection and try again');
       })
       .finally(function () {
         btn.disabled = false;
@@ -880,78 +880,88 @@ body.is-locked .staff-topbar, body.is-locked .staff-wrap { display: none !import
     submitOffer('draft');
   });
 
-  // ── MANAGE TAB. List existing offers ────────────────────
-  // Reads directly are not available client-side without exposing
-  // API credentials in the browser (unsafe), so this tab shows
-  // offers submitted THIS SESSION as immediate confirmation, and
-  // explains where the full list lives until the read-endpoint
-  // (see offers.js setup note) is wired.
-  var sessionOffers = [];
-
-  function loadOffersList() {
-    var container = document.getElementById('offersList');
-    var countEl = document.getElementById('listCount');
-    var badgeEl = document.getElementById('offerCountBadge');
-
-    if (!sessionOffers.length) {
-      container.innerHTML =
-        '<div class="list-empty">' +
-        '<p style="margin-bottom:.75rem">No offers published this session yet.</p>' +
-        '<p style="font-size:.8rem;max-width:48ch;margin:0 auto;line-height:1.6">' +
-        'Once you publish an offer above, it\'ll show here for confirmation. ' +
-        'The full offers list lives in your Make data store. Ask your developer to share ' +
-        'a direct link if you\'d like to browse the complete history.</p>' +
-        '</div>';
-      countEl.textContent = 'No offers this session';
-      badgeEl.textContent = '';
-      return;
-    }
-
-    countEl.textContent = sessionOffers.length + ' offer' + (sessionOffers.length === 1 ? '' : 's') + ' published this session';
-    badgeEl.textContent = '(' + sessionOffers.length + ')';
-
-    container.innerHTML = sessionOffers.map(function (o, idx) {
-      var cat = CATEGORY_CONFIG[o.category] || { label: o.category };
-      var imgHtml = o.imageUrl
-        ? '<img class="offer-row-img" src="' + o.imageUrl + '" alt="">'
-        : '<div class="offer-row-img" style="display:flex;align-items:center;justify-content:center;color:var(--text-faint);font-size:.6rem">No photo</div>';
-      return (
-        '<div class="offer-row">' +
-          imgHtml +
-          '<div class="offer-row-body">' +
-            '<div class="offer-row-title">' + escapeHtml(o.title) + '</div>' +
-            '<div class="offer-row-meta">' + cat.label + (o.price ? ' · KSh ' + Number(o.price).toLocaleString('en-KE') : '') + '</div>' +
-          '</div>' +
-          '<span class="offer-row-status ' + o.status + '">' + o.status + '</span>' +
-        '</div>'
-      );
-    }).join('');
-  }
-
+  // ── MANAGE TAB. Offers from the database ────────────────
   function escapeHtml(str) {
     var div = document.createElement('div');
     div.textContent = str || '';
     return div.innerHTML;
   }
 
-  // Track session offers by hooking into the successful submit path
-  var originalSubmit = submitOffer;
-  submitOffer = function (status) {
-    if (status === 'published' && !validateForm()) return;
-    var payload = buildOfferPayload(status);
-    sessionOffers.unshift(payload);
-    originalSubmit(status);
-  };
+  function offerActions(o) {
+    var buttons = [];
+    if (o.status !== 'published') buttons.push(['published', 'Publish']);
+    if (o.status !== 'draft') buttons.push(['draft', 'Move to draft']);
+    if (o.status !== 'archived') buttons.push(['archived', 'Archive']);
+    if (o.status !== 'published') buttons.push(['delete', 'Delete']);
+    return buttons.map(function (b) {
+      return '<button type="button" class="staff-btn staff-btn-ghost" data-id="' + o.id + '" data-to="' + b[0] + '">' + b[1] + '</button>';
+    }).join('');
+  }
+
+  function offerRow(o) {
+    var cat = CATEGORY_CONFIG[o.category] || { label: o.category };
+    var imgHtml = o.imageUrl
+      ? '<img class="offer-row-img" src="' + escapeHtml(o.imageUrl) + '" alt="">'
+      : '<div class="offer-row-img" style="display:flex;align-items:center;justify-content:center;color:var(--text-faint);font-size:.6rem">No photo</div>';
+    var meta = [cat.label];
+    if (o.price) meta.push('KSh ' + o.price);
+    if (o.startDate) meta.push(o.endDate ? o.startDate + ' to ' + o.endDate : 'From ' + o.startDate);
+    return '<div class="offer-row">' + imgHtml +
+      '<div class="offer-row-body">' +
+        '<div class="offer-row-title">' + escapeHtml(o.title) + '</div>' +
+        '<div class="offer-row-meta">' + escapeHtml(meta.join(' \u00b7 ')) + '</div>' +
+        '<div class="res-actions">' + offerActions(o) + '</div>' +
+      '</div>' +
+      '<span class="offer-row-status ' + o.status + '">' + o.status + '</span>' +
+    '</div>';
+  }
+
+  function loadOffersList() {
+    var container = document.getElementById('offersList');
+    var countEl = document.getElementById('listCount');
+    var badgeEl = document.getElementById('offerCountBadge');
+    countEl.textContent = 'Loading offers\u2026';
+    return FCHStaff.callFunction('offers', 'list').then(function (data) {
+      var offers = data.offers || [];
+      countEl.textContent = offers.length + ' offer' + (offers.length === 1 ? '' : 's') + ' in total';
+      badgeEl.textContent = offers.length ? '(' + offers.length + ')' : '';
+      container.innerHTML = offers.length
+        ? offers.map(offerRow).join('')
+        : '<div class="list-empty"><p>No offers yet. Create one in the first tab.</p></div>';
+    }).catch(function (err) {
+      if (err.status === 401) return;
+      countEl.textContent = '';
+      badgeEl.textContent = '';
+      container.innerHTML = '<div class="list-empty"><p>Could not load offers. Try Refresh.</p></div>';
+    });
+  }
+
+  document.getElementById('offersList').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-to]');
+    if (!btn) return;
+    var isDelete = btn.dataset.to === 'delete';
+    if (isDelete && !window.confirm('Delete this offer permanently? Its photo is removed too.')) return;
+    btn.disabled = true;
+    var call = isDelete
+      ? FCHStaff.callFunction('offers', 'delete', { id: btn.dataset.id })
+      : FCHStaff.callFunction('offers', 'set_status', { id: btn.dataset.id, status: btn.dataset.to });
+    call
+      .then(function () { showToast(isDelete ? '\u2713 Offer deleted' : '\u2713 Offer updated'); return loadOffersList(); })
+      .catch(function (err) {
+        if (err.status === 401) return;
+        showToast(err.status === 403 ? '\u26a0 Only a manager or admin can change offers' : '\u26a0 Could not update the offer');
+        btn.disabled = false;
+      });
+  });
 
   document.getElementById('refreshListBtn').addEventListener('click', loadOffersList);
 
   // ── INIT ──────────────────────────────────────────────────
   renderCtaPreview();
-  loadOffersList();
 
 })();
 </script>
-<script src="./js/staff-auth.js?v=2"></script>
-<script src="./js/staff-reservations.js?v=2"></script>
+<script src="./js/staff-auth.js?v=4"></script>
+<script src="./js/staff-reservations.js?v=4"></script>
 </body>
 </html>

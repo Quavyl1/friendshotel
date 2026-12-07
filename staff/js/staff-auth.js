@@ -66,21 +66,22 @@
     emit();
   }
 
-  // Calls the staff function. A 401 or 403 ends the session and shows the sign-in screen.
-  function call(action, body) {
+  // Calls a staff Edge Function with the signed-in token.
+  // 401 ends the session. 403 ends it only for staff-bookings, which the gate uses to spot non-staff accounts.
+  function callFunction(fn, action, body) {
     return accessToken().then(function (tok) {
       if (!tok) {
         var none = new Error('signed_out');
         none.status = 401;
         throw none;
       }
-      return fetch(SUPABASE_URL + '/functions/v1/staff-bookings', {
+      return fetch(SUPABASE_URL + '/functions/v1/' + fn, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'apikey': PUBLIC_KEY, 'Authorization': 'Bearer ' + tok },
         body: JSON.stringify(Object.assign({ action: action }, body || {}))
       }).then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (j) {
-          if (r.status === 401 || r.status === 403) { write(null); emit(); }
+          if (r.status === 401 || (r.status === 403 && fn === 'staff-bookings')) { write(null); emit(); }
           if (!r.ok) {
             var err = new Error((j && j.error) || 'request_failed');
             err.status = r.status;
@@ -92,6 +93,8 @@
       });
     });
   }
+
+  function call(action, body) { return callFunction('staff-bookings', action, body); }
 
   // ── Gate ────────────────────────────────────────────────
   function lock(message) {
@@ -159,7 +162,7 @@
     if (read()) verify(); else lock('');
   }
 
-  window.FCHStaff = { call: call, signOut: signOut, catalogue: function () { return catalogue; } };
+  window.FCHStaff = { call: call, callFunction: callFunction, signOut: signOut, catalogue: function () { return catalogue; } };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();

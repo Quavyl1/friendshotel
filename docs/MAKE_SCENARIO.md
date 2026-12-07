@@ -1,3 +1,5 @@
+> **Superseded.** The Make webhook was removed from the booking dialog (commit 08fbc50). Bookings, offers and newsletter signups now run on Supabase Edge Functions. This document is kept only as history and does not describe current behaviour.
+
 # Make scenario: website booking webhook
 
 The booking dialog sends one JSON POST to the Make webhook (`WEBHOOK_URL` in `js/reserve.js`)

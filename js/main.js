@@ -234,11 +234,11 @@
   }
 
   /* ── LEAD FORMS ────────────────────────────────────────── */
-  // Live webhook. Every newsletter/offer/deals signup gets saved
+  // Supabase Edge Function. Every newsletter/offer/deals signup gets saved
   // here regardless of which form on the site it came from, so the
   // hotel has one real mailing list instead of emails only ever
   // existing inside a WhatsApp message thread.
-  const NEWSLETTER_WEBHOOK = 'https://hook.eu1.make.com/oymb6lsapx794ac1yugkajnmxku7dxgd';
+  const NEWSLETTER_ENDPOINT = 'https://vdhovlohmdjywqfsculx.supabase.co/functions/v1/newsletter-subscribe';
 
   function initLeadForms() {
     document.querySelectorAll('[data-lead]').forEach(form => {
@@ -278,7 +278,7 @@
         if (window.FCHTrack) FCHTrack('sign_up', { method: type });
 
         if (email && !repeat) {
-          fetch(NEWSLETTER_WEBHOOK, {
+          fetch(NEWSLETTER_ENDPOINT, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({

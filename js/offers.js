@@ -6,10 +6,9 @@
    core requirement from the brief: "the CTA should depend on the
    offer, not be Learn More for everything."
 
-   Data source: attempts to fetch live offers from the Make
-   webhook (OFFERS_READ_URL). Falls back to DEMO_OFFERS below so
-   the site never shows an empty section while the backend read
-   endpoint is being finished (see setup notes at bottom of file).
+   Data source: published offers from the Supabase `offers` Edge Function
+   (see supabase/functions/offers). If the request fails, the section shows
+   its "no current offers" message. No placeholder offers are shown.
    ============================================================ */
 (function () {
   'use strict';
@@ -253,90 +252,37 @@
     }
   }
 
-  // ── DEMO / FALLBACK DATA ──────────────────────────────────
-  // Shown until the live read-endpoint is wired (see README at
-  // bottom). Replace or remove once OFFERS_READ_URL is live. 
-  // the fetch attempt below will silently prefer real data.
-  var DEMO_OFFERS = [
-    {
-      title: 'Chef\'s Special. Grilled Tilapia',
-      category: 'chef-special',
-      description: 'Fresh Lake Victoria tilapia, grilled to order with ugali and sukuma wiki. Today\'s signature dish from our kitchen.',
-      price: '850',
-      endDate: '',
-      imageUrl: 'images/living.webp',
-      ctaType: 'order-whatsapp'
-    },
-    {
-      title: 'Sunday Family Lunch Buffet',
-      category: 'sunday-family',
-      description: 'Unlimited buffet spread every Sunday. Nyama choma, pilau, fresh salads, and dessert. Kids under 8 eat free.',
-      price: '1500',
-      endDate: '',
-      imageUrl: 'images/living2.webp',
-      ctaType: 'reserve-table'
-    },
-    {
-      title: 'Weekend Garden Getaway',
-      category: 'room-package',
-      description: 'Two nights in a Deluxe Room with breakfast included. Free late checkout on Sundays.',
-      price: '',
-      endDate: '',
-      imageUrl: 'images/garden.webp',
-      ctaType: 'check-availability'
-    }
-  ];
-
-  // ── FETCH LIVE OFFERS ─────────────────────────────────────
-  // OFFERS_READ_URL should point to a Make webhook (or any JSON
-  // endpoint) that returns an array of offer objects matching
-  // the shape used above. Until that scenario is built, this
-  // fetch will fail silently and the demo offers display instead
-  //. The section never appears broken or empty to a visitor.
-  var OFFERS_READ_URL = null; // e.g. 'https://hook.eu1.make.com/xxxxx'
+  // ── LIVE OFFERS (Supabase Edge Function, public read) ─────
+  // Returns only published offers inside their date window (enforced by the database).
+  var OFFERS_READ_URL = 'https://vdhovlohmdjywqfsculx.supabase.co/functions/v1/offers';
+  var PUBLIC_KEY = 'sb_publishable_9XC2AmM-dhZzXn85c2Ae0A_NUWHOGt_';
 
   function init(containerId) {
-    if (OFFERS_READ_URL) {
-      fetch(OFFERS_READ_URL)
-        .then(function (r) { return r.json(); })
-        .then(function (data) {
-          var offers = Array.isArray(data) ? data : (data.offers || []);
-          render(offers.length ? offers : DEMO_OFFERS, containerId);
-        })
-        .catch(function () {
-          render(DEMO_OFFERS, containerId);
-        });
-    } else {
-      render(DEMO_OFFERS, containerId);
-    }
+    fetch(OFFERS_READ_URL, { headers: { apikey: PUBLIC_KEY } })
+      .then(function (r) {
+        if (!r.ok) throw new Error('offers ' + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        var list = Array.isArray(data.offers) ? data.offers : [];
+        render(list.map(function (o) {
+          return {
+            title: o.title,
+            category: o.category,
+            description: o.description,
+            price: o.price,
+            endDate: o.endDate,
+            imageUrl: o.imageUrl,
+            ctaType: o.ctaType
+          };
+        }), containerId);
+      })
+      .catch(function (err) {
+        console.warn('Offers could not be loaded:', err);
+        render([], containerId);
+      });
   }
 
   window.FCHOffers = { init: init, render: render, CATEGORIES: CATEGORIES, CTA_TYPES: CTA_TYPES };
 
 })();
-
-/* ============================================================
-   SETUP NOTE FOR THE REMAINING BACKEND STEP
-   ============================================================
-   Two webhooks already exist and are live:
-
-     Write (staff dashboard → database):
-       https://hook.eu1.make.com/osf3p8w4847vgukwwx3ekqju0sdgek2x
-
-     Data store (shared with bookings, offers use recordType:"offer"):
-       Data store ID 189939, team 1208136
-
-   To make the public site show LIVE offers instead of the demo
-   set above, build one more Make scenario:
-
-     1. Trigger: Webhook → new webhook, "Get Active Offers"
-     2. Module: Data Store → Search Records
-          data store: Friends Countryside. Bookings (189939)
-          filter: recordType = "offer" AND status = "published"
-     3. Module: Webhook Response → return the records as JSON
-     4. Copy that new webhook's URL into OFFERS_READ_URL above
-
-   Until then, the offers section always shows the 3 demo cards,
-   so the site never looks broken, but new offers published from
-   the staff dashboard won't appear publicly until this is wired.
-   ============================================================ */

@@ -160,7 +160,7 @@ This site is statically generated and optimized for **Cloudflare Pages** (includ
 
 When a guest submits a reservation request through the **Reserve a Room** modal:
 1. **Direct WhatsApp Agent Notification**: The booking details are structured with reference ID, guest contact info, room preference, dates, guest counts, and special requests, and immediately dispatched to the hotel's WhatsApp agent (**`+254 708 036 877`**).
-2. **Make.com Webhook Integration**: In parallel, the raw JSON payload is sent to the configured webhook endpoint, allowing automated WhatsApp Business API / Twilio / Make.com notifications or CRM sync.
+2. **Supabase record**: The request is saved as a pending reservation through the `booking-request` Edge Function (Supabase). The Make.com webhook was removed (commit 08fbc50). Staff view and manage bookings in the staff dashboard (`staff/dashboard.html`).
 
 ---
 
