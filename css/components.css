@@ -174,9 +174,16 @@
   border-bottom: 1px solid rgba(246, 240, 227, 0.15) !important;
   height: 58px; overflow: hidden;
   --fade: 80px;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade), #000 calc(100% - var(--fade)), transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade), #000 calc(100% - var(--fade)), transparent 100%);
+  position: relative; isolation: isolate;
 }
+/* Edge fades are painted in the strip's own green, so the ends melt into
+   the band instead of turning transparent and showing the cream page. */
+.mq-wrap::before, .mq-wrap::after {
+  content: ""; position: absolute; top: 0; bottom: 0;
+  width: var(--fade); z-index: 2; pointer-events: none;
+}
+.mq-wrap::before { left: 0;  background: linear-gradient(90deg,  #093322 0%, rgba(9, 51, 34, 0) 100%); }
+.mq-wrap::after  { right: 0; background: linear-gradient(270deg, #093322 0%, rgba(9, 51, 34, 0) 100%); }
 .mq-track {
   display: flex; align-items: center; height: 100%;
   width: max-content;

@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,700;1,300;1,500;1,700&family=Outfit:wght@300;400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/tokens.css?v=2.5">
-<link rel="stylesheet" href="css/components.css?v=2.5">
+<link rel="stylesheet" href="css/components.css?v=2.6">
 <script type="application/ld+json">{
   "@context":"https://schema.org",
   "@type":"LodgingBusiness",
@@ -506,696 +506,159 @@
           own device, exactly as before.
      ============================================================ -->
 
-<style>
-/* ── BOOKING MODAL — scoped additions ───────────────────────── */
-.fchb-overlay {
-  position: fixed; inset: 0; z-index: 900;
-  background: rgba(3,12,6,.92);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  display: flex; align-items: center; justify-content: center;
-  padding: clamp(1rem, 4vw, 2rem);
-  opacity: 0; pointer-events: none;
-  transition: opacity .32s var(--ease-out, cubic-bezier(.22,1,.36,1));
-}
-.fchb-overlay.open { opacity: 1; pointer-events: all; }
+<link rel="stylesheet" href="css/reserve.css?v=3.0">
 
-.fchb-modal {
-  width: 100%; max-width: 460px;
-  max-height: 92vh; overflow-y: auto;
-  background: #0f2414;
-  border: 1px solid rgba(246,241,231,.16);
-  border-radius: 20px;
-  box-shadow: 0 24px 80px rgba(0,0,0,.5);
-  position: relative;
-  transform: translateY(24px) scale(.98);
-  transition: transform .38s cubic-bezier(.22,1,.36,1);
-}
-.fchb-overlay.open .fchb-modal { transform: translateY(0) scale(1); }
+<div class="rsv-overlay" id="fchbOverlay" role="dialog" aria-modal="true" aria-labelledby="rsvTitle" aria-hidden="true">
+  <div class="rsv-modal">
 
-/* Header band */
-.fchb-head {
-  padding: 1.75rem 1.75rem 1.25rem;
-  border-bottom: 1px solid rgba(247,244,238,.07);
-  position: relative;
-  background: linear-gradient(135deg, rgba(246,241,231,.08) 0%, transparent 60%);
-}
-.fchb-close {
-  position: absolute; top: 1.1rem; right: 1.1rem;
-  width: 32px; height: 32px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  color: rgba(247,244,238,.62);
-  background: rgba(247,244,238,.05);
-  transition: color .2s, background .2s, transform .2s;
-}
-.fchb-close:hover { color: #F7F4EE; background: rgba(247,244,238,.1); transform: rotate(90deg); }
-.fchb-eyebrow {
-  font-family: 'DM Mono', monospace;
-  font-size: .68rem; letter-spacing: .28em; text-transform: uppercase;
-  color: #F6F1E7; display: flex; align-items: center; gap: .4rem; margin-bottom: .5rem;
-}
-.fchb-title {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 1.85rem; font-weight: 700; color: #F7F4EE; line-height: 1.1; margin-bottom: .3rem;
-}
-.fchb-sub { font-size: .84rem; color: rgba(247,244,238,.62); line-height: 1.5; }
-
-/* Progress dots */
-.fchb-steps {
-  display: flex; gap: .4rem; padding: 1rem 1.75rem 0;
-}
-.fchb-step-dot {
-  flex: 1; height: 3px; border-radius: 2px;
-  background: rgba(247,244,238,.1);
-  transition: background .3s;
-}
-.fchb-step-dot.done, .fchb-step-dot.active { background: #F6F1E7; }
-
-/* Body / form */
-.fchb-body { padding: 1.5rem 1.75rem 1.75rem; }
-.fchb-fieldset { display: none; }
-.fchb-fieldset.active { display: block; animation: fchbFade .35s ease both; }
-@keyframes fchbFade { from { opacity: 0; transform: translateX(8px); } to { opacity: 1; transform: none; } }
-
-.fchb-fg { margin-bottom: 1rem; }
-.fchb-flbl {
-  display: flex; align-items: center; gap: .35rem;
-  font-family: 'DM Mono', monospace;
-  font-size: .7rem; letter-spacing: .16em; text-transform: uppercase;
-  color: rgba(247,244,238,.62); margin-bottom: .4rem;
-}
-.fchb-flbl .req { color: #F6F1E7; }
-.fchb-fin, .fchb-fsel, .fchb-fta {
-  width: 100%; padding: .75em .95em;
-  border: 1px solid rgba(246,241,231,.18); border-radius: 12px;
-  background: rgba(247,244,238,.05);
-  color: #F7F4EE; font-family: 'Outfit', system-ui, sans-serif; font-size: .92rem;
-  transition: border-color .2s, background .2s;
-  -webkit-appearance: none; appearance: none;
-}
-.fchb-fin::placeholder, .fchb-fta::placeholder { color: rgba(247,244,238,.62); }
-.fchb-fin:focus, .fchb-fsel:focus, .fchb-fta:focus {
-  outline: none; border-color: #F6F1E7; background: rgba(247,244,238,.08);
-  box-shadow: 0 0 0 3px rgba(246,241,231,.12);
-}
-.fchb-fin.err, .fchb-fsel.err { border-color: #f87171; background: rgba(248,113,113,.06); }
-.fchb-errmsg {
-  font-size: .74rem; color: #f87171; margin-top: .35rem;
-  display: none; align-items: center; gap: .3rem;
-}
-.fchb-errmsg.show { display: flex; }
-.fchb-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
-.fchb-fta { resize: vertical; min-height: 76px; }
-
-/* Room type pills */
-.fchb-rooms { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
-.fchb-room-pill {
-  padding: .85em .9em; border-radius: 12px;
-  border: 1px solid rgba(246,241,231,.16);
-  background: rgba(247,244,238,.03);
-  cursor: pointer; text-align: left;
-  transition: border-color .2s, background .2s, transform .15s;
-}
-.fchb-room-pill:hover { border-color: rgba(246,241,231,.4); transform: translateY(-1px); }
-.fchb-room-pill.selected {
-  border-color: #F6F1E7; background: rgba(246,241,231,.1);
-  box-shadow: 0 0 0 1px #F6F1E7 inset;
-}
-.fchb-room-pill-name { font-size: .84rem; font-weight: 600; color: #F7F4EE; margin-bottom: .1rem; }
-.fchb-room-pill-note { font-size: .68rem; color: rgba(247,244,238,.62); }
-
-/* Guest counter */
-.fchb-counter {
-  display: flex; align-items: center; justify-content: space-between;
-  border: 1px solid rgba(246,241,231,.18); border-radius: 12px;
-  padding: .6em .9em; background: rgba(247,244,238,.05);
-}
-.fchb-counter-label { font-size: .88rem; color: #F7F4EE; }
-.fchb-counter-ctrl { display: flex; align-items: center; gap: .9rem; }
-.fchb-counter-btn {
-  width: 28px; height: 28px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  background: rgba(246,241,231,.14); color: #F6F1E7;
-  font-size: 1rem; font-weight: 700; transition: background .2s, transform .15s;
-}
-.fchb-counter-btn:hover { background: rgba(246,241,231,.24); }
-.fchb-counter-btn:active { transform: scale(.9); }
-.fchb-counter-val { font-family: 'DM Mono', monospace; font-size: .95rem; color: #F7F4EE; min-width: 18px; text-align: center; }
-
-/* Summary (final step) */
-.fchb-summary {
-  background: rgba(246,241,231,.06); border: 1px solid rgba(246,241,231,.16);
-  border-radius: 14px; padding: 1rem 1.1rem; margin-bottom: 1.1rem;
-}
-.fchb-summary-row {
-  display: flex; justify-content: space-between; gap: 1rem;
-  padding: .4rem 0; font-size: .82rem;
-  border-bottom: 1px solid rgba(247,244,238,.06);
-}
-.fchb-summary-row:last-child { border-bottom: none; }
-.fchb-summary-k { color: rgba(247,244,238,.62); }
-.fchb-summary-v { color: #F7F4EE; font-weight: 500; text-align: right; }
-
-/* Nav buttons */
-.fchb-nav { display: flex; gap: .6rem; margin-top: 1.25rem; }
-.fchb-btn {
-  flex: 1; padding: .8em 1.2em; border-radius: 12px;
-  font-size: .88rem; font-weight: 600; text-align: center;
-  transition: transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .2s, background .2s;
-  display: flex; align-items: center; justify-content: center; gap: .45rem;
-}
-.fchb-btn-primary { background: #F6F1E7; color: #0D2818; }
-.fchb-btn-primary:hover { background: #FFFFFF; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(246,241,231,.3); }
-.fchb-btn-primary:disabled { opacity: .5; pointer-events: none; }
-.fchb-btn-ghost { background: transparent; border: 1px solid rgba(247,244,238,.16); color: #F7F4EE; flex: 0 0 auto; padding-left: 1.1em; padding-right: 1.1em; }
-.fchb-btn-ghost:hover { background: rgba(247,244,238,.06); }
-
-.fchb-note {
-  font-family: 'DM Mono', monospace; font-size: .6rem; letter-spacing: .08em;
-  text-transform: uppercase; color: rgba(247,244,238,.62);
-  text-align: center; margin-top: .9rem;
-}
-
-/* Success state */
-.fchb-success { display: none; text-align: center; padding: 1rem 0 .5rem; }
-.fchb-success.show { display: block; animation: fchbFade .4s ease both; }
-.fchb-success-icon {
-  width: 64px; height: 64px; border-radius: 50%;
-  background: rgba(246,241,231,.12); color: #F6F1E7;
-  display: flex; align-items: center; justify-content: center;
-  margin: 0 auto 1.1rem;
-  animation: fchbPop .5s cubic-bezier(.34,1.56,.64,1) .1s both;
-}
-@keyframes fchbPop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-.fchb-success-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.65rem; font-weight: 700; color: #F7F4EE; margin-bottom: .5rem; }
-.fchb-success-sub { font-size: .85rem; color: rgba(247,244,238,.62); line-height: 1.6; max-width: 34ch; margin: 0 auto 1.4rem; }
-.fchb-success-ref {
-  font-family: 'DM Mono', monospace; font-size: .7rem; letter-spacing: .1em;
-  color: rgba(247,244,238,.62); margin-bottom: 1.4rem;
-}
-.fchb-success-ref strong { color: #F6F1E7; }
-
-@media (max-width: 480px) {
-  .fchb-row2, .fchb-rooms { grid-template-columns: 1fr 1fr; }
-  .fchb-head, .fchb-body { padding-left: 1.25rem; padding-right: 1.25rem; }
-}
-</style>
-
-<div class="fchb-overlay" id="fchbOverlay" role="dialog" aria-modal="true" aria-labelledby="fchbTitle" aria-hidden="true">
-  <div class="fchb-modal">
-
-    <div class="fchb-head">
-      <button class="fchb-close" id="fchbClose" aria-label="Close booking form">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    <header class="rsv-head">
+      <button type="button" class="rsv-close" id="fchbClose" aria-label="Close booking form">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
-      <p class="fchb-eyebrow">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        Reserve Your Stay
-      </p>
-      <h2 class="fchb-title" id="fchbTitle">Friends Countryside</h2>
-      <p class="fchb-sub">Takes about a minute. We confirm within 2 hours.</p>
-    </div>
+      <div class="rsv-eyebrow"><span class="rsv-pulse" aria-hidden="true"></span>Reservations · Online</div>
+      <h2 class="rsv-title" id="rsvTitle">Reserve your stay</h2>
+      <div class="rsv-sub">Under a minute. We confirm within 2 hours.</div>
+    </header>
 
-    <div class="fchb-steps" id="fchbSteps">
-      <div class="fchb-step-dot active" data-step="1"></div>
-      <div class="fchb-step-dot" data-step="2"></div>
-      <div class="fchb-step-dot" data-step="3"></div>
-    </div>
+    <form id="fchbForm" class="rsv-form" novalidate>
+      <div class="rsv-body">
 
-    <div class="fchb-body">
-      <form id="fchbForm" novalidate>
-
-        <!-- STEP 1 — Stay details -->
-        <fieldset class="fchb-fieldset active" data-step="1">
-          <div class="fchb-fg">
-            <label class="fchb-flbl">Room type <span class="req">*</span></label>
-            <div class="fchb-rooms" id="fchbRooms">
-              <button type="button" class="fchb-room-pill" data-room="Standard Room">
-                <div class="fchb-room-pill-name">Standard Room</div>
-                <div class="fchb-room-pill-note">Ksh 1,000 – 1,500</div>
-              </button>
-              <button type="button" class="fchb-room-pill" data-room="Deluxe Room">
-                <div class="fchb-room-pill-name">Deluxe Room</div>
-                <div class="fchb-room-pill-note">Ksh 2,000 – 2,500</div>
-              </button>
-              <button type="button" class="fchb-room-pill" data-room="Executive Suite">
-                <div class="fchb-room-pill-name">Executive Suite</div>
-                <div class="fchb-room-pill-note">Ksh 3,000 – 3,800</div>
-              </button>
-              <button type="button" class="fchb-room-pill" data-room="Family Room">
-                <div class="fchb-room-pill-name">Family Room</div>
-                <div class="fchb-room-pill-note">From Ksh 3,800</div>
-              </button>
-            </div>
-            <p class="fchb-errmsg" id="err-room">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-              Select a room to continue
-            </p>
+        <!-- 01 ROOM -->
+        <section class="rsv-sec" aria-labelledby="rsvSec1">
+          <div class="rsv-sec-h"><span class="rsv-num">01</span><span id="rsvSec1">Choose a room</span></div>
+          <div class="rsv-rooms" id="fchbRooms" role="radiogroup" aria-label="Room type">
+            <button type="button" class="rsv-room" role="radio" aria-checked="false" data-room="Standard Room">
+              <span class="rsv-room-name">Standard Room</span>
+              <span class="rsv-room-rate">Ksh 1,000 – 1,500</span>
+              <span class="rsv-room-tick" aria-hidden="true">✓</span>
+            </button>
+            <button type="button" class="rsv-room" role="radio" aria-checked="false" data-room="Deluxe Room">
+              <span class="rsv-room-name">Deluxe Room</span>
+              <span class="rsv-room-rate">Ksh 2,000 – 2,500</span>
+              <span class="rsv-room-tick" aria-hidden="true">✓</span>
+            </button>
+            <button type="button" class="rsv-room" role="radio" aria-checked="false" data-room="Executive Suite">
+              <span class="rsv-room-name">Executive Suite</span>
+              <span class="rsv-room-rate">Ksh 3,000 – 3,800</span>
+              <span class="rsv-room-tick" aria-hidden="true">✓</span>
+            </button>
+            <button type="button" class="rsv-room" role="radio" aria-checked="false" data-room="Family Room">
+              <span class="rsv-room-name">Family Room</span>
+              <span class="rsv-room-rate">From Ksh 3,800</span>
+              <span class="rsv-room-tick" aria-hidden="true">✓</span>
+            </button>
           </div>
+          <div class="rsv-err" id="err-room">Pick a room to continue.</div>
+        </section>
 
-          <div class="fchb-row2">
-            <div class="fchb-fg">
-              <label class="fchb-flbl" for="fchb-ci">Check-in <span class="req">*</span></label>
-              <input class="fchb-fin" type="date" id="fchb-ci" required>
-              <p class="fchb-errmsg" id="err-ci">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                Pick a check-in date
-              </p>
-            </div>
-            <div class="fchb-fg">
-              <label class="fchb-flbl" for="fchb-co">Check-out <span class="req">*</span></label>
-              <input class="fchb-fin" type="date" id="fchb-co" required>
-              <p class="fchb-errmsg" id="err-co">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                Must be after check-in
-              </p>
-            </div>
+        <!-- 02 DATES -->
+        <section class="rsv-sec" aria-labelledby="rsvSec2">
+          <div class="rsv-sec-h"><span class="rsv-num">02</span><span id="rsvSec2">Dates</span><span class="rsv-nights" id="rsvNights" aria-live="polite"></span></div>
+          <div class="rsv-chips" role="group" aria-label="Quick dates">
+            <button type="button" class="rsv-chip" data-quick="tonight">Tonight</button>
+            <button type="button" class="rsv-chip" data-quick="tomorrow">Tomorrow</button>
+            <button type="button" class="rsv-chip" data-quick="weekend">This weekend</button>
           </div>
+          <div class="rsv-row2">
+            <label class="rsv-field">
+              <span class="rsv-lbl">Check-in</span>
+              <input type="date" id="fchb-ci" required>
+            </label>
+            <label class="rsv-field">
+              <span class="rsv-lbl">Check-out</span>
+              <input type="date" id="fchb-co" required>
+            </label>
+          </div>
+          <div class="rsv-err" id="err-ci">Pick a check-in date from today onwards.</div>
+          <div class="rsv-err" id="err-co">Check-out must be at least one night after check-in.</div>
+        </section>
 
-          <div class="fchb-fg">
-            <label class="fchb-flbl">Guests</label>
-            <div class="fchb-counter">
-              <span class="fchb-counter-label">Adults</span>
-              <div class="fchb-counter-ctrl">
-                <button type="button" class="fchb-counter-btn" data-adj="adults" data-dir="-1" aria-label="Decrease adults">−</button>
-                <span class="fchb-counter-val" id="fchb-adults-val">2</span>
-                <button type="button" class="fchb-counter-btn" data-adj="adults" data-dir="1" aria-label="Increase adults">+</button>
+        <!-- 03 GUESTS -->
+        <section class="rsv-sec" aria-labelledby="rsvSec3">
+          <div class="rsv-sec-h"><span class="rsv-num">03</span><span id="rsvSec3">Guests</span></div>
+          <div class="rsv-row2">
+            <div class="rsv-counter">
+              <span class="rsv-counter-l">Adults</span>
+              <div class="rsv-ctrl">
+                <button type="button" class="rsv-step" data-adj="adults" data-dir="-1" aria-label="Decrease adults">−</button>
+                <span class="rsv-val" id="fchb-adults-val" aria-live="polite">2</span>
+                <button type="button" class="rsv-step" data-adj="adults" data-dir="1" aria-label="Increase adults">+</button>
+              </div>
+            </div>
+            <div class="rsv-counter">
+              <span class="rsv-counter-l">Children<small>Under 13 stay free</small></span>
+              <div class="rsv-ctrl">
+                <button type="button" class="rsv-step" data-adj="children" data-dir="-1" aria-label="Decrease children">−</button>
+                <span class="rsv-val" id="fchb-children-val" aria-live="polite">0</span>
+                <button type="button" class="rsv-step" data-adj="children" data-dir="1" aria-label="Increase children">+</button>
               </div>
             </div>
           </div>
-          <div class="fchb-fg" style="margin-bottom:0">
-            <div class="fchb-counter">
-              <span class="fchb-counter-label">Children (under 13, stay free)</span>
-              <div class="fchb-counter-ctrl">
-                <button type="button" class="fchb-counter-btn" data-adj="children" data-dir="-1" aria-label="Decrease children">−</button>
-                <span class="fchb-counter-val" id="fchb-children-val">0</span>
-                <button type="button" class="fchb-counter-btn" data-adj="children" data-dir="1" aria-label="Increase children">+</button>
-              </div>
-            </div>
+        </section>
+
+        <!-- 04 YOU -->
+        <section class="rsv-sec" aria-labelledby="rsvSec4">
+          <div class="rsv-sec-h"><span class="rsv-num">04</span><span id="rsvSec4">Your details</span></div>
+          <label class="rsv-field">
+            <span class="rsv-lbl">Full name</span>
+            <input type="text" id="fchb-name" autocomplete="name" placeholder="Jane Akinyi">
+          </label>
+          <div class="rsv-err" id="err-name">Enter your name.</div>
+          <div class="rsv-row2">
+            <label class="rsv-field">
+              <span class="rsv-lbl">WhatsApp / phone</span>
+              <input type="tel" id="fchb-phone" autocomplete="tel" inputmode="tel" value="+254 " placeholder="+254 7XX XXX XXX">
+            </label>
+            <label class="rsv-field">
+              <span class="rsv-lbl">Email <em>optional</em></span>
+              <input type="email" id="fchb-email" autocomplete="email" inputmode="email" placeholder="jane@example.com">
+            </label>
           </div>
+          <div class="rsv-err" id="err-phone">Enter a phone number we can reach on WhatsApp.</div>
+          <div class="rsv-err" id="err-email">That email doesn't look right.</div>
 
-          <div class="fchb-nav">
-            <button type="button" class="fchb-btn fchb-btn-primary" id="fchbNext1">
-              Continue
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </button>
+          <button type="button" class="rsv-add" id="fchbAddReq" aria-expanded="false" aria-controls="fchb-requests-wrap">+ Add a special request</button>
+          <div class="rsv-fold" id="fchb-requests-wrap" hidden>
+            <label class="rsv-field">
+              <span class="rsv-lbl">Special requests</span>
+              <textarea id="fchb-requests" rows="2" placeholder="Early check-in, extra bed, dietary needs, airport pickup…"></textarea>
+            </label>
           </div>
-        </fieldset>
+        </section>
 
-        <!-- STEP 2 — Guest details -->
-        <fieldset class="fchb-fieldset" data-step="2">
-          <div class="fchb-row2">
-            <div class="fchb-fg">
-              <label class="fchb-flbl" for="fchb-fn">First name <span class="req">*</span></label>
-              <input class="fchb-fin" type="text" id="fchb-fn" autocomplete="given-name" placeholder="Jane" required>
-              <p class="fchb-errmsg" id="err-fn">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                Enter your first name
-              </p>
-            </div>
-            <div class="fchb-fg">
-              <label class="fchb-flbl" for="fchb-ln">Last name <span class="req">*</span></label>
-              <input class="fchb-fin" type="text" id="fchb-ln" autocomplete="family-name" placeholder="Akinyi" required>
-              <p class="fchb-errmsg" id="err-ln">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                Enter your last name
-              </p>
-            </div>
-          </div>
-
-          <div class="fchb-fg">
-            <label class="fchb-flbl" for="fchb-email">Email address <span class="req">*</span></label>
-            <input class="fchb-fin" type="email" id="fchb-email" autocomplete="email" placeholder="jane@example.com" required>
-            <p class="fchb-errmsg" id="err-email">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-              Enter a valid email address
-            </p>
-          </div>
-
-          <div class="fchb-fg" style="margin-bottom:0">
-            <label class="fchb-flbl" for="fchb-phone">Phone / WhatsApp number <span class="req">*</span></label>
-            <input class="fchb-fin" type="tel" id="fchb-phone" autocomplete="tel" placeholder="+254 700 000 000" required>
-            <p class="fchb-errmsg" id="err-phone">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-              Enter a valid phone number
-            </p>
-          </div>
-
-          <div class="fchb-nav">
-            <button type="button" class="fchb-btn fchb-btn-ghost" data-back="1">Back</button>
-            <button type="button" class="fchb-btn fchb-btn-primary" id="fchbNext2">
-              Continue
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </button>
-          </div>
-        </fieldset>
-
-        <!-- STEP 3 — Requests + review -->
-        <fieldset class="fchb-fieldset" data-step="3">
-          <div class="fchb-fg">
-            <label class="fchb-flbl" for="fchb-requests">Special requests <span style="color:rgba(247,244,238,.62);text-transform:none;letter-spacing:0;font-family:'Outfit',sans-serif">(optional)</span></label>
-            <textarea class="fchb-fta" id="fchb-requests" placeholder="Early check-in, extra bed, dietary needs, airport pickup.."></textarea>
-          </div>
-
-          <div class="fchb-summary" id="fchbSummary" aria-live="polite"></div>
-
-          <div class="fchb-nav">
-            <button type="button" class="fchb-btn fchb-btn-ghost" data-back="2">Back</button>
-            <button type="submit" class="fchb-btn fchb-btn-primary" id="fchbSubmit">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              Send booking request
-            </button>
-          </div>
-          <p class="fchb-note">Free cancellation · No payment required now · Pay at hotel</p>
-          <p class="fchb-note" style="margin-top:.4rem;opacity:.8;font-size:.72rem">Notice: Submitting sends an availability request to our desk. A booking is confirmed once our reservations team verifies dates with you.</p>
-        </fieldset>
-
-      </form>
-
-      <!-- SUCCESS STATE -->
-      <div class="fchb-success" id="fchbSuccess">
-        <div class="fchb-success-icon">
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-        </div>
-        <h3 class="fchb-success-title">Request received</h3>
-        <p class="fchb-success-sub">Your reservation request has been dispatched to our WhatsApp agent. If WhatsApp did not open automatically, tap below to confirm.</p>
-        <p class="fchb-success-ref" id="fchbRef"></p>
-        <div class="fchb-nav">
-          <a class="fchb-btn" id="fchbWaBtn" target="_blank" rel="noopener" style="background:#25D366;color:#041009">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-            Send on WhatsApp
-          </a>
-          <button type="button" class="fchb-btn fchb-btn-ghost" id="fchbDone">Done</button>
-        </div>
       </div>
 
+      <footer class="rsv-foot">
+        <div class="rsv-sum" id="fchbSummary" aria-live="polite"></div>
+        <button type="submit" class="rsv-submit" id="fchbSubmit">
+          <span id="fchbSubmitLabel">Send request</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+        <div class="rsv-fine">Free cancellation · Pay at hotel · Confirmed by our team</div>
+      </footer>
+    </form>
+
+    <div class="rsv-success" id="fchbSuccess" role="status">
+      <div class="rsv-ok" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <h3 class="rsv-ok-title">Request received</h3>
+      <div class="rsv-ok-sub">Your request has gone to our WhatsApp desk. If WhatsApp didn't open, tap below to send it.</div>
+      <div class="rsv-ref" id="fchbRef"></div>
+      <div class="rsv-btns">
+        <a class="rsv-btn rsv-btn-wa" id="fchbWaBtn" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Send on WhatsApp
+        </a>
+        <button type="button" class="rsv-btn rsv-btn-ghost" id="fchbDone">Done</button>
+      </div>
     </div>
+
   </div>
 </div>
 
-<script>
-(function () {
-  'use strict';
+<script src="js/reserve.js?v=3.0"></script>
 
-  // ── CONFIG ────────────────────────────────────────────────
-  // Live Make webhook. Writes each submission into the
-  // "Friends Countryside. Bookings" data store (ID 189939).
-  var WEBHOOK_URL = 'https://hook.eu1.make.com/s3h4fbafk3rqdglmsaelreq99ny9mu7c';
-  var HOTEL_WHATSAPP = '254708036877';
-
-  var state = {
-    room: null,
-    adults: 2,
-    children: 0,
-    currentStep: 1
-  };
-
-  var overlay   = document.getElementById('fchbOverlay');
-  var form      = document.getElementById('fchbForm');
-  var stepsWrap = document.getElementById('fchbSteps');
-
-  // ── OPEN / CLOSE ──────────────────────────────────────────
-  function open(preselectRoom) {
-    overlay.classList.add('open');
-    overlay.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    goToStep(1);
-    if (preselectRoom) selectRoom(preselectRoom);
-    if (window.FCH && window.FCH.trackEvent) {
-      window.FCH.trackEvent('booking_form_start', { room: preselectRoom || 'none' });
-    }
-    var today = new Date().toISOString().split('T')[0];
-    document.getElementById('fchb-ci').min = today;
-    document.getElementById('fchb-co').min = today;
-    setTimeout(function () {
-      var firstRoom = document.querySelector('.fchb-room-pill');
-      if (firstRoom) firstRoom.focus();
-    }, 150);
-  }
-
-  function close() {
-    overlay.classList.remove('open');
-    overlay.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
-
-  document.getElementById('fchbClose').addEventListener('click', close);
-  overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay.classList.contains('open')) close(); });
-
-  // ── STEP NAVIGATION ───────────────────────────────────────
-  function goToStep(n) {
-    state.currentStep = n;
-    document.querySelectorAll('.fchb-fieldset').forEach(function (fs) {
-      fs.classList.toggle('active', Number(fs.dataset.step) === n);
-    });
-    document.querySelectorAll('.fchb-step-dot').forEach(function (dot) {
-      var s = Number(dot.dataset.step);
-      dot.classList.toggle('active', s === n);
-      dot.classList.toggle('done', s < n);
-    });
-    if (n === 3) renderSummary();
-  }
-
-  document.querySelectorAll('[data-back]').forEach(function (btn) {
-    btn.addEventListener('click', function () { goToStep(Number(btn.dataset.back)); });
-  });
-
-  // ── ROOM SELECTION ────────────────────────────────────────
-  function selectRoom(name) {
-    state.room = name;
-    document.querySelectorAll('.fchb-room-pill').forEach(function (p) {
-      p.classList.toggle('selected', p.dataset.room === name);
-    });
-    clearError('room');
-  }
-  document.querySelectorAll('.fchb-room-pill').forEach(function (p) {
-    p.addEventListener('click', function () { selectRoom(p.dataset.room); });
-  });
-
-  // ── GUEST COUNTERS ────────────────────────────────────────
-  document.querySelectorAll('[data-adj]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var key = btn.dataset.adj;
-      var dir = Number(btn.dataset.dir);
-      var min = key === 'adults' ? 1 : 0;
-      var max = key === 'adults' ? 8 : 6;
-      state[key] = Math.max(min, Math.min(max, state[key] + dir));
-      document.getElementById('fchb-' + key + '-val').textContent = state[key];
-    });
-  });
-
-  // ── VALIDATION HELPERS ────────────────────────────────────
-  function showError(field) {
-    var input = document.getElementById('fchb-' + field);
-    var err   = document.getElementById('err-' + field);
-    if (input) input.classList.add('err');
-    if (err) err.classList.add('show');
-  }
-  function clearError(field) {
-    var input = document.getElementById('fchb-' + field);
-    var err   = document.getElementById('err-' + field);
-    if (input) input.classList.remove('err');
-    if (err) err.classList.remove('show');
-  }
-  function isValidEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
-  function isValidPhone(v) { return /^[\d+\s()-]{7,}$/.test(v); }
-
-  function validateStep1() {
-    var ok = true;
-    ['room', 'ci', 'co'].forEach(clearError);
-    if (!state.room) { showError('room'); ok = false; }
-    var ci = document.getElementById('fchb-ci').value;
-    var co = document.getElementById('fchb-co').value;
-    if (!ci) { showError('ci'); ok = false; }
-    if (!co || (ci && co <= ci)) { showError('co'); ok = false; }
-    return ok;
-  }
-
-  function validateStep2() {
-    var ok = true;
-    ['fn', 'ln', 'email', 'phone'].forEach(clearError);
-    var fn    = document.getElementById('fchb-fn').value.trim();
-    var ln    = document.getElementById('fchb-ln').value.trim();
-    var email = document.getElementById('fchb-email').value.trim();
-    var phone = document.getElementById('fchb-phone').value.trim();
-    if (!fn) { showError('fn'); ok = false; }
-    if (!ln) { showError('ln'); ok = false; }
-    if (!email || !isValidEmail(email)) { showError('email'); ok = false; }
-    if (!phone || !isValidPhone(phone)) { showError('phone'); ok = false; }
-    return ok;
-  }
-
-  document.getElementById('fchbNext1').addEventListener('click', function () {
-    if (validateStep1()) goToStep(2);
-  });
-  document.getElementById('fchbNext2').addEventListener('click', function () {
-    if (validateStep2()) goToStep(3);
-  });
-
-  // Live-clear errors as user types/selects
-  ['fchb-ci','fchb-co'].forEach(function (id) {
-    document.getElementById(id).addEventListener('change', function () {
-      clearError(id.replace('fchb-', ''));
-    });
-  });
-  ['fn','ln','email','phone'].forEach(function (key) {
-    document.getElementById('fchb-' + key).addEventListener('input', function () {
-      clearError(key);
-    });
-  });
-
-  // ── SUMMARY ───────────────────────────────────────────────
-  function fmtDate(iso) {
-    if (!iso) return '-';
-    var d = new Date(iso + 'T00:00:00');
-    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-  }
-
-  function renderSummary() {
-    var ci = document.getElementById('fchb-ci').value;
-    var co = document.getElementById('fchb-co').value;
-    var nights = 0;
-    if (ci && co) {
-      nights = Math.round((new Date(co) - new Date(ci)) / 86400000);
-    }
-    var guestStr = state.adults + (state.adults === 1 ? ' adult' : ' adults');
-    if (state.children > 0) guestStr += ', ' + state.children + (state.children === 1 ? ' child' : ' children');
-
-    var rows = [
-      ['Room', state.room || '-'],
-      ['Check-in', fmtDate(ci)],
-      ['Check-out', fmtDate(co) + (nights > 0 ? ' · ' + nights + (nights === 1 ? ' night' : ' nights') : '')],
-      ['Guests', guestStr],
-      ['Name', (document.getElementById('fchb-fn').value + ' ' + document.getElementById('fchb-ln').value).trim() || '-'],
-      ['Contact', document.getElementById('fchb-phone').value || '-']
-    ];
-
-    document.getElementById('fchbSummary').innerHTML = rows.map(function (r) {
-      return '<div class="fchb-summary-row"><span class="fchb-summary-k">' + r[0] + '</span><span class="fchb-summary-v">' + r[1] + '</span></div>';
-    }).join('');
-  }
-
-  // ── SUBMIT ────────────────────────────────────────────────
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (!validateStep1() || !validateStep2()) {
-      goToStep(!state.room || !document.getElementById('fchb-ci').value || !document.getElementById('fchb-co').value ? 1 : 2);
-      return;
-    }
-
-    var submitBtn = document.getElementById('fchbSubmit');
-    submitBtn.disabled = true;
-    submitBtn.innerHTML = 'Sending<span style="display:inline-block;animation:fchbFade .6s ease infinite alternate">…</span>';
-
-    var fn      = document.getElementById('fchb-fn').value.trim();
-    var ln      = document.getElementById('fchb-ln').value.trim();
-    var email   = document.getElementById('fchb-email').value.trim();
-    var phone   = document.getElementById('fchb-phone').value.trim();
-    var ci      = document.getElementById('fchb-ci').value;
-    var co      = document.getElementById('fchb-co').value;
-    var reqs    = document.getElementById('fchb-requests').value.trim() || 'None';
-    var ref     = 'FCH-' + Date.now().toString(36).toUpperCase();
-
-    var payload = {
-      reference: ref,
-      firstName: fn,
-      lastName: ln,
-      fullName: fn + ' ' + ln,
-      email: email,
-      phone: phone,
-      roomType: state.room,
-      checkIn: ci,
-      checkOut: co,
-      adults: state.adults,
-      children: state.children,
-      specialRequests: reqs,
-      submittedAt: new Date().toISOString(),
-      source: 'website-booking-form'
-    };
-
-    // Spam protection (see js/guard.js). A flagged or repeated submission
-    // skips the database but still shows the normal success screen, so a
-    // real guest who is wrongly flagged keeps the WhatsApp button.
-    var flagged = window.FCHGuard && (
-      FCHGuard.isBot(form, { minMs: 5000, since: FCHGuard.modalOpenedAt() }) ||
-      FCHGuard.cooldown('fch_booking_last', 20000)
-    );
-
-    // Fire-and-forget to the Make webhook. A slow or failed network call
-    // never traps the guest on a spinner.
-    if (!flagged) {
-      fetch(WEBHOOK_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      }).catch(function (err) {
-        console.warn('Booking webhook failed (WhatsApp handoff still proceeds):', err);
-      });
-    }
-
-    // Build WhatsApp booking notification
-    var waText = '🏨 *NEW RESERVATION REQUEST*\n' +
-      '━━━━━━━━━━━━━━━━━━━━━\n' +
-      '📌 *Reference:* ' + ref + '\n' +
-      '👤 *Guest Name:* ' + fn + ' ' + ln + '\n' +
-      '📞 *Phone:* ' + phone + '\n' +
-      '✉️ *Email:* ' + email + '\n' +
-      '🛏️ *Room / Stay:* ' + state.room + '\n' +
-      '📅 *Check-in:* ' + fmtDate(ci) + '\n' +
-      '📅 *Check-out:* ' + fmtDate(co) + '\n' +
-      '👥 *Guests:* ' + state.adults + ' adults' + (state.children > 0 ? ', ' + state.children + ' children' : '') + '\n' +
-      '📝 *Special Requests:* ' + reqs + '\n' +
-      '━━━━━━━━━━━━━━━━━━━━━\n' +
-      'Please confirm availability and booking details. Thank you!';
-    var waUrl = 'https://wa.me/' + HOTEL_WHATSAPP + '?text=' + encodeURIComponent(waText);
-    document.getElementById('fchbWaBtn').href = waUrl;
-    document.getElementById('fchbRef').innerHTML = 'Booking reference <strong>' + ref + '</strong>';
-
-    // Direct WhatsApp Agent Notification Dispatch on Submit
-    try {
-      window.open(waUrl, '_blank');
-    } catch (popupErr) {
-      console.warn('Popup blocked by browser, guest can click WhatsApp button:', popupErr);
-    }
-
-    if (window.FCH && window.FCH.trackEvent) {
-      window.FCH.trackEvent('booking_enquiry_submit', { room: state.room, reference: ref });
-    }
-
-    setTimeout(function () {
-      form.style.display = 'none';
-      stepsWrap.style.display = 'none';
-      document.getElementById('fchbSuccess').classList.add('show');
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = 'Send booking request';
-    }, 500);
-  });
-
-  document.getElementById('fchbDone').addEventListener('click', function () {
-    close();
-    setTimeout(resetForm, 400);
-  });
-
-  function resetForm() {
-    form.reset();
-    form.style.display = 'block';
-    stepsWrap.style.display = 'flex';
-    document.getElementById('fchbSuccess').classList.remove('show');
-    state = { room: null, adults: 2, children: 0, currentStep: 1 };
-    document.getElementById('fchb-adults-val').textContent = '2';
-    document.getElementById('fchb-children-val').textContent = '0';
-    document.querySelectorAll('.fchb-room-pill').forEach(function (p) { p.classList.remove('selected'); });
-    document.querySelectorAll('.fchb-fin, .fchb-fsel').forEach(function (i) { i.classList.remove('err'); });
-    document.querySelectorAll('.fchb-errmsg').forEach(function (e) { e.classList.remove('show'); });
-    goToStep(1);
-  }
-
-  // ── EXPOSE GLOBAL ─────────────────────────────────────────
-  window.FCHBooking = { open: open, close: close };
-
-})();
-</script>
 
 
 <div class="policy-ov" id="policyOv" role="dialog" aria-modal="true" aria-hidden="true">
