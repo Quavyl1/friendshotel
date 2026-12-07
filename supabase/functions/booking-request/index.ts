@@ -12,6 +12,15 @@ const CORS = {
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...CORS, "Content-Type": "application/json" } });
 
+
+// Hashed client key for rate limiting. The raw IP is never stored.
+async function clientKey(req: Request, scope: string): Promise<string> {
+  const ip = (req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for")?.split(",")[0] || "unknown").trim();
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip));
+  const hex = Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+  return `${scope}:${hex.slice(0, 32)}`;
+}
+
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const todayNairobi = () => new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
@@ -58,6 +67,22 @@ Deno.serve(async (req) => {
   const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
     auth: { persistSession: false },
   });
+
+  // Abuse controls: at most 5 requests per IP in 10 minutes, and at most 3 open
+  // (pending, unexpired) requests per phone number. Fails closed if the check errors.
+  const { data: allowed, error: rlErr } = await sb.rpc("rate_limit_allow", {
+    p_bucket: await clientKey(req, "booking"), p_max: 5, p_window: "10 minutes",
+  });
+  if (rlErr || allowed !== true) {
+    if (rlErr) console.error("rate limit error", rlErr);
+    return json({ error: rlErr ? "server_error" : "rate_limited" }, rlErr ? 503 : 429);
+  }
+  const { data: openCount, error: ocErr } = await sb.rpc("phone_open_requests", { p_phone: phone });
+  if (ocErr) {
+    console.error("open request check error", ocErr);
+    return json({ error: "server_error" }, 503);
+  }
+  if (Number(openCount) >= 3) return json({ error: "too_many_open_requests" }, 429);
 
   const { data, error } = await sb.rpc("create_booking_request", {
     p_type_slug: slug,
