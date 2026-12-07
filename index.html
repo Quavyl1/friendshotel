@@ -27,8 +27,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,700;1,300;1,500;1,700&family=Outfit:wght@300;400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/tokens.css?v=2.5">
-<link rel="stylesheet" href="css/components.css?v=2.7">
+<link rel="stylesheet" href="css/tokens.css?v=2.6">
+<link rel="stylesheet" href="css/components.css?v=2.11">
 <script type="application/ld+json">{
   "@context":"https://schema.org",
   "@type":"LodgingBusiness",
@@ -62,7 +62,7 @@
 .hero-title em{font-style:italic;font-weight:400;color:#F6F0E3}
 .hero-sub{font-size:var(--step-1);color:rgba(246,240,227,.9);max-width:46ch;line-height:1.6;margin-bottom:1.8rem;animation:fadeUp 1.2s var(--ease-out) .55s both}
 .hero-actions{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap;animation:fadeUp 1.2s var(--ease-out) .75s both}
-.hero-actions .btn-primary{font-size:var(--step-1);padding:.9em 2.1em;background:#C65A35 !important;color:#FFFFFF !important}
+.hero-actions .btn-primary{font-size:var(--step-1);padding:.9em 2.1em;background:#AF4D2B !important;color:#FFFFFF !important}
 .hero-actions .btn-primary:hover{background:#AF4D2B !important}
 .hero-link{display:inline-flex;align-items:center;gap:.5rem;font-size:var(--step--1);color:rgba(246,240,227,.9);border-bottom:1px solid rgba(246,240,227,.4);padding-bottom:.15rem;transition:color .3s,border-color .3s}
 .hero-link:hover{color:#FFFFFF;border-color:#FFFFFF}
@@ -86,14 +86,14 @@
 .pathways-strip{background:#F6F0E3;padding:clamp(1.5rem,2.8vw,2.25rem) var(--gutter);border-bottom:1px solid rgba(14,77,52,.12)}
 .pathways-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2vw,1.5rem);max-width:1200px;margin:0 auto}
 .pathway-card{background:#FFFFFF !important;border:1px solid rgba(14,77,52,.14) !important;border-top:3px solid #0E4D34 !important;border-radius:0 0 var(--r-m) var(--r-m);padding:clamp(1.25rem,2vw,1.65rem);display:flex !important;flex-direction:column !important;box-shadow:0 4px 18px rgba(37,40,36,.05);text-decoration:none;color:#252824 !important;transition:transform .25s var(--ease-out),border-color .25s,box-shadow .25s}
-.pathway-card:hover{transform:translateY(-3px);border-top-color:#C65A35 !important;border-color:rgba(198,90,53,.35) !important;box-shadow:0 10px 28px rgba(37,40,36,.1)}
+.pathway-card:hover{transform:translateY(-3px);border-top-color:#AF4D2B !important;border-color:rgba(198,90,53,.35) !important;box-shadow:0 10px 28px rgba(37,40,36,.1)}
 .pathway-icon{width:44px;height:44px;border-radius:50%;background:rgba(14,77,52,.08);color:#0E4D34;display:flex;align-items:center;justify-content:center;margin-bottom:.85rem;transition:background .25s,color .25s}
-.pathway-card:hover .pathway-icon{background:rgba(198,90,53,.12);color:#C65A35}
-.pathway-lbl{font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:#C65A35;font-weight:700;display:block;margin-bottom:.25rem}
+.pathway-card:hover .pathway-icon{background:rgba(198,90,53,.12);color:#AF4D2B}
+.pathway-lbl{font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:#AF4D2B;font-weight:700;display:block;margin-bottom:.25rem}
 .pathway-title{font-family:var(--ff-serif);font-size:var(--step-2);font-weight:700;color:#0E4D34 !important;margin-bottom:.45rem;line-height:1.2}
 .pathway-desc{font-size:var(--step--1);color:#252824 !important;line-height:1.6;margin-bottom:1rem;flex:1 !important}
 .pathway-link{font-family:var(--ff-sans);font-size:var(--step--1);font-weight:700;color:#0E4D34;display:inline-flex;align-items:center;gap:.4rem;margin-top:auto !important;transition:gap .2s,color .2s}
-.pathway-card:hover .pathway-link{color:#C65A35;gap:.65rem}
+.pathway-card:hover .pathway-link{color:#AF4D2B;gap:.65rem}
 @media(max-width:860px){.pathways-grid{grid-template-columns:1fr}}
 
 /* ── ABOUT (Main Background: Cream #F6F0E3) ────────────────── */
@@ -114,18 +114,18 @@
 /* ── ROOMS (Main Background: Cream #F6F0E3) ────────────────── */
 .rooms-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
 .room-card{background:#FFFFFF;border:1px solid rgba(14,77,52,.12);border-radius:var(--r-m);overflow:hidden;display:flex;flex-direction:column;transition:transform .5s ease,border-color .5s;box-shadow:0 4px 18px rgba(37,40,36,.05)}
-.room-card:hover{transform:translateY(-2px);border-color:#C65A35;box-shadow:0 10px 28px rgba(37,40,36,.1)}
+.room-card:hover{transform:translateY(-2px);border-color:#AF4D2B;box-shadow:0 10px 28px rgba(37,40,36,.1)}
 .room-img{display:block;aspect-ratio:4/3;overflow:hidden;position:relative}
 .room-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
 .room-card:hover .room-img img{transform:scale(1.03)}
-.room-img .room-tag{position:absolute;top:.75rem;left:.75rem;background:#C65A35;color:#FFFFFF}
+.room-img .room-tag{position:absolute;top:.75rem;left:.75rem;background:#AF4D2B;color:#FFFFFF}
 .room-body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;flex:1}
 .room-name{font-family:var(--ff-serif);font-size:var(--step-2);font-weight:700;color:#0E4D34;margin-bottom:.25rem}
-.room-name a:hover{color:#C65A35}
+.room-name a:hover{color:#AF4D2B}
 .room-desc{font-size:var(--step--1);color:#252824;line-height:1.6;flex:1}
 .room-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:.75rem;border-top:1px solid rgba(14,77,52,.1);padding-top:.8rem;margin-top:auto}
 .rate-lbl{font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:#5A5E57}
-.rate{font-family:var(--ff-serif);font-size:var(--step-1);font-weight:700;color:#C65A35}
+.rate{font-family:var(--ff-serif);font-size:var(--step-1);font-weight:700;color:#AF4D2B}
 .rooms-more{margin-top:1rem;font-size:var(--step-0);color:#252824;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
 .room-foot .link-arrow{padding:.5em 1.05em;font-size:.76rem}
 
@@ -413,7 +413,7 @@
       </div>
       <form class="ft-nl2" data-lead="newsletter">
         <label for="ft-nl-email">Weekend deals &amp; Siaya tips</label>
-        <div class="ft-nl2-form"><input id="ft-nl-email" class="ft-nl-inp" type="email" placeholder="Your email" required><button type="submit" aria-label="Subscribe">Join <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button></div>
+        <div class="ft-nl2-form"><input id="ft-nl-email" class="ft-nl-inp" type="email" spellcheck="false" placeholder="Your email" required><button type="submit" aria-label="Subscribe">Join <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button></div>
       </form>
     </div>
     <nav class="ft-col" aria-label="Explore the site">
@@ -590,9 +590,9 @@
               <button type="button" class="rsv-chip" data-location="Siaya Town" aria-pressed="false">Siaya Town</button>
               <button type="button" class="rsv-chip" data-location="Ng’iya Countryside" aria-pressed="false">Ng’iya Countryside</button>
             </div>
-            <div class="rsv-err" id="err-location">Choose a location.</div>
+            <div class="rsv-err" aria-live="polite" id="err-location">Choose a location.</div>
           </div>
-          <div class="rsv-err" id="err-room">Pick one to continue.</div>
+          <div class="rsv-err" aria-live="polite" id="err-room">Pick one to continue.</div>
         </section>
 
         <!-- 02 DATES -->
@@ -613,8 +613,8 @@
               <input type="date" id="fchb-co" required>
             </label>
           </div>
-          <div class="rsv-err" id="err-ci">Pick a check-in date from today onwards.</div>
-          <div class="rsv-err" id="err-co">Check-out must be at least one night after check-in.</div>
+          <div class="rsv-err" aria-live="polite" id="err-ci">Pick a check-in date from today onwards.</div>
+          <div class="rsv-err" aria-live="polite" id="err-co">Check-out must be at least one night after check-in.</div>
         </section>
 
         <!-- 03 GUESTS -->
@@ -647,7 +647,7 @@
             <span class="rsv-lbl">Full name</span>
             <input type="text" id="fchb-name" autocomplete="name" placeholder="Jane Akinyi">
           </label>
-          <div class="rsv-err" id="err-name">Enter your name.</div>
+          <div class="rsv-err" aria-live="polite" id="err-name">Enter your name.</div>
           <div class="rsv-row2">
             <label class="rsv-field">
               <span class="rsv-lbl">WhatsApp / phone</span>
@@ -655,11 +655,11 @@
             </label>
             <label class="rsv-field">
               <span class="rsv-lbl">Email <em>optional</em></span>
-              <input type="email" id="fchb-email" autocomplete="email" inputmode="email" placeholder="jane@example.com">
+              <input type="email" spellcheck="false" id="fchb-email" autocomplete="email" inputmode="email" placeholder="jane@example.com">
             </label>
           </div>
-          <div class="rsv-err" id="err-phone">Enter a phone number we can reach on WhatsApp.</div>
-          <div class="rsv-err" id="err-email">That email doesn't look right.</div>
+          <div class="rsv-err" aria-live="polite" id="err-phone">Enter a phone number we can reach on WhatsApp.</div>
+          <div class="rsv-err" aria-live="polite" id="err-email">That email doesn't look right.</div>
 
           <button type="button" class="rsv-add" id="fchbAddReq" aria-expanded="false" aria-controls="fchb-requests-wrap">+ Add a special request</button>
           <div class="rsv-fold" id="fchb-requests-wrap" hidden>
@@ -717,6 +717,6 @@
 
 <script src="js/main.js"></script>
 <script src="js/guard.js"></script>
-<script src="js/consent.js?v=2.7"></script>
+<script src="js/consent.js?v=2.8"></script>
 </body>
 </html>

@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,700;1,300;1,500;1,700&family=Outfit:wght@300;400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/tokens.css?v=2.5">
-<link rel="stylesheet" href="css/components.css?v=2.7">
+<link rel="stylesheet" href="css/tokens.css?v=2.6">
+<link rel="stylesheet" href="css/components.css?v=2.11">
 <style>
 .nf{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;
   padding:clamp(6rem,14vh,9rem) var(--gutter) var(--space-2xl);position:relative;overflow:hidden;
@@ -126,7 +126,7 @@
       </div>
       <form class="ft-nl2" data-lead="newsletter">
         <label for="ft-nl-email">Weekend deals &amp; Siaya tips</label>
-        <div class="ft-nl2-form"><input id="ft-nl-email" class="ft-nl-inp" type="email" placeholder="Your email" required><button type="submit" aria-label="Subscribe">Join <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button></div>
+        <div class="ft-nl2-form"><input id="ft-nl-email" class="ft-nl-inp" type="email" spellcheck="false" placeholder="Your email" required><button type="submit" aria-label="Subscribe">Join <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button></div>
       </form>
     </div>
     <nav class="ft-col" aria-label="Explore the site">
@@ -303,9 +303,9 @@
               <button type="button" class="rsv-chip" data-location="Siaya Town" aria-pressed="false">Siaya Town</button>
               <button type="button" class="rsv-chip" data-location="Ng’iya Countryside" aria-pressed="false">Ng’iya Countryside</button>
             </div>
-            <div class="rsv-err" id="err-location">Choose a location.</div>
+            <div class="rsv-err" aria-live="polite" id="err-location">Choose a location.</div>
           </div>
-          <div class="rsv-err" id="err-room">Pick one to continue.</div>
+          <div class="rsv-err" aria-live="polite" id="err-room">Pick one to continue.</div>
         </section>
 
         <!-- 02 DATES -->
@@ -326,8 +326,8 @@
               <input type="date" id="fchb-co" required>
             </label>
           </div>
-          <div class="rsv-err" id="err-ci">Pick a check-in date from today onwards.</div>
-          <div class="rsv-err" id="err-co">Check-out must be at least one night after check-in.</div>
+          <div class="rsv-err" aria-live="polite" id="err-ci">Pick a check-in date from today onwards.</div>
+          <div class="rsv-err" aria-live="polite" id="err-co">Check-out must be at least one night after check-in.</div>
         </section>
 
         <!-- 03 GUESTS -->
@@ -360,7 +360,7 @@
             <span class="rsv-lbl">Full name</span>
             <input type="text" id="fchb-name" autocomplete="name" placeholder="Jane Akinyi">
           </label>
-          <div class="rsv-err" id="err-name">Enter your name.</div>
+          <div class="rsv-err" aria-live="polite" id="err-name">Enter your name.</div>
           <div class="rsv-row2">
             <label class="rsv-field">
               <span class="rsv-lbl">WhatsApp / phone</span>
@@ -368,11 +368,11 @@
             </label>
             <label class="rsv-field">
               <span class="rsv-lbl">Email <em>optional</em></span>
-              <input type="email" id="fchb-email" autocomplete="email" inputmode="email" placeholder="jane@example.com">
+              <input type="email" spellcheck="false" id="fchb-email" autocomplete="email" inputmode="email" placeholder="jane@example.com">
             </label>
           </div>
-          <div class="rsv-err" id="err-phone">Enter a phone number we can reach on WhatsApp.</div>
-          <div class="rsv-err" id="err-email">That email doesn't look right.</div>
+          <div class="rsv-err" aria-live="polite" id="err-phone">Enter a phone number we can reach on WhatsApp.</div>
+          <div class="rsv-err" aria-live="polite" id="err-email">That email doesn't look right.</div>
 
           <button type="button" class="rsv-add" id="fchbAddReq" aria-expanded="false" aria-controls="fchb-requests-wrap">+ Add a special request</button>
           <div class="rsv-fold" id="fchb-requests-wrap" hidden>
@@ -430,6 +430,6 @@
 
 <script src="js/main.js"></script>
 <script src="js/guard.js"></script>
-<script src="js/consent.js?v=2.7"></script>
+<script src="js/consent.js?v=2.8"></script>
 </body>
 </html>

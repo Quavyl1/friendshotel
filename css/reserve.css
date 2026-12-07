@@ -96,7 +96,7 @@
   position: absolute; top: 18px; right: 18px; width: 38px; height: 38px; border-radius: 50%;
   display: grid; place-items: center; cursor: pointer;
   background: rgba(255, 255, 255, .04); color: var(--rsv-text);
-  border: 1px solid rgba(246, 240, 227, .18); transition: all .25s ease;
+  border: 1px solid rgba(246, 240, 227, .18); transition: background-color .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease, transform .25s ease, opacity .25s ease;
 }
 .rsv-close:hover { border-color: var(--rsv-mint); color: var(--rsv-mint); transform: rotate(90deg); }
 
@@ -132,7 +132,7 @@
 .rsv-room-tick {
   position: absolute; top: 12px; right: 12px; width: 18px; height: 18px; border-radius: 50%;
   display: grid; place-items: center; font-size: 11px; line-height: 1; color: transparent;
-  border: 1px solid rgba(246, 240, 227, .3); transition: all .2s;
+  border: 1px solid rgba(246, 240, 227, .3); transition: background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease, opacity .2s ease;
 }
 .rsv-room[aria-checked="true"] .rsv-room-tick { background: var(--rsv-mint); border-color: var(--rsv-mint); color: var(--rsv-ink); }
 
@@ -142,7 +142,7 @@
   font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
   padding: 8px 13px; border-radius: 999px; cursor: pointer;
   background: transparent; color: rgba(246, 240, 227, .86); border: 1px solid rgba(246, 240, 227, .18);
-  transition: all .2s;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease, opacity .2s ease;
 }
 .rsv-chip:hover { border-color: var(--rsv-mint); color: var(--rsv-mint); }
 .rsv-chip.on { background: var(--rsv-mint); border-color: var(--rsv-mint); color: var(--rsv-ink); box-shadow: 0 0 18px rgba(124, 242, 192, .3); }
@@ -193,7 +193,7 @@
 .rsv-step {
   width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
   background: transparent; color: var(--rsv-mint); font-size: 18px; line-height: 1;
-  border: 1px solid rgba(124, 242, 192, .4); transition: all .2s;
+  border: 1px solid rgba(124, 242, 192, .4); transition: background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease, opacity .2s ease;
 }
 .rsv-step:hover { background: var(--rsv-mint); color: var(--rsv-ink); box-shadow: 0 0 16px rgba(124, 242, 192, .45); }
 .rsv-val { min-width: 24px; text-align: center; font-family: 'DM Mono', monospace; font-size: 1.05rem; }
@@ -259,7 +259,7 @@
 .rsv-btn {
   display: inline-flex; align-items: center; gap: 8px; padding: 13px 18px; border-radius: 10px;
   font: 600 .92rem 'Outfit', sans-serif; cursor: pointer; text-decoration: none;
-  border: 1px solid transparent; transition: all .2s;
+  border: 1px solid transparent; transition: background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease, opacity .2s ease;
 }
 .rsv-btn-wa { background: #25D366; color: #041009; }
 .rsv-btn-wa:hover { box-shadow: 0 10px 26px rgba(37, 211, 102, .35); transform: translateY(-1px); }
@@ -298,7 +298,7 @@
 }
 .rsv-tab {
   font: 600 .88rem 'Outfit', sans-serif; color: var(--rsv-mute); background: transparent;
-  border: 0; border-radius: 9px; padding: 10px 12px; cursor: pointer; transition: all .2s ease;
+  border: 0; border-radius: 9px; padding: 10px 12px; cursor: pointer; transition: background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease, opacity .2s ease;
 }
 .rsv-tab:hover { color: var(--rsv-text); }
 .rsv-tab[aria-pressed="true"] {

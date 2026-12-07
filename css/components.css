@@ -68,7 +68,7 @@
 .burger span {
   display: block; width: 20px; height: 2px;
   background: var(--c-ivory);
-  transition: all .35s var(--ease-out); transform-origin: center;
+  transition: background-color .35s var(--ease-out), color .35s var(--ease-out), border-color .35s var(--ease-out), box-shadow .35s var(--ease-out), transform .35s var(--ease-out), opacity .35s var(--ease-out); transform-origin: center;
 }
 .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .burger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
@@ -322,7 +322,7 @@
   font-size: var(--step-0);
   border: 1px solid rgba(246,241,231,.25);
   box-shadow: 0 8px 32px rgba(0,0,0,.4);
-  opacity: 0; transition: all .3s var(--ease-out);
+  opacity: 0; transition: background-color .3s var(--ease-out), color .3s var(--ease-out), border-color .3s var(--ease-out), box-shadow .3s var(--ease-out), transform .3s var(--ease-out), opacity .3s var(--ease-out);
   white-space: nowrap; pointer-events: none;
 }
 #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -532,7 +532,7 @@
    OFFICIAL 5-COLOUR BRAND IDENTITY
    Forest Green:   #0E4D34  (Header, navigation, primary sections)
    Cream:          #F6F0E3  (Main backgrounds)
-   Terracotta:     #C65A35  (CTA buttons, highlights, offers)
+   Terracotta:     #AF4D2B  (CTA buttons, highlights, offers)
    Dark Charcoal:  #252824  (Body text)
    Soft Gold:      #C8A96B  (Small luxury accents)
    ============================================================= */
@@ -569,7 +569,7 @@ body {
   color: #0E4D34;
 }
 .sec-title em, .story-title em, .about-title em {
-  color: #C65A35;
+  color: #AF4D2B;
   font-style: italic;
 }
 .sec-sub, .about-body, .story-body, p:not(.lbl) {
@@ -652,15 +652,15 @@ body {
   color: #252824 !important;
 }
 
-/* ── CTA Buttons (Terracotta #C65A35) ───────────────────────── */
+/* ── CTA Buttons (Terracotta #AF4D2B) ───────────────────────── */
 .btn-primary, .btn-lime, .cnav-book, .ft-nl-btn, .ft-nl2-form button {
-  background: #C65A35 !important;
+  background: #AF4D2B !important;
   color: #FFFFFF !important;
   font-weight: 700 !important;
   border: 1.5px solid transparent !important;
   border-radius: var(--r-pill) !important;
   box-shadow: 0 4px 16px rgba(198, 90, 53, 0.28) !important;
-  transition: all .3s ease !important;
+  transition: background-color .3s ease, color .3s ease, border-color .3s ease, box-shadow .3s ease, transform .3s ease, opacity .3s ease !important;
 }
 .btn-primary:hover, .btn-lime:hover, .cnav-book:hover, .ft-nl-btn:hover, .ft-nl2-form button:hover {
   background: #AF4D2B !important;
@@ -675,7 +675,7 @@ body {
   color: #0E4D34 !important;
   border: 1.5px solid #0E4D34 !important;
   border-radius: var(--r-pill) !important;
-  transition: all .3s ease !important;
+  transition: background-color .3s ease, color .3s ease, border-color .3s ease, box-shadow .3s ease, transform .3s ease, opacity .3s ease !important;
 }
 .btn-secondary:hover, .btn-ghost:hover, .link-arrow:hover {
   background: rgba(14, 77, 52, 0.08) !important;
@@ -699,7 +699,7 @@ body {
   backdrop-filter: blur(8px) !important;
   -webkit-backdrop-filter: blur(8px) !important;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
-  transition: all .3s ease !important;
+  transition: background-color .3s ease, color .3s ease, border-color .3s ease, box-shadow .3s ease, transform .3s ease, opacity .3s ease !important;
 }
 .hero .btn-secondary svg,
 .page-hero .btn-secondary svg,
@@ -743,18 +743,18 @@ body {
   color: #0E4D34 !important;
 }
 
-/* ── Highlights & Offers (Terracotta #C65A35) ────────────────── */
+/* ── Highlights & Offers (Terracotta #AF4D2B) ────────────────── */
 .rate, .rs-rate, .pkg-price, .airbnb-rate, .menu-price, .hire-rate {
-  color: #C65A35 !important;
+  color: #AF4D2B !important;
   font-weight: 700 !important;
 }
 .room-tag, .dish-tag, .lead-pill, .airbnb-pill, .ft-map-pin, .vchip-l, .airbnb-banner-ic, .about-pull {
-  background: #C65A35 !important;
+  background: #AF4D2B !important;
   color: #FFFFFF !important;
   font-weight: 600;
 }
 .dish-num {
-  color: #C65A35 !important;
+  color: #AF4D2B !important;
 }
 
 /* ── Small Luxury Accents (Soft Gold #C8A96B) ────────────────── */
@@ -904,7 +904,7 @@ body {
   color: #FFFFFF !important;
 }
 .cnav-book {
-  background: #C65A35 !important;
+  background: #AF4D2B !important;
   color: #FFFFFF !important;
   font-weight: 700 !important;
   border-radius: var(--r-pill) !important;
@@ -942,7 +942,7 @@ body {
   color: #C8A96B !important;
 }
 .nav-ov .nav-ov-book {
-  color: #C65A35 !important;
+  color: #AF4D2B !important;
 }
 
 @media (max-width: 1100px) {
@@ -973,7 +973,7 @@ body {
               linear-gradient(to top, rgba(9, 51, 34, 0.96) 0%, transparent 60%) !important;
 }
 .hero-line {
-  background: linear-gradient(90deg, #C8A96B 0%, #C65A35 50%, transparent 100%) !important;
+  background: linear-gradient(90deg, #C8A96B 0%, #AF4D2B 50%, transparent 100%) !important;
 }
 .hero-title, .page-title, .contact-hero-title {
   color: #FFFFFF !important;
@@ -1028,7 +1028,7 @@ body {
   color: rgba(246, 240, 227, 0.88) !important;
 }
 .cta-sec .btn-dark, .cta-sec .btn-primary {
-  background: #C65A35 !important;
+  background: #AF4D2B !important;
   color: #FFFFFF !important;
 }
 .cta-sec .btn-dark:hover, .cta-sec .btn-primary:hover {
@@ -1304,7 +1304,7 @@ body {
 }
 .pathway-card:hover {
   transform: translateY(-3px);
-  border-top-color: #C65A35;
+  border-top-color: #AF4D2B;
   border-color: rgba(198, 90, 53, 0.35);
   box-shadow: 0 10px 28px rgba(37, 40, 36, 0.1);
 }
@@ -1321,14 +1321,14 @@ body {
 }
 .pathway-card:hover .pathway-icon {
   background: rgba(198, 90, 53, 0.12);
-  color: #C65A35;
+  color: #AF4D2B;
 }
 .pathway-lbl {
   font-family: var(--ff-mono);
   font-size: .68rem;
   letter-spacing: .2em;
   text-transform: uppercase;
-  color: #C65A35;
+  color: #AF4D2B;
   font-weight: 700;
   display: block;
   margin-bottom: .25rem;
@@ -1360,7 +1360,7 @@ body {
   transition: gap .2s, color .2s;
 }
 .pathway-card:hover .pathway-link {
-  color: #C65A35;
+  color: #AF4D2B;
   gap: .65rem;
 }
 @media (max-width: 860px) {
@@ -1422,7 +1422,7 @@ body {
 .dining-hours-card {
   background: #FFFFFF;
   border: 1px solid rgba(14, 77, 52, 0.14);
-  border-left: 4px solid #C65A35;
+  border-left: 4px solid #AF4D2B;
   border-radius: var(--r-m);
   padding: clamp(1.25rem, 2.5vw, 1.85rem);
   box-shadow: 0 4px 18px rgba(37, 40, 36, 0.05);
@@ -1451,7 +1451,7 @@ body {
   font-family: var(--ff-sans);
   font-size: var(--step-0);
   font-weight: 700;
-  color: #C65A35;
+  color: #AF4D2B;
 }
 
 /* ── 4. Destination Insights & Guides (explore.html) ───────── */
@@ -1481,7 +1481,7 @@ body {
   font-size: .68rem;
   letter-spacing: .12em;
   text-transform: uppercase;
-  color: #C65A35;
+  color: #AF4D2B;
   font-weight: 700;
   margin-bottom: .4rem;
 }
@@ -1512,7 +1512,7 @@ body {
   transition: color .2s, gap .2s;
 }
 .insight-card:hover .insight-link {
-  color: #C65A35;
+  color: #AF4D2B;
   gap: .6rem;
 }
 @media (max-width: 768px) {
@@ -1522,3 +1522,26 @@ body {
 /* ── ANCHOR OFFSET: keep section headings clear of the fixed nav (57px) ── */
 html { scroll-padding-top: 84px; }
 [id] { scroll-margin-top: 84px; }
+
+/* ── Audit fixes (v2.8) ─────────────────────────────────────────── */
+/* Keyboard focus for focusable gallery tracks (outline is removed on .gal-swipe) */
+.gal-swipe:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* Hover for terracotta buttons: keep a visible change now that the base colour is darker */
+.btn-primary:hover, .btn-lime:hover, .cnav-book:hover, .ft-nl-btn:hover, .ft-nl2-form button:hover, .btn-dark:hover { background: #943F21 !important; }
+/* Dark sections: footer and the before-you-arrive panel use light text tokens */
+.footer, .ft-faq { --text-primary: #F6F0E3; --text-faint: rgba(246, 240, 227, 0.74); --text-muted: rgba(246, 240, 227, 0.86); }
+.footer .ft-hours, .footer .ft-addr, .ft-faq p, .ft-faq .faq-body, .ft-faq .faq-a p { color: rgba(246, 240, 227, 0.86) !important; }
+.page-hero .page-eyebrow, .hero-eyebrow, .page-eyebrow { color: #E8D6A8 !important; }
+/* CTA band is dark green: light gold */
+.cta-eyebrow { color: #E8D6A8 !important; }
+/* Modal bodies do not scroll the page behind them on touch devices */
+.rsv-body, .modal, .policy-body { overscroll-behavior: contain; }
+/* Touch: no double-tap zoom delay on controls */
+a, button, label, summary, input, select, textarea { touch-action: manipulation; }
+/* v2.8 follow-up: contrast on dark hero, nav overlay, map pin and review stars */
+.hero .hero-eyebrow, .hero-eyebrow, .page-eyebrow { color: #E8D6A8 !important; }
+.nav-ov-book { color: #F0A588 !important; }
+.ft-map-pin { color: #FFFFFF !important; }
+.rating-num, .rating-stars, .rev-stars { color: #7A5A22 !important; }
+html body .nav-ov a.nav-ov-book, html body a.nav-ov-book { color: #F0A588 !important; }
+html body .ft-map-pin, html body a.ft-map-pin { color: #FFFFFF !important; }

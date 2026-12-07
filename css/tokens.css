@@ -12,7 +12,7 @@
   --bg-cream:        #F6F0E3; /* Main backgrounds */
   --c-cream-card:    #FFFFFF; /* Surface cards on cream background */
 
-  --c-terracotta:    #C65A35; /* CTA buttons, highlights, offers */
+  --c-terracotta:    #AF4D2B; /* CTA buttons, highlights, offers */
   --c-terra-hover:   #AF4D2B; /* Hover state for CTA buttons */
   --primary:         var(--c-terracotta);
   --primary-ink:     #FFFFFF;
@@ -20,7 +20,7 @@
   --c-charcoal:      #252824; /* Body text */
   --text-primary:    var(--c-charcoal);
   --text-muted:      rgba(37, 40, 36, 0.82);
-  --text-faint:      rgba(37, 40, 36, 0.62);
+  --text-faint:      rgba(37, 40, 36, 0.72);
 
   --c-gold:          #C8A96B; /* Small luxury accents */
   --c-gold-light:    #DFC797;
@@ -35,12 +35,12 @@
   --c-green-700:     #0E4D34;
   --c-green-600:     #166244;
   --c-green-500:     #0E4D34;
-  --c-terra:         #C65A35;
-  --c-blush:         #C65A35;
-  --c-blush-light:   #C65A35;
+  --c-terra:         #AF4D2B;
+  --c-blush:         #AF4D2B;
+  --c-blush-light:   #AF4D2B;
   --c-blush-dark:    #AF4D2B;
   --c-rose-ink:      #0E4D34;
-  --c-lime-400:      #C65A35;
+  --c-lime-400:      #AF4D2B;
   --c-lime-300:      #AF4D2B;
   --c-wa:            #25D366;
   --c-white:         #FFFFFF;
