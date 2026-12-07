@@ -676,6 +676,54 @@ body {
   border-color: #093322 !important;
   transform: translateY(-1px) !important;
 }
+
+/* Secondary Outlined Buttons on Dark Surfaces (Heroes, Page Heroes, CTA Bands) */
+.hero .btn-secondary,
+.page-hero .btn-secondary,
+.about-hero .btn-secondary,
+.contact-hero .btn-secondary,
+.cta-sec .btn-secondary,
+.btn-hero-secondary {
+  background: rgba(246, 240, 227, 0.12) !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid rgba(246, 240, 227, 0.8) !important;
+  border-radius: var(--r-pill) !important;
+  font-weight: 600 !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+  transition: all .3s ease !important;
+}
+.hero .btn-secondary svg,
+.page-hero .btn-secondary svg,
+.about-hero .btn-secondary svg,
+.contact-hero .btn-secondary svg,
+.cta-sec .btn-secondary svg,
+.btn-hero-secondary svg {
+  color: #FFFFFF !important;
+  transition: transform .25s ease !important;
+}
+.hero .btn-secondary:hover,
+.page-hero .btn-secondary:hover,
+.about-hero .btn-secondary:hover,
+.contact-hero .btn-secondary:hover,
+.cta-sec .btn-secondary:hover,
+.btn-hero-secondary:hover {
+  background: #FFFFFF !important;
+  color: #0E4D34 !important;
+  border-color: #FFFFFF !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+}
+.hero .btn-secondary:hover svg,
+.page-hero .btn-secondary:hover svg,
+.about-hero .btn-secondary:hover svg,
+.contact-hero .btn-secondary:hover svg,
+.cta-sec .btn-secondary:hover svg,
+.btn-hero-secondary:hover svg {
+  color: #0E4D34 !important;
+  transform: translateX(3px) !important;
+}
 .btn-wa {
   background: transparent !important;
   color: #0E4D34 !important;
