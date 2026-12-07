@@ -1,11 +1,17 @@
 /* ============================================================
-   FRIENDS COUNTRYSIDE: RESERVATION DIALOG (v3.0)
-   One screen, one submit. Quick date chips, a single name field,
-   a phone field prefilled with +254, and requests tucked away
-   until someone asks for them.
+   FRIENDS COUNTRYSIDE: RESERVATION DIALOG (v3.1)
+   One screen, one submit. Two booking types:
+     - Hotel rooms (default)
+     - Airbnb booking (shown only after the guest taps the
+       "Airbnb booking" switch): Studio to Five-Bedroom Villa,
+       plus Siaya Town or Ng’iya Countryside.
+   Quick date chips, a single name field, a phone field prefilled
+   with +254, and requests tucked away until someone asks.
 
    Public API (unchanged, used across pages):
-     FCHBooking.open(roomName?)   FCHBooking.close()
+     FCHBooking.open(roomOrUnitName?)   FCHBooking.close()
+   Passing an Airbnb unit name (e.g. 'Two-Bedroom') opens the
+   dialog already in Airbnb mode.
 
    Spam protection lives in js/guard.js. Its honeypot is added to
    #fchbForm and its time trap reads the open time from the overlay.
@@ -19,8 +25,9 @@
   var WEBHOOK_URL = 'https://hook.eu1.make.com/s3h4fbafk3rqdglmsaelreq99ny9mu7c';
   var HOTEL_WHATSAPP = '254708036877';
   var PHONE_PREFIX = '+254 ';
-  var MAX_ADULTS = 8;
+  var MAX_ADULTS = { hotel: 8, airbnb: 12 }; // villa sleeps 10+
   var MAX_CHILDREN = 6;
+  var AIRBNB_UNITS = ['Studio Apartment', 'One-Bedroom', 'Two-Bedroom', 'Three-Bedroom', 'Five-Bedroom Villa'];
 
   // ── ELEMENTS ──────────────────────────────────────────────
   var $ = function (id) { return document.getElementById(id); };
@@ -29,7 +36,14 @@
   var form     = $('fchbForm');
   var submitBtn = $('fchbSubmit');
   var submitLabel = $('fchbSubmitLabel');
-  var roomBtns = document.querySelectorAll('#fchbRooms [data-room]');
+  var tabHotel = $('rsvTabHotel');
+  var tabAirbnb = $('rsvTabAirbnb');
+  var hotelGrid = $('fchbRooms');
+  var unitGrid = $('fchbUnits');
+  var locWrap  = $('fchbLocWrap');
+  var locBtns  = document.querySelectorAll('[data-location]');
+  var sec1Title = $('rsvSec1');
+  var roomBtns = document.querySelectorAll('#fchbRooms [data-room], #fchbUnits [data-room]');
   var chipBtns = document.querySelectorAll('[data-quick]');
   var ciEl     = $('fchb-ci');
   var coEl     = $('fchb-co');
@@ -42,7 +56,7 @@
   var reqWrap  = $('fchb-requests-wrap');
   var sumEl    = $('fchbSummary');
 
-  var state = { room: null, adults: 2, children: 0 };
+  var state = { mode: 'hotel', room: null, location: null, adults: 2, children: 0 };
   var attempted = false;
 
   // ── DATE HELPERS ──────────────────────────────────────────
@@ -69,15 +83,55 @@
   }
   function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
 
-  // ── ANALYTICS (GA4 via main.js on pages that load it) ─────
+  // ── ANALYTICS (GA4 via consent.js on pages that load it) ──
   function track(name, params) {
     try {
-      if (window.FCH && typeof window.FCH.trackEvent === 'function') window.FCH.trackEvent(name, params);
+      if (window.FCHTrack) window.FCHTrack(name, params);
     } catch (e) { /* analytics must never block a booking */ }
   }
 
+  // ── BOOKING TYPE (hotel / Airbnb) ─────────────────────────
+  // Only changes what is shown. Clears the selection when the type changes.
+  function applyMode(mode) {
+    var air = mode === 'airbnb';
+    state.mode = mode;
+    tabHotel.setAttribute('aria-pressed', String(!air));
+    tabAirbnb.setAttribute('aria-pressed', String(air));
+    hotelGrid.hidden = air;
+    unitGrid.hidden = !air;
+    locWrap.hidden = !air;
+    sec1Title.textContent = air ? 'Choose a unit' : 'Choose a room';
+    var max = MAX_ADULTS[mode];
+    if (state.adults > max) {
+      state.adults = max;
+      $('fchb-adults-val').textContent = String(max);
+    }
+  }
+
+  function clearLocation() {
+    locBtns.forEach(function (b) {
+      b.classList.remove('on');
+      b.setAttribute('aria-pressed', 'false');
+    });
+  }
+
+  function setMode(mode) {
+    if (mode === state.mode) return;
+    state.room = null;
+    state.location = null;
+    roomBtns.forEach(function (b) { b.setAttribute('aria-checked', 'false'); });
+    clearLocation();
+    setErr('room', false);
+    setErr('location', false);
+    applyMode(mode);
+    updateSummary();
+  }
+
+  tabHotel.addEventListener('click', function () { setMode('hotel'); });
+  tabAirbnb.addEventListener('click', function () { setMode('airbnb'); });
+
   // ── OPEN / CLOSE ──────────────────────────────────────────
-  function open(preselectRoom) {
+  function open(preselect) {
     overlay.classList.add('open');
     overlay.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -85,12 +139,18 @@
     var t = todayLocal();
     ciEl.min = toIso(t);
     coEl.min = toIso(addDays(t, 1));
-    if (preselectRoom) selectRoom(preselectRoom);
-    track('booking_form_start', { room: preselectRoom || 'none' });
+    if (preselect) {
+      setMode(AIRBNB_UNITS.indexOf(preselect) !== -1 ? 'airbnb' : 'hotel');
+      selectRoom(preselect);
+    }
+    track('booking_form_start', { room: preselect || 'none', stayType: state.mode });
     updateSummary();
     updateNights();
     setTimeout(function () {
-      var target = state.room ? document.querySelector('#fchbRooms [aria-checked="true"]') : roomBtns[0];
+      var scope = state.mode === 'airbnb' ? '#fchbUnits' : '#fchbRooms';
+      var target = state.room
+        ? document.querySelector(scope + ' [aria-checked="true"]')
+        : document.querySelector(scope + ' [data-room]');
       if (target) target.focus({ preventScroll: true });
     }, 150);
   }
@@ -136,7 +196,15 @@
 
     var roomOk = !!state.room;
     setErr('room', !roomOk);
-    if (!roomOk && !first) first = roomBtns[0];
+    if (!roomOk && !first) {
+      first = (state.mode === 'airbnb' ? unitGrid : hotelGrid).querySelector('[data-room]');
+    }
+
+    if (state.mode === 'airbnb') {
+      var locOk = !!state.location;
+      setErr('location', !locOk);
+      if (!locOk && !first) first = locBtns[0];
+    }
 
     var ciV = ciEl.value, coV = coEl.value;
     var nights = nightsBetween(ciV, coV);
@@ -148,7 +216,6 @@
     if (!(ciOk && coOk) && !first) first = !ciOk ? ciEl : coEl;
 
     flag(hasName(nameEl.value.trim()), 'name', nameEl);
-
     flag(isValidPhone(phoneEl.value.trim()), 'phone', phoneEl);
 
     var em = emailEl.value.trim();
@@ -167,16 +234,15 @@
 
   function updateSummary() {
     var n = nightsBetween(ciEl.value, coEl.value);
-    var parts = [
-      state.room || 'Choose a room',
-      n > 0 ? plural(n, 'night', 'nights') : 'Pick dates',
-      plural(state.adults, 'adult', 'adults') +
-        (state.children > 0 ? ', ' + plural(state.children, 'child', 'children') : '')
-    ];
+    var parts = [state.room || (state.mode === 'airbnb' ? 'Choose a unit' : 'Choose a room')];
+    if (state.mode === 'airbnb' && state.location) parts.push(state.location);
+    parts.push(n > 0 ? plural(n, 'night', 'nights') : 'Pick dates');
+    parts.push(plural(state.adults, 'adult', 'adults') +
+      (state.children > 0 ? ', ' + plural(state.children, 'child', 'children') : ''));
     sumEl.textContent = parts.join(' \u00B7 ');
   }
 
-  // ── ROOM SELECTION ────────────────────────────────────────
+  // ── ROOM / UNIT SELECTION ─────────────────────────────────
   function selectRoom(name) {
     state.room = name;
     roomBtns.forEach(function (b) {
@@ -189,6 +255,20 @@
     b.addEventListener('click', function () { selectRoom(b.dataset.room); });
   });
 
+  // ── AIRBNB LOCATION ───────────────────────────────────────
+  locBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.location = b.dataset.location;
+      locBtns.forEach(function (o) {
+        var on = o === b;
+        o.classList.toggle('on', on);
+        o.setAttribute('aria-pressed', String(on));
+      });
+      setErr('location', false);
+      updateSummary();
+    });
+  });
+
   // ── DATES ─────────────────────────────────────────────────
   function clearChips() { chipBtns.forEach(function (c) { c.classList.remove('on'); }); }
 
@@ -196,7 +276,6 @@
     ciEl.value = ciV;
     coEl.value = coV;
     coEl.min = toIso(addDays(fromIso(ciV), 1));
-    setErr('dates', false);
     markInvalid(ciEl, false);
     markInvalid(coEl, false);
     updateNights();
@@ -247,7 +326,7 @@
       var key = btn.dataset.adj;
       var dir = Number(btn.dataset.dir);
       var min = key === 'adults' ? 1 : 0;
-      var max = key === 'adults' ? MAX_ADULTS : MAX_CHILDREN;
+      var max = key === 'adults' ? MAX_ADULTS[state.mode] : MAX_CHILDREN;
       state[key] = Math.max(min, Math.min(max, state[key] + dir));
       $('fchb-' + key + '-val').textContent = state[key];
       updateSummary();
@@ -281,6 +360,7 @@
     submitBtn.disabled = true;
     submitLabel.textContent = 'Sending\u2026';
 
+    var isAir = state.mode === 'airbnb';
     var fullName = nameEl.value.trim().replace(/\s+/g, ' ');
     var parts = fullName.split(' ');
     var fn = parts[0];
@@ -299,6 +379,8 @@
       fullName: fullName,
       email: email,
       phone: phone,
+      stayType: isAir ? 'airbnb' : 'hotel',
+      propertyLocation: isAir ? state.location : '',
       roomType: state.room,
       checkIn: ci,
       checkOut: co,
@@ -331,18 +413,20 @@
 
     var guestLine = plural(state.adults, 'adult', 'adults') +
       (state.children > 0 ? ', ' + plural(state.children, 'child', 'children') : '');
-    var waText = '\uD83C\uDFE8 *NEW RESERVATION REQUEST*\n' +
-      '\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n' +
+    var rule = '\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n';
+    var waText = '\uD83C\uDFE8 *NEW RESERVATION REQUEST*\n' + rule +
       '\uD83D\uDCCC *Reference:* ' + ref + '\n' +
       '\uD83D\uDC64 *Guest Name:* ' + fullName + '\n' +
       '\uD83D\uDCDE *Phone:* ' + phone + '\n' +
       '\u2709\uFE0F *Email:* ' + (email || '-') + '\n' +
-      '\uD83D\uDECF\uFE0F *Room / Stay:* ' + state.room + '\n' +
+      '\uD83C\uDFF7\uFE0F *Type:* ' + (isAir ? 'Airbnb / apartment' : 'Hotel room') + '\n' +
+      (isAir ? '\uD83D\uDCCD *Location:* ' + state.location + '\n' : '') +
+      '\uD83D\uDECF\uFE0F *' + (isAir ? 'Unit' : 'Room / Stay') + ':* ' + state.room + '\n' +
       '\uD83D\uDCC5 *Check-in:* ' + fmtDate(ci) + '\n' +
       '\uD83D\uDCC5 *Check-out:* ' + fmtDate(co) + '\n' +
       '\uD83D\uDC65 *Guests:* ' + guestLine + '\n' +
       '\uD83D\uDCDD *Special Requests:* ' + reqs + '\n' +
-      '\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n' +
+      rule +
       'Please confirm availability and booking details. Thank you!';
     var waUrl = 'https://wa.me/' + HOTEL_WHATSAPP + '?text=' + encodeURIComponent(waText);
 
@@ -350,7 +434,7 @@
     $('fchbRef').innerHTML = 'Booking reference <strong></strong>';
     $('fchbRef').querySelector('strong').textContent = ref;
 
-    track('booking_enquiry_submit', { room: state.room, reference: ref });
+    track('booking_enquiry_submit', { room: state.room, reference: ref, stayType: payload.stayType });
 
     // Opens the WhatsApp message straight away. Popup blockers may stop it,
     // and the success screen's WhatsApp button covers that case.
@@ -374,9 +458,11 @@
   function resetForm() {
     form.reset();
     phoneEl.value = PHONE_PREFIX;
-    state = { room: null, adults: 2, children: 0 };
+    state = { mode: 'hotel', room: null, location: null, adults: 2, children: 0 };
     attempted = false;
+    applyMode('hotel');
     roomBtns.forEach(function (b) { b.setAttribute('aria-checked', 'false'); });
+    clearLocation();
     clearChips();
     $('fchb-adults-val').textContent = '2';
     $('fchb-children-val').textContent = '0';

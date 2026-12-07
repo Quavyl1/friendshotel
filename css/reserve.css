@@ -289,3 +289,25 @@
   .rsv-overlay, .rsv-modal, .rsv-room, .rsv-submit, .rsv-close { transition: none; }
   .rsv-pulse, .rsv-ok { animation: none; }
 }
+
+/* ── v3.1: Hotel / Airbnb switch ──────────────────────── */
+.rsv-overlay [hidden] { display: none !important; }
+.rsv-tabs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 16px; padding: 4px;
+  border-radius: 12px; background: rgba(0, 0, 0, .3); border: 1px solid var(--rsv-line);
+}
+.rsv-tab {
+  font: 600 .88rem 'Outfit', sans-serif; color: var(--rsv-mute); background: transparent;
+  border: 0; border-radius: 9px; padding: 10px 12px; cursor: pointer; transition: all .2s ease;
+}
+.rsv-tab:hover { color: var(--rsv-text); }
+.rsv-tab[aria-pressed="true"] {
+  color: #fff;
+  background: linear-gradient(100deg, rgba(124, 242, 192, .22), rgba(200, 169, 107, .14));
+  box-shadow: inset 0 0 0 1px rgba(124, 242, 192, .5);
+}
+.rsv-room-sub { display: block; margin-top: 4px; font-size: .78rem; color: var(--rsv-mute); padding-right: 22px; }
+.rsv-units .rsv-room:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.rsv-loc { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.rsv-loc .rsv-chips { margin-bottom: 0; }
+.rsv-loc .rsv-err { margin: 0; }

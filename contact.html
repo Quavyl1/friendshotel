@@ -398,7 +398,7 @@
           own device, exactly as before.
      ============================================================ -->
 
-<link rel="stylesheet" href="css/reserve.css?v=3.0">
+<link rel="stylesheet" href="css/reserve.css?v=3.1">
 
 <div class="rsv-overlay" id="fchbOverlay" role="dialog" aria-modal="true" aria-labelledby="rsvTitle" aria-hidden="true">
   <div class="rsv-modal">
@@ -410,6 +410,10 @@
       <div class="rsv-eyebrow"><span class="rsv-pulse" aria-hidden="true"></span>Reservations · Online</div>
       <h2 class="rsv-title" id="rsvTitle">Reserve your stay</h2>
       <div class="rsv-sub">Under a minute. We confirm within 2 hours.</div>
+      <div class="rsv-tabs" role="group" aria-label="Booking type">
+        <button type="button" class="rsv-tab" id="rsvTabHotel" aria-pressed="true">Hotel rooms</button>
+        <button type="button" class="rsv-tab" id="rsvTabAirbnb" aria-pressed="false">Airbnb booking</button>
+      </div>
     </header>
 
     <form id="fchbForm" class="rsv-form" novalidate>
@@ -440,7 +444,47 @@
               <span class="rsv-room-tick" aria-hidden="true">✓</span>
             </button>
           </div>
-          <div class="rsv-err" id="err-room">Pick a room to continue.</div>
+          <div class="rsv-rooms rsv-units" id="fchbUnits" role="radiogroup" aria-label="Airbnb unit" hidden>
+            <button type="button" class="rsv-room" role="radio" aria-checked="false" data-room="Studio Apartment">
+              <span class="rsv-room-name">Studio Apartment</span>
+              <span class="rsv-room-rate">Ksh 2,000 / day</span>
+              <span class="rsv-room-sub">Kitchenette · en-suite</span>
+              <span class="rsv-room-tick" aria-hidden="true">✓</span>
+            </button>
+            <button type="button" class="rsv-room" role="radio" aria-checked="false" data-room="One-Bedroom">
+              <span class="rsv-room-name">One-Bedroom</span>
+              <span class="rsv-room-rate">Ksh 3,000 / day</span>
+              <span class="rsv-room-sub">Private bedroom · full kitchen</span>
+              <span class="rsv-room-tick" aria-hidden="true">✓</span>
+            </button>
+            <button type="button" class="rsv-room" role="radio" aria-checked="false" data-room="Two-Bedroom">
+              <span class="rsv-room-name">Two-Bedroom</span>
+              <span class="rsv-room-rate">Ksh 4,000 / day</span>
+              <span class="rsv-room-sub">Family sitting area · dining</span>
+              <span class="rsv-room-tick" aria-hidden="true">✓</span>
+            </button>
+            <button type="button" class="rsv-room" role="radio" aria-checked="false" data-room="Three-Bedroom">
+              <span class="rsv-room-name">Three-Bedroom</span>
+              <span class="rsv-room-rate">Ksh 4,500 / day</span>
+              <span class="rsv-room-sub">Spacious lounge · balcony or garden</span>
+              <span class="rsv-room-tick" aria-hidden="true">✓</span>
+            </button>
+            <button type="button" class="rsv-room" role="radio" aria-checked="false" data-room="Five-Bedroom Villa">
+              <span class="rsv-room-name">Five-Bedroom Villa</span>
+              <span class="rsv-room-rate">Ksh 8,000 / day</span>
+              <span class="rsv-room-sub">Private compound · 10+ guests</span>
+              <span class="rsv-room-tick" aria-hidden="true">✓</span>
+            </button>
+          </div>
+          <div class="rsv-loc" id="fchbLocWrap" hidden>
+            <span class="rsv-lbl">Location</span>
+            <div class="rsv-chips" role="group" aria-label="Airbnb location">
+              <button type="button" class="rsv-chip" data-location="Siaya Town" aria-pressed="false">Siaya Town</button>
+              <button type="button" class="rsv-chip" data-location="Ng’iya Countryside" aria-pressed="false">Ng’iya Countryside</button>
+            </div>
+            <div class="rsv-err" id="err-location">Choose a location.</div>
+          </div>
+          <div class="rsv-err" id="err-room">Pick one to continue.</div>
         </section>
 
         <!-- 02 DATES -->
@@ -549,7 +593,7 @@
   </div>
 </div>
 
-<script src="js/reserve.js?v=3.0"></script>
+<script src="js/reserve.js?v=3.1"></script>
 
 
 
