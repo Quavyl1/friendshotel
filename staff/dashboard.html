@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700&family=Outfit:wght@300;400;500;600;700&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./css/tokens.css">
+<link rel="stylesheet" href="../css/tokens.css">
 <style>
 /* ============================================================
    STAFF DASHBOARD — standalone, not part of the public site nav
@@ -285,9 +285,62 @@ body {
   z-index: 999; opacity: 0; transition: all .3s cubic-bezier(.22,1,.36,1); white-space: nowrap; pointer-events: none;
 }
 #staffToast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── Stage 4: sign-in gate and reservations ── */
+.staff-gate { position: fixed; inset: 0; z-index: 500; display: none; place-items: center; padding: 1.25rem; background: #0D2818; }
+body.is-locked .staff-gate { display: grid; }
+body.is-locked .staff-topbar, body.is-locked .staff-wrap { display: none !important; }
+.gate-card { width: min(420px, 100%); display: grid; gap: 10px; }
+.gate-card label { font-size: .85rem; }
+.gate-card .staff-fin { width: 100%; }
+.gate-title { margin: 0 0 6px; font-size: 1.5rem; font-family: 'Cormorant Garamond', serif; }
+.gate-note { margin: 4px 0 0; font-size: .78rem; opacity: .7; }
+.gate-error { margin: 0; font-size: .85rem; color: #FF9C84; }
+.gate-error[hidden] { display: none; }
+.res-tools { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
+.res-filter-label { font-size: .85rem; opacity: .8; }
+.res-toast { min-height: 0; margin: 0 0 10px; font-size: .88rem; }
+.res-toast:empty { display: none; }
+.res-empty { opacity: .7; }
+.res-card { border: 1px solid rgba(247,244,238,.1); border-radius: 14px; padding: 16px; margin-bottom: 12px; background: rgba(247,244,238,.03); }
+.res-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; margin-bottom: 8px; }
+.res-ref { font-family: 'DM Mono', monospace; font-size: .85rem; letter-spacing: .04em; }
+.res-pill { font-size: .7rem; padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(247,244,238,.2); text-transform: uppercase; letter-spacing: .06em; }
+.res-pill[data-s="pending"] { color: #F5C56B; border-color: rgba(245,197,107,.5); }
+.res-pill[data-s="confirmed"] { color: #7CF2C0; border-color: rgba(124,242,192,.5); }
+.res-pill[data-s="checked_in"] { color: #9ED7FF; border-color: rgba(158,215,255,.5); }
+.res-pill[data-s="checked_out"], .res-pill[data-s="cancelled"], .res-pill[data-s="rejected"] { opacity: .6; }
+.res-body { display: grid; gap: 4px; font-size: .9rem; }
+.res-line { margin: 0; }
+.res-meta, .res-note { font-size: .82rem; opacity: .8; }
+.res-contact a { color: #7CF2C0; }
+.res-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 12px; }
+.res-h { margin: 0 0 4px; font-size: 1.25rem; font-family: 'Cormorant Garamond', serif; }
+.res-sub { margin: 0 0 14px; font-size: .85rem; opacity: .75; }
+.book-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.book-grid label { display: grid; gap: 6px; font-size: .85rem; }
+.book-grid .full { grid-column: 1 / -1; }
+.book-grid .staff-fin, .book-grid .staff-fta { width: 100%; }
+.res-result { margin: 12px 0; font-size: .9rem; color: #7CF2C0; }
+.res-result[hidden] { display: none; }
+@media (max-width: 640px) { .book-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
-<body>
+<body class="is-locked">
+
+<div id="staffGate" class="staff-gate">
+  <form id="gateForm" class="staff-card gate-card" novalidate>
+    <p class="staff-eyebrow">Staff only</p>
+    <h1 class="gate-title">Sign in to the staff dashboard</h1>
+    <label for="gateEmail">Email</label>
+    <input class="staff-fin" type="email" id="gateEmail" autocomplete="username" required>
+    <label for="gatePassword">Password</label>
+    <input class="staff-fin" type="password" id="gatePassword" autocomplete="current-password" required>
+    <p class="gate-error" id="gateError" role="alert" hidden></p>
+    <button type="submit" class="staff-btn staff-btn-primary" id="gateSubmit">Sign in</button>
+    <p class="gate-note">Accounts are created by the hotel manager. Your session ends when you close this tab.</p>
+  </form>
+</div>
 
 <div class="staff-topbar">
   <div>
@@ -296,6 +349,7 @@ body {
   </div>
   <div class="staff-topbar-right">
     <div class="staff-status"><span class="status-dot"></span> Connected</div>
+    <button type="button" class="staff-btn staff-btn-ghost" id="signOutBtn" hidden>Sign out</button>
     <a href="./index.html" style="font-size:.82rem;color:var(--text-muted);text-decoration:none">View site →</a>
   </div>
 </div>
@@ -305,19 +359,69 @@ body {
   <div class="staff-hero">
     <p class="staff-eyebrow">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-      Offers &amp; Promotions
+      Reservations &amp; Offers
     </p>
-    <h1 class="staff-title">Update offers without a developer.</h1>
-    <p class="staff-sub">Create a new offer, choose a category, and publish. It appears on the website right away. No code, no waiting for a Monday deploy.</p>
+    <h1 class="staff-title">Bookings, check-ins and offers in one place.</h1>
+    <p class="staff-sub">Confirm booking requests, record walk-ins and phone bookings, and publish offers. Offers appear on the website right away.</p>
   </div>
 
   <div class="staff-tabs">
-    <div class="staff-tab active" data-tab="create">Create New Offer</div>
+    <div class="staff-tab active" data-tab="reservations">Reservations</div>
+    <div class="staff-tab" data-tab="book">Record booking</div>
+    <div class="staff-tab" data-tab="create">Create New Offer</div>
     <div class="staff-tab" data-tab="manage">Manage Offers <span id="offerCountBadge" style="opacity:.6"></span></div>
   </div>
 
+  <!-- ═══════════════ RESERVATIONS ═══════════════ -->
+  <div class="staff-view active" data-view="reservations">
+    <div class="staff-card">
+      <div class="list-toolbar">
+        <p class="list-count" id="resCount">Loading reservations…</p>
+        <div class="res-tools">
+          <label class="res-filter-label" for="resFilter">Status</label>
+          <select class="staff-fin" id="resFilter">
+            <option value="">All</option>
+            <option value="pending" selected>Pending</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="checked_in">Checked in</option>
+            <option value="checked_out">Checked out</option>
+            <option value="cancelled">Cancelled</option>
+            <option value="rejected">Rejected</option>
+          </select>
+          <button class="staff-btn staff-btn-ghost" id="resRefresh" type="button">Refresh</button>
+        </div>
+      </div>
+      <p class="res-toast" id="resToast" role="status" aria-live="polite"></p>
+      <div id="resList"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ RECORD BOOKING ═══════════════ -->
+  <div class="staff-view" data-view="book">
+    <form class="staff-card" id="bookForm" novalidate>
+      <h2 class="res-h">Record a booking</h2>
+      <p class="res-sub">For WhatsApp, phone, walk-in, Airbnb and Booking.com bookings. Saved bookings are confirmed straight away.</p>
+      <div class="book-grid">
+        <label class="full">Room or unit type <select class="staff-fin" id="bkType" required></select></label>
+        <label>Specific unit <select class="staff-fin" id="bkUnit"></select></label>
+        <label>Source <select class="staff-fin" id="bkSource" required></select></label>
+        <label>Check-in <input class="staff-fin" type="date" id="bkCi" required></label>
+        <label>Check-out <input class="staff-fin" type="date" id="bkCo" required></label>
+        <label>Adults <input class="staff-fin" type="number" id="bkAdults" min="1" max="20" value="2" required></label>
+        <label>Children <input class="staff-fin" type="number" id="bkChildren" min="0" max="20" value="0"></label>
+        <label>Guest name <input class="staff-fin" type="text" id="bkName" autocomplete="off" required></label>
+        <label>Phone <input class="staff-fin" type="tel" id="bkPhone" inputmode="tel" autocomplete="off" required></label>
+        <label class="full">Email (optional) <input class="staff-fin" type="email" id="bkEmail" autocomplete="off" spellcheck="false"></label>
+        <label class="full">Notes (optional) <textarea class="staff-fta" id="bkNotes" rows="2"></textarea></label>
+      </div>
+      <p class="gate-error" id="bkError" role="alert" hidden></p>
+      <p class="res-result" id="bkResult" role="status" hidden></p>
+      <button type="submit" class="staff-btn staff-btn-primary" id="bkSubmit">Save booking</button>
+    </form>
+  </div>
+
   <!-- ═══════════════ CREATE TAB ═══════════════ -->
-  <div class="staff-view active" data-view="create">
+  <div class="staff-view" data-view="create">
     <div class="staff-split">
 
       <form id="offerForm" class="staff-card" novalidate>
@@ -847,5 +951,7 @@ body {
 
 })();
 </script>
+<script src="./js/staff-auth.js?v=2"></script>
+<script src="./js/staff-reservations.js?v=2"></script>
 </body>
 </html>
