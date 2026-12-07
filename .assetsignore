@@ -9,3 +9,5 @@ wrangler.json
 package.json
 README.md
 LICENSE
+# Backend source and checks are not website assets
+supabase/
