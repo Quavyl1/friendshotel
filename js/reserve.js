@@ -27,6 +27,21 @@
   var PHONE_PREFIX = '+254 ';
   var MAX_ADULTS = { hotel: 8, airbnb: 12 }; // villa sleeps 10+
   var MAX_CHILDREN = 6;
+  // Live catalogue and booking (Supabase Edge Functions, public, no JWT).
+  // The publishable key is safe in the browser. The service-role key must never appear here.
+  var FUNCTIONS_URL = 'https://vdhovlohmdjywqfsculx.supabase.co/functions/v1';
+  var PUBLIC_KEY = 'sb_publishable_9XC2AmM-dhZzXn85c2Ae0A_NUWHOGt_';
+  var ROOM_SLUG = {
+    'Standard Room': 'standard-room',
+    'Deluxe Room': 'deluxe-room',
+    'Executive Suite': 'executive-suite',
+    'Family Room': 'family-room',
+    'Studio Apartment': 'studio-apartment',
+    'One-Bedroom': 'one-bedroom-flat',
+    'Two-Bedroom': 'two-bedroom-flat',
+    'Three-Bedroom': 'three-bedroom-flat',
+    'Five-Bedroom Villa': 'five-bedroom-villa'
+  };
 
   // ── ELEMENTS ──────────────────────────────────────────────
   var $ = function (id) { return document.getElementById(id); };
@@ -147,6 +162,7 @@
     setErr('location', false);
     applyMode(mode);
     updateSummary();
+    scheduleAvail();
   }
 
   tabHotel.addEventListener('click', function () { setMode('hotel'); });
@@ -265,6 +281,7 @@
   function updateNights() {
     var n = nightsBetween(ciEl.value, coEl.value);
     nightsEl.textContent = n > 0 ? plural(n, 'night', 'nights') : '';
+    scheduleAvail();
   }
 
   function updateSummary() {
@@ -272,6 +289,8 @@
     var parts = [state.room || (state.mode === 'airbnb' ? 'Choose a unit' : 'Choose a room')];
     if (state.mode === 'airbnb' && state.location) parts.push(state.location);
     parts.push(n > 0 ? plural(n, 'night', 'nights') : 'Pick dates');
+    var row = availState.results && state.room && availState.results[ROOM_SLUG[state.room]];
+    if (row && row.bookable && n > 0) parts.push(fmtKsh(row.total_kes) + ' total');
     parts.push(plural(state.adults, 'adult', 'adults') +
       (state.children > 0 ? ', ' + plural(state.children, 'child', 'children') : ''));
     sumEl.textContent = parts.join(' \u00B7 ');
@@ -287,6 +306,8 @@
     updateSummary();
   }
   roomBtns.forEach(function (b) {
+    var r = rateEl(b);
+    if (r) b.dataset.base = r.textContent;
     b.addEventListener('click', function () { selectRoom(b.dataset.room); });
   });
 
@@ -365,6 +386,7 @@
       state[key] = Math.max(min, Math.min(max, state[key] + dir));
       $('fchb-' + key + '-val').textContent = state[key];
       updateSummary();
+      scheduleAvail();
     });
   });
 
@@ -382,7 +404,221 @@
     el.addEventListener('input', refresh);
   });
 
+  // ── LIVE AVAILABILITY ─────────────────────────────────────
+  // Room buttons show the live nightly price, or are disabled when the
+  // type is not free for the chosen dates and guests. The server re-checks
+  // on submit, so a stale button can never create a double booking.
+  var availState = { results: null, suggestions: [], fallback: false };
+  var availTimer = null;
+  var availSeq = 0;
+
+  var errBox = document.createElement('div');
+  errBox.className = 'rsv-form-error';
+  errBox.setAttribute('role', 'alert');
+  errBox.hidden = true;
+  submitBtn.parentNode.insertBefore(errBox, submitBtn);
+
+  var altBox = document.createElement('div');
+  altBox.className = 'rsv-alt';
+  altBox.hidden = true;
+  unitGrid.parentNode.insertBefore(altBox, unitGrid.nextSibling);
+
+  function fmtKsh(n) {
+    return 'Ksh ' + String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function apiHeaders() {
+    return { 'Content-Type': 'application/json', 'apikey': PUBLIC_KEY };
+  }
+  function rateEl(b) { return b.querySelector('.rsv-room-rate'); }
+
+  function clearError() {
+    errBox.hidden = true;
+    errBox.textContent = '';
+  }
+  // Shows a message. With details, also offers a WhatsApp fallback.
+  function showError(msg, details) {
+    errBox.textContent = msg;
+    if (details) {
+      var a = document.createElement('a');
+      a.href = waLink(details, null);
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = 'Send on WhatsApp';
+      errBox.appendChild(a);
+    }
+    errBox.hidden = false;
+  }
+
+  function collect() {
+    var fullName = nameEl.value.trim().replace(/\s+/g, ' ');
+    var parts = fullName.split(' ');
+    return {
+      isAir: state.mode === 'airbnb',
+      fullName: fullName,
+      firstName: parts[0] || '',
+      lastName: parts.slice(1).join(' '),
+      phone: phoneEl.value.trim(),
+      email: emailEl.value.trim(),
+      ci: ciEl.value,
+      co: coEl.value,
+      room: state.room,
+      location: state.location,
+      adults: state.adults,
+      children: state.children,
+      reqs: reqEl.value.trim()
+    };
+  }
+
+  function waLink(d, ref) {
+    var rule = new Array(22).join('\u2501') + '\n';
+    var guestLine = plural(d.adults, 'adult', 'adults') +
+      (d.children > 0 ? ', ' + plural(d.children, 'child', 'children') : '');
+    var text = '\uD83C\uDFE8 *NEW RESERVATION REQUEST*\n' + rule +
+      (ref ? '\uD83D\uDCCC *Reference:* ' + ref + '\n' : '') +
+      '\uD83D\uDC64 *Guest Name:* ' + (d.fullName || '-') + '\n' +
+      '\uD83D\uDCDE *Phone:* ' + (d.phone || '-') + '\n' +
+      '\u2709\uFE0F *Email:* ' + (d.email || '-') + '\n' +
+      '\uD83C\uDFF7\uFE0F *Type:* ' + (d.isAir ? 'Airbnb / apartment' : 'Hotel room') + '\n' +
+      (d.isAir ? '\uD83D\uDCCD *Location:* ' + (d.location || '-') + '\n' : '') +
+      '\uD83D\uDECF\uFE0F *' + (d.isAir ? 'Unit' : 'Room / Stay') + ':* ' + (d.room || '-') + '\n' +
+      (d.ci ? '\uD83D\uDCC5 *Check-in:* ' + fmtDate(d.ci) + '\n' : '') +
+      (d.co ? '\uD83D\uDCC5 *Check-out:* ' + fmtDate(d.co) + '\n' : '') +
+      '\uD83D\uDC65 *Guests:* ' + guestLine + '\n' +
+      '\uD83D\uDCDD *Special Requests:* ' + (d.reqs || 'None') + '\n' +
+      rule +
+      'Please confirm availability and booking details. Thank you!';
+    return 'https://wa.me/' + HOTEL_WHATSAPP + '?text=' + encodeURIComponent(text);
+  }
+
+  var ERROR_TEXT = {
+    past_date: 'That check-in date has passed. Please choose new dates.',
+    invalid_dates: 'Please check your check-in and check-out dates.',
+    invalid_guests: 'Please check the number of guests.',
+    name_required: 'Please enter your full name.',
+    phone_required: 'Please check your phone number.',
+    invalid_email: 'Please check your email address.',
+    room_required: 'Please choose a room or unit.',
+    invalid_request: 'We could not accept that request. Please check the details and try again.'
+  };
+
+  function scheduleAvail() {
+    clearTimeout(availTimer);
+    availTimer = setTimeout(loadAvailability, 250);
+  }
+
+  function restoreRooms() {
+    roomBtns.forEach(function (b) {
+      var r = rateEl(b);
+      if (r && b.dataset.base) r.textContent = b.dataset.base;
+      b.disabled = false;
+      b.classList.remove('is-unavailable');
+      b.removeAttribute('aria-disabled');
+    });
+  }
+
+  function renderAlternatives() {
+    altBox.textContent = '';
+    var list = availState.suggestions;
+    if (!list.length) { altBox.hidden = true; return; }
+    var title = document.createElement('p');
+    title.className = 'rsv-alt-title';
+    title.textContent = 'Free on nearby dates:';
+    altBox.appendChild(title);
+    list.forEach(function (s) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'rsv-alt-chip';
+      btn.textContent = fmtDate(s.check_in) + ' \u2192 ' + fmtDate(s.check_out);
+      btn.addEventListener('click', function () {
+        clearChips();
+        setDates(s.check_in, s.check_out);
+      });
+      altBox.appendChild(btn);
+    });
+    altBox.hidden = false;
+  }
+
+  function clearAvailability() {
+    availSeq++;
+    availState = { results: null, suggestions: [], fallback: false };
+    restoreRooms();
+    renderAlternatives();
+  }
+
+  function applyAvailability(res) {
+    var byslug = {};
+    (res.results || []).forEach(function (r) { byslug[r.slug] = r; });
+    availState = {
+      results: byslug,
+      suggestions: res.suggestions || [],
+      fallback: !!res.whatsapp_fallback
+    };
+    var cleared = false;
+    roomBtns.forEach(function (b) {
+      var row = byslug[ROOM_SLUG[b.dataset.room]];
+      var r = rateEl(b);
+      if (row && row.bookable) {
+        b.disabled = false;
+        b.classList.remove('is-unavailable');
+        b.removeAttribute('aria-disabled');
+        if (r) r.textContent = fmtKsh(row.avg_nightly_kes) + ' / night';
+      } else {
+        b.disabled = true;
+        b.classList.add('is-unavailable');
+        b.setAttribute('aria-disabled', 'true');
+        b.setAttribute('aria-checked', 'false');
+        if (r) r.textContent = (row && !row.fits_guests) ? 'Too small for these guests' : 'Not available for these dates';
+        if (state.room === b.dataset.room) { state.room = null; cleared = true; }
+      }
+    });
+    updateSummary();
+    renderAlternatives();
+
+    var anyBookable = (res.results || []).some(function (r) { return r.bookable; });
+    if (!anyBookable) {
+      if (availState.suggestions.length) {
+        showError('Nothing is free for these dates. Try one of the nearby dates below.');
+      } else {
+        showError('Nothing is free for these dates or guest numbers. Enquire on WhatsApp and we will help.', collect());
+      }
+    } else if (cleared) {
+      showError('That room is no longer free for these dates. Please choose another.');
+    } else {
+      clearError();
+    }
+  }
+
+  function loadAvailability() {
+    var ci = ciEl.value, co = coEl.value;
+    if (!ci || !co || nightsBetween(ci, co) < 1) { clearAvailability(); return; }
+    var seq = ++availSeq;
+    fetch(FUNCTIONS_URL + '/availability', {
+      method: 'POST',
+      headers: apiHeaders(),
+      body: JSON.stringify({
+        check_in: ci, check_out: co,
+        adults: state.adults, children: state.children,
+        stay_type: state.mode
+      })
+    })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (seq !== availSeq) return;
+        if (!res.ok) throw new Error((res.j && res.j.error) || 'availability_failed');
+        applyAvailability(res.j);
+      })
+      .catch(function (err) {
+        if (seq !== availSeq) return;
+        console.warn('Live availability check failed:', err);
+        availState = { results: null, suggestions: [], fallback: false };
+        restoreRooms();
+        renderAlternatives();
+        showError('We could not check live availability just now. You can still send a request, and we will confirm the dates.');
+      });
+  }
+
   // ── SUBMIT ────────────────────────────────────────────────
+  // Creates a PENDING reservation on the server (24-hour hold). Staff confirm it.
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     attempted = true;
@@ -391,85 +627,115 @@
       if (result.firstEl && result.firstEl.focus) result.firstEl.focus();
       return;
     }
+    clearError();
 
-    submitBtn.disabled = true;
-    submitLabel.textContent = 'Sending\u2026';
+    var d = collect();
+    var slug = ROOM_SLUG[d.room];
+    var known = availState.results && availState.results[slug];
+    if (known && !known.bookable) {
+      showError('That option is not free for these dates. Please choose another.');
+      loadAvailability();
+      return;
+    }
 
-    var isAir = state.mode === 'airbnb';
-    var fullName = nameEl.value.trim().replace(/\s+/g, ' ');
-    var parts = fullName.split(' ');
-    var fn = parts[0];
-    var ln = parts.slice(1).join(' ');
-    var phone = phoneEl.value.trim();
-    var email = emailEl.value.trim();
-    var ci = ciEl.value;
-    var co = coEl.value;
-    var reqs = reqEl.value.trim() || 'None';
-    var ref = 'FCH-' + Date.now().toString(36).toUpperCase();
-
-    var payload = {
-      reference: ref,
-      firstName: fn,
-      lastName: ln,
-      fullName: fullName,
-      email: email,
-      phone: phone,
-      stayType: isAir ? 'airbnb' : 'hotel',
-      propertyLocation: isAir ? state.location : '',
-      roomType: state.room,
-      checkIn: ci,
-      checkOut: co,
-      adults: state.adults,
-      children: state.children,
-      specialRequests: reqs,
-      submittedAt: new Date().toISOString(),
-      source: 'website-booking-form'
-    };
-
-    // Spam protection (js/guard.js). A flagged or repeated submission
-    // skips the database but still shows the success screen, so a real
-    // guest who is flagged by mistake keeps the WhatsApp button.
+    // Spam protection (js/guard.js). A flagged submission is not sent to the database.
     var flagged = window.FCHGuard && (
       FCHGuard.isBot(form, { minMs: 5000, since: FCHGuard.modalOpenedAt() }) ||
       FCHGuard.cooldown('fch_booking_last', 20000)
     );
-
-    // Fire-and-forget to the Make webhook. A slow or failed call
-    // never traps the guest on a spinner.
-    if (!flagged) {
-      fetch(WEBHOOK_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      }).catch(function (err) {
-        console.warn('Booking webhook failed (WhatsApp handoff still proceeds):', err);
-      });
+    if (flagged) {
+      showError('We already have a request from this device a moment ago. Please wait a few seconds, or send it on WhatsApp.', d);
+      return;
     }
 
-    var guestLine = plural(state.adults, 'adult', 'adults') +
-      (state.children > 0 ? ', ' + plural(state.children, 'child', 'children') : '');
-    var rule = '\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n';
-    var waText = '\uD83C\uDFE8 *NEW RESERVATION REQUEST*\n' + rule +
-      '\uD83D\uDCCC *Reference:* ' + ref + '\n' +
-      '\uD83D\uDC64 *Guest Name:* ' + fullName + '\n' +
-      '\uD83D\uDCDE *Phone:* ' + phone + '\n' +
-      '\u2709\uFE0F *Email:* ' + (email || '-') + '\n' +
-      '\uD83C\uDFF7\uFE0F *Type:* ' + (isAir ? 'Airbnb / apartment' : 'Hotel room') + '\n' +
-      (isAir ? '\uD83D\uDCCD *Location:* ' + state.location + '\n' : '') +
-      '\uD83D\uDECF\uFE0F *' + (isAir ? 'Unit' : 'Room / Stay') + ':* ' + state.room + '\n' +
-      '\uD83D\uDCC5 *Check-in:* ' + fmtDate(ci) + '\n' +
-      '\uD83D\uDCC5 *Check-out:* ' + fmtDate(co) + '\n' +
-      '\uD83D\uDC65 *Guests:* ' + guestLine + '\n' +
-      '\uD83D\uDCDD *Special Requests:* ' + reqs + '\n' +
-      rule +
-      'Please confirm availability and booking details. Thank you!';
-    var waUrl = 'https://wa.me/' + HOTEL_WHATSAPP + '?text=' + encodeURIComponent(waText);
+    submitBtn.disabled = true;
+    submitLabel.textContent = 'Sending\u2026';
 
+    var payload = {
+      room_type: slug,
+      check_in: d.ci,
+      check_out: d.co,
+      adults: d.adults,
+      children: d.children,
+      first_name: d.firstName,
+      last_name: d.lastName,
+      email: d.email,
+      phone: d.phone,
+      special_requests: d.reqs,
+      stay_type: d.isAir ? 'airbnb' : 'hotel',
+      property_location: d.isAir ? d.location : ''
+    };
+
+    function reset() {
+      submitBtn.disabled = false;
+      submitLabel.textContent = 'Send request';
+    }
+
+    fetch(FUNCTIONS_URL + '/booking-request', {
+      method: 'POST',
+      headers: apiHeaders(),
+      body: JSON.stringify(payload)
+    })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
+      .then(function (res) {
+        if (!res.ok) {
+          reset();
+          if (res.status === 409) {
+            showError('Sorry, that option was just booked for these dates. Please choose another.');
+            loadAvailability();
+          } else {
+            showError((ERROR_TEXT[res.j && res.j.error]) || 'We could not send your request just now. Please try again, or send it on WhatsApp.', d);
+          }
+          return;
+        }
+        onBooked(res.j, d, payload);
+      })
+      .catch(function (err) {
+        console.warn('Booking request failed:', err);
+        reset();
+        showError('We could not reach our booking system. Please try again, or send your request on WhatsApp.', d);
+      });
+  });
+
+  function onBooked(j, d, payload) {
+    var ref = j.reference;
+
+    // Make webhook (fire-and-forget), now carrying the real reference.
+    fetch(WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        reference: ref,
+        firstName: d.firstName,
+        lastName: d.lastName,
+        fullName: d.fullName,
+        email: d.email,
+        phone: d.phone,
+        stayType: payload.stay_type,
+        propertyLocation: d.isAir ? d.location : '',
+        roomType: d.room,
+        checkIn: d.ci,
+        checkOut: d.co,
+        adults: d.adults,
+        children: d.children,
+        specialRequests: d.reqs || 'None',
+        totalKes: j.total_kes,
+        holdExpiresAt: j.hold_expires_at,
+        status: 'pending',
+        submittedAt: new Date().toISOString(),
+        source: 'website-booking-form'
+      })
+    }).catch(function (err) {
+      console.warn('Booking webhook failed (the booking is saved):', err);
+    });
+
+    var waUrl = waLink(d, ref);
     $('fchbWaBtn').href = waUrl;
     $('fchbRef').innerHTML = 'Booking reference <strong></strong>';
     $('fchbRef').querySelector('strong').textContent = ref;
+    $('fchbRef').appendChild(document.createTextNode(' \u00B7 held for 24 hours while we confirm'));
 
-    track('booking_enquiry_submit', { room: state.room, reference: ref, stayType: payload.stayType });
+    track('booking_enquiry_submit', { room: d.room, reference: ref, stayType: payload.stay_type });
 
     // Opens the WhatsApp message straight away. Popup blockers may stop it,
     // and the success screen's WhatsApp button covers that case.
@@ -483,7 +749,7 @@
       submitBtn.disabled = false;
       submitLabel.textContent = 'Send request';
     }, 450);
-  });
+  }
 
   $('fchbDone').addEventListener('click', function () {
     close();
@@ -512,6 +778,7 @@
     ciEl.min = toIso(todayLocal());
     coEl.min = toIso(addDays(todayLocal(), 1));
     modal.classList.remove('is-done');
+    clearError();
     updateNights();
     updateSummary();
   }

@@ -314,3 +314,29 @@
 
 /* Opened from an Airbnb button: Airbnb units only, no hotel switch */
 .rsv-airbnb-only .rsv-tabs { display: none; }
+
+/* Live availability (v3.3) */
+.rsv-room:disabled { cursor: not-allowed; }
+.rsv-room.is-unavailable,
+.rsv-room.is-unavailable:hover {
+  opacity: .5; transform: none; background: rgba(255, 255, 255, .015);
+  border-style: dashed; border-color: var(--rsv-line);
+}
+.rsv-room.is-unavailable .rsv-room-rate { color: var(--rsv-mute); }
+.rsv-form-error {
+  margin: 0 0 12px; padding: 10px 12px; border-radius: 10px;
+  font-size: .84rem; line-height: 1.45; color: #FFD2C4;
+  background: rgba(255, 156, 132, .08); border: 1px solid rgba(255, 156, 132, .3);
+}
+.rsv-form-error[hidden] { display: none; }
+.rsv-form-error a { margin-left: 8px; color: var(--rsv-mint); font-weight: 600; white-space: nowrap; }
+.rsv-alt { margin: 0 0 14px; }
+.rsv-alt[hidden] { display: none; }
+.rsv-alt-title { margin: 0 0 8px; font-size: .8rem; color: var(--rsv-mute); }
+.rsv-alt-chip {
+  font: inherit; font-size: .8rem; color: #fff; cursor: pointer;
+  margin: 0 6px 6px 0; padding: 7px 12px; border-radius: 999px;
+  background: rgba(124, 242, 192, .08); border: 1px solid rgba(124, 242, 192, .35);
+}
+.rsv-alt-chip:hover { background: rgba(124, 242, 192, .16); }
+.rsv-alt-chip:focus-visible { outline: 2px solid var(--rsv-mint); outline-offset: 2px; }
