@@ -20,9 +20,9 @@
   'use strict';
 
   // ── CONFIG ────────────────────────────────────────────────
-  // Live Make webhook. Writes each submission into the
-  // "Friends Countryside. Bookings" data store (ID 189939).
-  var WEBHOOK_URL = 'https://hook.eu1.make.com/s3h4fbafk3rqdglmsaelreq99ny9mu7c';
+  // Make webhook is disabled: bookings are stored in Supabase, which is the
+  // source of truth. Set a URL here only if a Make copy is wanted again.
+  var WEBHOOK_URL = null;
   var HOTEL_WHATSAPP = '254708036877';
   var PHONE_PREFIX = '+254 ';
   var MAX_ADULTS = { hotel: 8, airbnb: 12 }; // villa sleeps 10+
@@ -700,8 +700,8 @@
   function onBooked(j, d, payload) {
     var ref = j.reference;
 
-    // Make webhook (fire-and-forget), now carrying the real reference.
-    fetch(WEBHOOK_URL, {
+    // Optional Make copy (fire-and-forget). Off while WEBHOOK_URL is null.
+    if (WEBHOOK_URL) fetch(WEBHOOK_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
