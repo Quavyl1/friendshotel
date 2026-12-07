@@ -311,3 +311,6 @@
 .rsv-loc { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
 .rsv-loc .rsv-chips { margin-bottom: 0; }
 .rsv-loc .rsv-err { margin: 0; }
+
+/* Opened from an Airbnb button: Airbnb units only, no hotel switch */
+.rsv-airbnb-only .rsv-tabs { display: none; }

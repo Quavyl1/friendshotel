@@ -10,8 +10,8 @@
 
    Public API (unchanged, used across pages):
      FCHBooking.open(roomOrUnitName?)   FCHBooking.close()
-   Passing an Airbnb unit name (e.g. 'Two-Bedroom') opens the
-   dialog already in Airbnb mode.
+   Passing an Airbnb unit (e.g. 'Two-Bedroom' or '2-Bedroom Airbnb')
+   opens the dialog locked to Airbnb units only.
 
    Spam protection lives in js/guard.js. Its honeypot is added to
    #fchbForm and its time trap reads the open time from the overlay.
@@ -27,7 +27,6 @@
   var PHONE_PREFIX = '+254 ';
   var MAX_ADULTS = { hotel: 8, airbnb: 12 }; // villa sleeps 10+
   var MAX_CHILDREN = 6;
-  var AIRBNB_UNITS = ['Studio Apartment', 'One-Bedroom', 'Two-Bedroom', 'Three-Bedroom', 'Five-Bedroom Villa'];
 
   // ── ELEMENTS ──────────────────────────────────────────────
   var $ = function (id) { return document.getElementById(id); };
@@ -58,6 +57,29 @@
 
   var state = { mode: 'hotel', room: null, location: null, adults: 2, children: 0 };
   var attempted = false;
+  var locked = false; // true when opened from an Airbnb button: Airbnb units only
+
+  // Accepts canonical unit names and the labels used on the rooms page
+  // ('2-Bedroom Airbnb', '1-Bedroom', 'Studio', ...).
+  var UNIT_ALIASES = {
+    'studio': 'Studio Apartment',
+    'studio apartment': 'Studio Apartment',
+    '1-bedroom': 'One-Bedroom',
+    'one-bedroom': 'One-Bedroom',
+    '2-bedroom': 'Two-Bedroom',
+    'two-bedroom': 'Two-Bedroom',
+    '3-bedroom': 'Three-Bedroom',
+    'three-bedroom': 'Three-Bedroom',
+    '5-bedroom villa': 'Five-Bedroom Villa',
+    'five-bedroom villa': 'Five-Bedroom Villa'
+  };
+  var HOTEL_ROOMS = ['Standard Room', 'Deluxe Room', 'Executive Suite', 'Family Room'];
+  function resolveUnit(name) {
+    if (!name) return null;
+    var key = String(name).replace(/\s+airbnb$/i, '').trim().toLowerCase();
+    return UNIT_ALIASES[key] || null;
+  }
+  function resolveHotel(name) { return HOTEL_ROOMS.indexOf(name) !== -1 ? name : null; }
 
   // ── DATE HELPERS ──────────────────────────────────────────
   // Local-time helpers. toISOString() works in UTC and would show
@@ -139,10 +161,23 @@
     var t = todayLocal();
     ciEl.min = toIso(t);
     coEl.min = toIso(addDays(t, 1));
-    if (preselect) {
-      setMode(AIRBNB_UNITS.indexOf(preselect) !== -1 ? 'airbnb' : 'hotel');
-      selectRoom(preselect);
+    var unit = resolveUnit(preselect);
+    var hotel = resolveHotel(preselect);
+    if (unit) {
+      locked = true;
+      setMode('airbnb');
+      selectRoom(unit);
+    } else if (hotel) {
+      locked = false;
+      setMode('hotel');
+      selectRoom(hotel);
+    } else if (locked) {
+      // Plain "Reserve" after an Airbnb-only booking: go back to the full dialog.
+      locked = false;
+      setMode('hotel');
     }
+    modal.classList.toggle('rsv-airbnb-only', locked);
+    $('rsvTitle').textContent = locked ? 'Book an Airbnb' : 'Reserve your stay';
     track('booking_form_start', { room: preselect || 'none', stayType: state.mode });
     updateSummary();
     updateNights();

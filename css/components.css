@@ -1518,3 +1518,7 @@ body {
 @media (max-width: 768px) {
   .insights-grid { grid-template-columns: 1fr; }
 }
+
+/* ── ANCHOR OFFSET: keep section headings clear of the fixed nav (57px) ── */
+html { scroll-padding-top: 84px; }
+[id] { scroll-margin-top: 84px; }
