@@ -307,6 +307,7 @@ body.is-locked .staff-topbar, body.is-locked .staff-wrap { display: none !import
 .res-ref { font-family: 'DM Mono', monospace; font-size: .85rem; letter-spacing: .04em; }
 .res-pill { font-size: .7rem; padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(247,244,238,.2); text-transform: uppercase; letter-spacing: .06em; }
 .res-pill[data-s="pending"] { color: #F5C56B; border-color: rgba(245,197,107,.5); }
+.res-pill[data-s="expired"] { color: #f87171; border-color: rgba(248,113,113,.5); }
 .res-pill[data-s="confirmed"] { color: #7CF2C0; border-color: rgba(124,242,192,.5); }
 .res-pill[data-s="checked_in"] { color: #9ED7FF; border-color: rgba(158,215,255,.5); }
 .res-pill[data-s="checked_out"], .res-pill[data-s="cancelled"], .res-pill[data-s="rejected"] { opacity: .6; }
@@ -765,19 +766,61 @@ body.is-locked .staff-topbar, body.is-locked .staff-wrap { display: none !import
     }
     var reader = new FileReader();
     reader.onload = function (e) {
-      uploadedImageData = e.target.result;
-      uploadPreviewImg.src = uploadedImageData;
-      uploadPrompt.style.display = 'none';
-      uploadPreview.classList.add('show');
-      document.getElementById('f-image-url').value = file.name;
+      var img = new Image();
+      img.onload = function () {
+        var dataUrl = shrinkImage(img);
+        if (!dataUrl) {
+          fileInput.value = '';
+          showToast('This photo is too large even after resizing. Try a different one');
+          return;
+        }
+        uploadedImageData = dataUrl;
+        uploadPreviewImg.src = uploadedImageData;
+        uploadPrompt.style.display = 'none';
+        uploadPreview.classList.add('show');
+        document.getElementById('f-image-url').value = file.name;
 
-      var miniImg = document.getElementById('miniImg');
-      var miniPlaceholder = document.getElementById('miniImgPlaceholder');
-      miniImg.src = uploadedImageData;
-      miniImg.style.display = 'block';
-      miniPlaceholder.style.display = 'none';
+        var miniImg = document.getElementById('miniImg');
+        var miniPlaceholder = document.getElementById('miniImgPlaceholder');
+        miniImg.src = uploadedImageData;
+        miniImg.style.display = 'block';
+        miniPlaceholder.style.display = 'none';
+      };
+      img.onerror = function () {
+        fileInput.value = '';
+        showToast('Could not read that image. Try a JPG or PNG');
+      };
+      img.src = e.target.result;
     };
     reader.readAsDataURL(file);
+  }
+
+  // Phone photos are often 3-8 MB. Resize and re-encode as JPEG so the upload
+  // fits the server's 2 MB limit. Returns a data URL, or null if it cannot fit.
+  function shrinkImage(img) {
+    var MAX_BYTES = 2 * 1024 * 1024;
+    var longSides = [1600, 1200, 900];
+    var qualities = [0.85, 0.75, 0.6];
+    var longest = Math.max(img.naturalWidth, img.naturalHeight);
+    if (!longest) return null;
+    for (var si = 0; si < longSides.length; si++) {
+      var scale = Math.min(1, longSides[si] / longest);
+      var w = Math.max(1, Math.round(img.naturalWidth * scale));
+      var h = Math.max(1, Math.round(img.naturalHeight * scale));
+      var canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      var ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff'; // flatten transparent PNGs for JPEG
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, w, h);
+      for (var qi = 0; qi < qualities.length; qi++) {
+        var url = canvas.toDataURL('image/jpeg', qualities[qi]);
+        var bytes = Math.floor((url.length - url.indexOf(',') - 1) * 3 / 4);
+        if (bytes <= MAX_BYTES) return url;
+      }
+    }
+    return null;
   }
 
   document.getElementById('uploadRemove').addEventListener('click', function (e) {
@@ -819,6 +862,7 @@ body.is-locked .staff-topbar, body.is-locked .staff-wrap { display: none !import
     document.getElementById('offerForm').reset();
     document.getElementById('cat-chef').checked = true;
     uploadedImageData = null;
+    fileInput.value = '';
     uploadPrompt.style.display = '';
     uploadPreview.classList.remove('show');
     document.getElementById('miniImg').style.display = 'none';
@@ -962,6 +1006,6 @@ body.is-locked .staff-topbar, body.is-locked .staff-wrap { display: none !import
 })();
 </script>
 <script src="./js/staff-auth.js?v=4"></script>
-<script src="./js/staff-reservations.js?v=4"></script>
+<script src="./js/staff-reservations.js?v=5"></script>
 </body>
 </html>

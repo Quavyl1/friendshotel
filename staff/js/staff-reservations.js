@@ -119,8 +119,9 @@
 
     var head = el('div', 'res-head');
     head.appendChild(el('span', 'res-ref', r.reference));
-    var pill = el('span', 'res-pill', STATUS_LABEL[r.status] || r.status);
-    pill.dataset.s = r.status;
+    var holdLapsed = r.status === 'pending' && !!r.hold_expires_at && Date.parse(r.hold_expires_at) <= Date.now();
+    var pill = el('span', 'res-pill', holdLapsed ? 'Expired' : (STATUS_LABEL[r.status] || r.status));
+    pill.dataset.s = holdLapsed ? 'expired' : r.status;
     head.appendChild(pill);
     c.appendChild(head);
 
@@ -150,7 +151,7 @@
     if (r.internal_notes) body.appendChild(el('p', 'res-line res-note', 'Notes: ' + r.internal_notes));
     c.appendChild(body);
 
-    var acts = ACTIONS[r.status] || [];
+    var acts = holdLapsed ? [] : (ACTIONS[r.status] || []);
     if (acts.length) {
       var row = el('div', 'res-actions');
       acts.forEach(function (a) {
