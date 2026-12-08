@@ -168,7 +168,7 @@
     <div class="gal-ctrl">
       <button class="swipe-btn" type="button" data-gal-prev="gal-1" aria-label="Previous photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
       <div class="swipe-dots" data-gal-dots="gal-1" aria-hidden="true"></div>
-      <span class="gal-count" data-gal-count="gal-1">1 / 3</span>
+      <span class="gal-count" data-gal-count="gal-1">1 / 4</span>
       <button class="swipe-btn" type="button" data-gal-next="gal-1" aria-label="Next photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
     </div>
   </div>
@@ -546,10 +546,6 @@
   </div>
 </footer>
 
-<!-- ============================================================
-     FRIENDS COUNTRYSIDE HOTEL — BOOKING MODAL
-     ============================================================
-     Drop this block in just before 
 <script>
 (function(){
   document.querySelectorAll('.gal-swipe').forEach(function(track){
@@ -557,21 +553,36 @@
     var prev = document.querySelector('[data-gal-prev="'+id+'"]'), next = document.querySelector('[data-gal-next="'+id+'"]');
     var dots = document.querySelector('[data-gal-dots="'+id+'"]'), count = document.querySelector('[data-gal-count="'+id+'"]');
     if (dots) dots.innerHTML = Array.prototype.map.call(slides, function(){ return '<span class="swipe-dot"></span>'; }).join('');
-    function idx(){ return Math.min(n - 1, Math.max(0, Math.round(track.scrollLeft / track.clientWidth))); }
+    // distance between the starts of two neighbouring slides (slide width + the track gap)
+    function step(){ return n > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth; }
+    function idx(){ return Math.min(n - 1, Math.max(0, Math.round(track.scrollLeft / step()))); }
     function update(){
       var i = idx();
-      if (prev) prev.disabled = i === 0; if (next) next.disabled = i === n - 1;
+      if (prev) prev.disabled = i === 0;
+      if (next) next.disabled = i === n - 1;
       if (dots) Array.prototype.forEach.call(dots.children, function(d, k){ d.classList.toggle('on', k === i); });
       if (count) count.textContent = (i + 1) + ' / ' + n;
     }
-    function go(i){ track.scrollTo({ left: Math.min(n - 1, Math.max(0, i)) * track.clientWidth, behavior: 'smooth' }); }
+    function go(i){ track.scrollTo({ left: Math.min(n - 1, Math.max(0, i)) * step(), behavior: 'smooth' }); }
     if (prev) prev.addEventListener('click', function(){ go(idx() - 1); });
     if (next) next.addEventListener('click', function(){ go(idx() + 1); });
     if (dots) Array.prototype.forEach.call(dots.children, function(d, k){ d.addEventListener('click', function(){ go(k); }); });
-    track.addEventListener('scroll', update, { passive: true }); window.addEventListener('resize', update); update();
+    // keyboard: the track is focusable, so left and right arrows step through photos
+    track.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx() - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(idx() + 1); }
+    });
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
   });
 })();
 </script>
+
+<!-- ============================================================
+     FRIENDS COUNTRYSIDE HOTEL — BOOKING MODAL
+     ============================================================
+     Drop this block in just before 
 </body> on every page.
      Requires: css/tokens.css and css/components.css already
      loaded (for --accent, --ff-serif, .btn, .fin, etc.)
