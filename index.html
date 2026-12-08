@@ -175,6 +175,36 @@
 .rev-av{width:32px;height:32px;border-radius:50%;background:#0E4D34;color:#F6F0E3;display:flex;align-items:center;justify-content:center;font-family:var(--ff-serif);font-weight:700;flex-shrink:0}
 .rev-name{font-size:var(--step--1);font-weight:600;color:#0E4D34}
 .rev-src{font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:#5A5E57}
+/* ── Reviews showcase ───────────────────────────────────────── */
+.rv-showcase{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.5rem;align-items:stretch}
+.rv-feature{position:relative;overflow:hidden;margin:0;padding:clamp(1.75rem,3.5vw,2.75rem);border-radius:var(--r-l);background:radial-gradient(ellipse 80% 70% at 100% 0%,rgba(200,169,107,.22) 0%,transparent 60%),linear-gradient(160deg,#0E4D34 0%,#0A3A27 100%);color:#F6F0E3;box-shadow:0 22px 50px rgba(14,77,52,.28);display:flex;flex-direction:column}
+.rv-feature::before{content:"\201C";position:absolute;right:1.25rem;top:-.6rem;font-family:var(--ff-serif);font-size:9rem;line-height:1;color:rgba(200,169,107,.14);pointer-events:none}
+.rv-feature-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.rv-google{font-family:var(--ff-serif);font-weight:700;font-size:1.35rem;letter-spacing:.01em;display:inline-flex;gap:0}
+.rv-google .g1{color:#4285F4}.rv-google .g2{color:#EA4335}.rv-google .g3{color:#FBBC05}.rv-google .g4{color:#34A853}.rv-google .g5{color:#EA4335}
+.rv-badge{font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:#DFC797;border:1px solid rgba(223,199,151,.45);border-radius:999px;padding:.32rem .75rem}
+.rv-feature-stars{color:#C8A96B;font-size:1.25rem;letter-spacing:.2em;text-shadow:0 0 18px rgba(200,169,107,.45);margin-bottom:1rem}
+.rv-feature-quote{margin:0 0 1.5rem;flex:1}
+.rv-feature-quote p{font-family:var(--ff-serif);font-style:italic;font-size:clamp(1.2rem,2.1vw,1.55rem);line-height:1.5;color:#F6F0E3;margin:0}
+.rv-feature-author{display:flex;align-items:center;gap:.8rem;margin:0 0 1.25rem}
+.rv-feature-author strong{display:block;font-size:.95rem;font-weight:600;color:#F6F0E3}
+.rv-feature-author small{display:block;font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:#DFC797;margin-top:.15rem}
+.rv-avatar{width:44px;height:44px;border-radius:50%;background:#F6F0E3;color:#0E4D34;display:inline-flex;align-items:center;justify-content:center;font-family:var(--ff-serif);font-weight:700;font-size:1.1rem;flex-shrink:0}
+.rv-avatar.sm{width:34px;height:34px;font-size:.95rem;background:#0E4D34;color:#F6F0E3}
+.rv-feature-link{align-self:flex-start;font-size:.9rem;font-weight:600;color:#F6F0E3;text-decoration:none;border-bottom:1px solid rgba(223,199,151,.6);padding-bottom:.15rem;transition:color .2s,border-color .2s}
+.rv-feature-link:hover{color:#DFC797;border-color:#DFC797}
+.rv-stack{display:flex;flex-direction:column;gap:1rem}
+.rv-mini{position:relative;overflow:hidden;background:#FFFFFF;border:1px solid rgba(14,77,52,.12);border-radius:var(--r-m);padding:1.25rem 1.4rem;box-shadow:0 4px 18px rgba(37,40,36,.05);transition:transform .25s ease,box-shadow .25s ease;flex:1}
+.rv-mini:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(37,40,36,.1)}
+.rv-mark{position:absolute;right:1rem;top:.1rem;font-family:var(--ff-serif);font-size:4.5rem;line-height:1;color:rgba(200,169,107,.22);pointer-events:none}
+.rv-mini-stars{color:#C8A96B;letter-spacing:.14em;font-size:.82rem;margin-bottom:.55rem}
+.rv-mini-quote{margin:0 0 .9rem}
+.rv-mini-quote p{font-family:var(--ff-serif);font-style:italic;font-size:1.08rem;line-height:1.55;color:#252824;margin:0}
+.rv-mini-foot{display:flex;align-items:center;gap:.6rem}
+.rv-mini-foot strong{display:block;font-size:.85rem;font-weight:600;color:#0E4D34}
+.rv-mini-foot small{display:block;font-family:var(--ff-mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:#5A5E57;margin-top:.1rem}
+@media(max-width:900px){.rv-showcase{grid-template-columns:1fr}.rv-feature::before{font-size:6.5rem}}
+@media (prefers-reduced-motion: reduce){.rv-mini,.rv-feature-link{transition:none}.rv-mini:hover{transform:none}}
 
 /* ── RESPONSIVE ───────────────────────────────────────────── */
 @media(max-width:1100px){.rooms-grid{grid-template-columns:repeat(2,1fr)}}
@@ -405,11 +435,13 @@
       </div>
       <div class="rating-badge" aria-label="Rated 5.0 out of 5 on Airbnb"><span class="rating-num">5.0</span><span><span class="rating-stars" aria-hidden="true">★★★★★</span><span class="rating-src">Airbnb · Verified stays</span></span></div>
     </div>
-    <div class="rev-grid">
-      <article class="rev-card rv d1"><p class="rev-stars" aria-label="5 stars">★★★★★</p><p class="rev-text">"The check-in experience was exceptional. Smooth, warm, and exactly as described. The location is unlike anywhere else we've stayed in Siaya."</p><div class="rev-author"><div class="rev-av" aria-hidden="true">A</div><div><p class="rev-name">Airbnb Verified Guest</p><p class="rev-src">Stayed November 2026 · Ng'iya</p></div></div></article>
-      <article class="rev-card rv d2"><p class="rev-stars" aria-label="5 stars">★★★★★</p><p class="rev-text">"100% accurate to the listing. The garden is beautiful. We spent more time outside than inside. The host was helpful and responsive throughout."</p><div class="rev-author"><div class="rev-av" aria-hidden="true">B</div><div><p class="rev-name">Airbnb Verified Guest</p><p class="rev-src">Stayed October 2026 · Weekend Trip</p></div></div></article>
-      <article class="rev-card rv d3"><p class="rev-stars" aria-label="5 stars">★★★★★</p><p class="rev-text">"Best value stay in the region. Clean rooms, good Wi-Fi, free parking, and a genuinely welcoming atmosphere. Already planning our return."</p><div class="rev-author"><div class="rev-av" aria-hidden="true">C</div><div><p class="rev-name">Airbnb Verified Guest</p><p class="rev-src">Stayed September 2026 · Family Stay</p></div></div></article>
-      <article class="rev-card rv d4"><p class="rev-text">"A hidden gem in Ng’iya! Friends Countryside Hotel offers such a peaceful, welcoming atmosphere — perfect for relaxing and unwinding. The rooms are clean and comfortable, the surroundings are calm and beautiful, and the staff are incredibly friendly and attentive. The food is delicious and well-prepared, and the overall service makes you feel right at home. If you’re looking for a quiet getaway or a comfortable stay around Ng’iya, this place is definitely worth visiting."</p><div class="rev-author"><div class="rev-av" aria-hidden="true">B</div><div><p class="rev-name">Brenda Angelo</p><p class="rev-src">Google review · early 2026</p></div></div></article>
+    <div class="rv-showcase">
+      <figure class="rv-feature rv"><div class="rv-feature-top"><span class="rv-google" aria-hidden="true"><span class="g1">G</span><span class="g2">o</span><span class="g3">o</span><span class="g1">g</span><span class="g4">l</span><span class="g5">e</span></span><span class="rv-badge">Google review</span></div><div class="rv-feature-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote class="rv-feature-quote"><p>“A hidden gem in Ng’iya! Friends Countryside Hotel offers such a peaceful, welcoming atmosphere — perfect for relaxing and unwinding. The rooms are clean and comfortable, the surroundings are calm and beautiful, and the staff are incredibly friendly and attentive. The food is delicious and well-prepared, and the overall service makes you feel right at home. If you’re looking for a quiet getaway or a comfortable stay around Ng’iya, this place is definitely worth visiting and a plus for people who…”</p></blockquote><figcaption class="rv-feature-author"><span class="rv-avatar" aria-hidden="true">B</span><span><strong>Brenda Angelo</strong><small>Google reviewer · Early 2026</small></span></figcaption><a class="rv-feature-link" href="https://www.google.com/maps/search/?api=1&amp;query=0.04624%2C34.38069" target="_blank" rel="noopener">Read all reviews on Google Maps <span aria-hidden="true">→</span></a></figure>
+      <div class="rv-stack">
+      <article class="rv-mini rv d1"><span class="rv-mark" aria-hidden="true">”</span><div class="rv-mini-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote class="rv-mini-quote"><p>"The check-in experience was exceptional. Smooth, warm, and exactly as described. The location is unlike anywhere else we've stayed in Siaya."</p></blockquote><div class="rv-mini-foot"><span class="rv-avatar sm" aria-hidden="true">A</span><span><strong>Airbnb verified guest</strong><small>Stayed November 2026 · Ng'iya</small></span></div></article>
+      <article class="rv-mini rv d2"><span class="rv-mark" aria-hidden="true">”</span><div class="rv-mini-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote class="rv-mini-quote"><p>"100% accurate to the listing. The garden is beautiful. We spent more time outside than inside. The host was helpful and responsive throughout."</p></blockquote><div class="rv-mini-foot"><span class="rv-avatar sm" aria-hidden="true">A</span><span><strong>Airbnb verified guest</strong><small>Stayed October 2026 · Weekend Trip</small></span></div></article>
+      <article class="rv-mini rv d3"><span class="rv-mark" aria-hidden="true">”</span><div class="rv-mini-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote class="rv-mini-quote"><p>"Best value stay in the region. Clean rooms, good Wi-Fi, free parking, and a genuinely welcoming atmosphere. Already planning our return."</p></blockquote><div class="rv-mini-foot"><span class="rv-avatar sm" aria-hidden="true">A</span><span><strong>Airbnb verified guest</strong><small>Stayed September 2026 · Family Stay</small></span></div></article>
+      </div>
     </div>
     <div style="text-align:center;margin-top:1.5rem" class="rv">
       <a class="link-arrow" href="https://www.google.com/maps/search/?api=1&query=0.04624%2C34.38069" target="_blank" rel="noopener">Find us &amp; rate us on Google Maps <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
