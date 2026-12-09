@@ -129,6 +129,11 @@
 .pathway-lbl,.pathway-title{will-change:color,text-shadow}
 @media (prefers-reduced-motion: reduce){.pathway-lbl,.pathway-title{transition:none}}
 .pathway-desc.is-typing::after{content:"|";margin-left:2px;font-weight:700;color:#AF4D2B;animation:pathCaret 1s steps(1) infinite}
+/* Pinned sequence (desktop and phone): the strip becomes a tall track. The cards stay on screen while the
+   visitor scrolls or swipes, one card at a time (Dine, Stay, Gather). When Gather is done, the page carries on. */
+.pw-pinned .pathways-strip{height:325vh;padding:0}
+.pw-pinned .pathways-stage{position:sticky;top:var(--pw-top,0px);height:calc(100vh - var(--pw-top,0px));display:flex;align-items:center;box-sizing:border-box;padding:clamp(1rem,3vh,2rem) var(--gutter)}
+.pw-pinned .pathways-grid{width:100%}
 @keyframes pathCaret{50%{opacity:0}}
 
 /* ── ABOUT (Main Background: Cream #F6F0E3) ────────────────── */
@@ -282,6 +287,7 @@
 
 <!-- THREE CORE PATHWAYS (STAY · DINE · GATHER) -->
 <section class="pathways-strip" aria-label="Our core offerings">
+  <div class="pathways-stage">
   <div class="max pathways-grid">
     <a href="rooms.html" class="pathway-card rv d1">
       <div class="pathway-icon">
@@ -316,6 +322,7 @@
         <span class="pathway-link">Conferencing Packages <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
       </div>
     </a>
+  </div>
   </div>
 </section>
 
@@ -766,18 +773,21 @@
 
 <script src="js/main.js?v=3.0"></script>
 <script>
-/* Pathway emphasis: as each Stay / Dine / Gather card scrolls up, its heading and label grow bolder and warmer,
-   and its supporting line types itself out in colour. The cards take turns (Dine, Stay, Gather), one at a time.
-   Scrolling back up reverses it. Past the last card the
-   page scrolls normally. Users who ask for reduced motion keep the plain wording. */
+/* Pathway sequence: the Stay / Dine / Gather strip is pinned while the visitor scrolls or swipes through it.
+   The cards take turns, one at a time, in the order Dine, Stay, Gather: each heading and label grows bolder and
+   warmer, and its supporting line types itself out in colour. Scrolling back up reverses it. When Gather is done,
+   the page carries on. Users who ask for reduced motion, or who have no JavaScript, get the plain layout. */
 (function () {
+  var section = document.querySelector('.pathways-strip');
+  var stage = section && section.querySelector('.pathways-stage');
   var cards = Array.prototype.slice.call(document.querySelectorAll('.pathway-card'));
-  if (!cards.length || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  if (!section || !stage || !cards.length) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   var BASE = { title: [14, 77, 52], label: [175, 77, 43], border: [14, 77, 52], desc: [37, 40, 36] };
   var PEAK = { title: [181, 72, 42], label: [224, 102, 47], border: [198, 90, 53], desc: [175, 77, 43] };
-  // One card at a time, in this order: Dine, then Stay, then Gather.
-  var ORDER = { dine: 0, stay: 1, gather: 2 };
+  var ORDER = { dine: 0, stay: 1, gather: 2 }; // the order the cards take their turn
+  var STAGES = 3;
 
   function mix(a, b, t) {
     return 'rgb(' + [0, 1, 2].map(function (i) { return Math.round(a[i] + (b[i] - a[i]) * t); }).join(',') + ')';
@@ -785,7 +795,6 @@
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function smooth(t) { return t * t * (3 - 2 * t); }
 
-  // Keep each supporting line's full text, then type it in and out as the card moves.
   var items = cards.map(function (card, i) {
     var desc = card.querySelector('.pathway-desc');
     var lbl = card.querySelector('.pathway-lbl');
@@ -794,42 +803,48 @@
     return { card: card, desc: desc, full: desc ? desc.textContent : '', shown: -1, order: order };
   });
 
+  function headerHeight() {
+    var h = document.getElementById('cnav');
+    return h ? h.offsetHeight : 0;
+  }
+  function setTop() {
+    document.documentElement.style.setProperty('--pw-top', headerHeight() + 'px');
+  }
+
   var ticking = false;
   function update() {
     ticking = false;
-    var vh = window.innerHeight;
-    var from = 0.9 * vh;   // card top at this height: the first card's turn starts
-    var seg = 0.35 * vh;   // scrolling needed for one card to build; each card gets its own stretch
+    var top = headerHeight();
+    var range = section.offsetHeight - stage.offsetHeight; // how far the track scrolls while pinned
+    var p = range > 0 ? clamp((top - section.getBoundingClientRect().top) / range) : 1;
     items.forEach(function (item) {
       var card = item.card;
-      var top = card.getBoundingClientRect().top;
-      var raw = (from - top - item.order * seg) / seg;
-      var p = smooth(clamp(raw));
+      var u = clamp(p * STAGES - item.order); // this card's own turn, 0 to 1
+      var e = smooth(clamp(u / 0.75));        // emphasis builds across the first part of the turn
+      var tt = clamp((u - 0.08) / 0.92);      // typing runs across most of the turn
       var title = card.querySelector('.pathway-title');
       var label = card.querySelector('.pathway-lbl');
-      card.style.setProperty('border-top-color', mix(BASE.border, PEAK.border, p), 'important');
+      card.style.setProperty('border-top-color', mix(BASE.border, PEAK.border, e), 'important');
       if (label) {
-        label.style.color = mix(BASE.label, PEAK.label, p);
-        label.style.webkitTextStroke = (p * 0.45).toFixed(2) + 'px ' + mix(BASE.label, PEAK.label, p);
-        label.style.letterSpacing = (0.2 + p * 0.06).toFixed(3) + 'em';
-        label.style.textShadow = p > 0.01 ? '0 0 ' + Math.round(p * 12) + 'px rgba(224,102,47,' + (p * 0.35).toFixed(2) + ')' : 'none';
+        label.style.color = mix(BASE.label, PEAK.label, e);
+        label.style.webkitTextStroke = (e * 0.45).toFixed(2) + 'px ' + mix(BASE.label, PEAK.label, e);
+        label.style.letterSpacing = (0.2 + e * 0.06).toFixed(3) + 'em';
+        label.style.textShadow = e > 0.01 ? '0 0 ' + Math.round(e * 12) + 'px rgba(224,102,47,' + (e * 0.35).toFixed(2) + ')' : 'none';
       }
       if (title) {
-        title.style.setProperty('color', mix(BASE.title, PEAK.title, p), 'important');
-        title.style.fontWeight = p > 0.5 ? '700' : '500';
-        title.style.webkitTextStroke = (p * 0.5).toFixed(2) + 'px ' + mix(BASE.title, PEAK.title, p);
-        title.style.textShadow = p > 0.01 ? '0 0 ' + Math.round(p * 16) + 'px rgba(198,90,53,' + (p * 0.3).toFixed(2) + ')' : 'none';
+        title.style.setProperty('color', mix(BASE.title, PEAK.title, e), 'important');
+        title.style.fontWeight = e > 0.5 ? '700' : '500';
+        title.style.webkitTextStroke = (e * 0.5).toFixed(2) + 'px ' + mix(BASE.title, PEAK.title, e);
+        title.style.textShadow = e > 0.01 ? '0 0 ' + Math.round(e * 16) + 'px rgba(198,90,53,' + (e * 0.3).toFixed(2) + ')' : 'none';
       }
       var desc = item.desc;
       if (desc) {
-        // The line starts typing a little after its heading does, and finishes before the card is fully emphasised.
-        var typeT = clamp((raw - 0.15) / 0.85);
-        var n = Math.round(typeT * item.full.length);
+        var n = Math.round(tt * item.full.length);
         if (n !== item.shown) {
           desc.textContent = item.full.slice(0, n);
           item.shown = n;
         }
-        desc.style.setProperty('color', mix(BASE.desc, PEAK.desc, p), 'important');
+        desc.style.setProperty('color', mix(BASE.desc, PEAK.desc, e), 'important');
         desc.classList.toggle('is-typing', n > 0 && n < item.full.length);
       }
     });
@@ -837,8 +852,11 @@
   function request() {
     if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
   }
+
+  document.documentElement.classList.add('pw-pinned');
+  setTop();
   window.addEventListener('scroll', request, { passive: true });
-  window.addEventListener('resize', request);
+  window.addEventListener('resize', function () { setTop(); request(); });
   update();
 })();
 </script>
