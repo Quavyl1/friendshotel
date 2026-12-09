@@ -767,7 +767,8 @@
 <script src="js/main.js?v=3.0"></script>
 <script>
 /* Pathway emphasis: as each Stay / Dine / Gather card scrolls up, its heading and label grow bolder and warmer,
-   and its supporting line types itself out in colour. Scrolling back up reverses it. Past the last card the
+   and its supporting line types itself out in colour. The cards take turns (Dine, Stay, Gather), one at a time.
+   Scrolling back up reverses it. Past the last card the
    page scrolls normally. Users who ask for reduced motion keep the plain wording. */
 (function () {
   var cards = Array.prototype.slice.call(document.querySelectorAll('.pathway-card'));
@@ -775,7 +776,8 @@
 
   var BASE = { title: [14, 77, 52], label: [175, 77, 43], border: [14, 77, 52], desc: [37, 40, 36] };
   var PEAK = { title: [181, 72, 42], label: [224, 102, 47], border: [198, 90, 53], desc: [175, 77, 43] };
-  var STAGGER = 0.25; // each card starts a little after the one before it
+  // One card at a time, in this order: Dine, then Stay, then Gather.
+  var ORDER = { dine: 0, stay: 1, gather: 2 };
 
   function mix(a, b, t) {
     return 'rgb(' + [0, 1, 2].map(function (i) { return Math.round(a[i] + (b[i] - a[i]) * t); }).join(',') + ')';
@@ -784,21 +786,24 @@
   function smooth(t) { return t * t * (3 - 2 * t); }
 
   // Keep each supporting line's full text, then type it in and out as the card moves.
-  var items = cards.map(function (card) {
+  var items = cards.map(function (card, i) {
     var desc = card.querySelector('.pathway-desc');
-    return { card: card, desc: desc, full: desc ? desc.textContent : '', shown: -1 };
+    var lbl = card.querySelector('.pathway-lbl');
+    var key = lbl ? lbl.textContent.trim().toLowerCase() : '';
+    var order = key in ORDER ? ORDER[key] : i;
+    return { card: card, desc: desc, full: desc ? desc.textContent : '', shown: -1, order: order };
   });
 
   var ticking = false;
   function update() {
     ticking = false;
     var vh = window.innerHeight;
-    var from = 0.9 * vh;   // card top at this height: effect starts
-    var span = 0.6 * vh;   // distance over which it builds
-    items.forEach(function (item, i) {
+    var from = 0.9 * vh;   // card top at this height: the first card's turn starts
+    var seg = 0.35 * vh;   // scrolling needed for one card to build; each card gets its own stretch
+    items.forEach(function (item) {
       var card = item.card;
       var top = card.getBoundingClientRect().top;
-      var raw = (from - top) / span - i * STAGGER;
+      var raw = (from - top - item.order * seg) / seg;
       var p = smooth(clamp(raw));
       var title = card.querySelector('.pathway-title');
       var label = card.querySelector('.pathway-lbl');
