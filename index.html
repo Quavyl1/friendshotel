@@ -128,6 +128,8 @@
 /* Scroll emphasis: the pathway wording grows bolder and warmer as it scrolls into view (set by the script below). */
 .pathway-lbl,.pathway-title{will-change:color,text-shadow}
 @media (prefers-reduced-motion: reduce){.pathway-lbl,.pathway-title{transition:none}}
+.pathway-desc.is-typing::after{content:"|";margin-left:2px;font-weight:700;color:#AF4D2B;animation:pathCaret 1s steps(1) infinite}
+@keyframes pathCaret{50%{opacity:0}}
 
 /* ── ABOUT (Main Background: Cream #F6F0E3) ────────────────── */
 .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
@@ -764,15 +766,15 @@
 
 <script src="js/main.js?v=3.0"></script>
 <script>
-/* Pathway emphasis: as each Stay / Dine / Gather card scrolls up, its wording gets bolder and warmer.
-   Scrolling back up reverses it. Past the last card the page scrolls normally.
-   Users who ask for reduced motion keep the plain wording. */
+/* Pathway emphasis: as each Stay / Dine / Gather card scrolls up, its heading and label grow bolder and warmer,
+   and its supporting line types itself out in colour. Scrolling back up reverses it. Past the last card the
+   page scrolls normally. Users who ask for reduced motion keep the plain wording. */
 (function () {
   var cards = Array.prototype.slice.call(document.querySelectorAll('.pathway-card'));
   if (!cards.length || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
 
-  var BASE = { title: [14, 77, 52], label: [175, 77, 43], border: [14, 77, 52] };
-  var PEAK = { title: [181, 72, 42], label: [224, 102, 47], border: [198, 90, 53] };
+  var BASE = { title: [14, 77, 52], label: [175, 77, 43], border: [14, 77, 52], desc: [37, 40, 36] };
+  var PEAK = { title: [181, 72, 42], label: [224, 102, 47], border: [198, 90, 53], desc: [175, 77, 43] };
   var STAGGER = 0.25; // each card starts a little after the one before it
 
   function mix(a, b, t) {
@@ -781,15 +783,23 @@
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function smooth(t) { return t * t * (3 - 2 * t); }
 
+  // Keep each supporting line's full text, then type it in and out as the card moves.
+  var items = cards.map(function (card) {
+    var desc = card.querySelector('.pathway-desc');
+    return { card: card, desc: desc, full: desc ? desc.textContent : '', shown: -1 };
+  });
+
   var ticking = false;
   function update() {
     ticking = false;
     var vh = window.innerHeight;
     var from = 0.9 * vh;   // card top at this height: effect starts
     var span = 0.6 * vh;   // distance over which it builds
-    cards.forEach(function (card, i) {
+    items.forEach(function (item, i) {
+      var card = item.card;
       var top = card.getBoundingClientRect().top;
-      var p = smooth(clamp((from - top) / span - i * STAGGER));
+      var raw = (from - top) / span - i * STAGGER;
+      var p = smooth(clamp(raw));
       var title = card.querySelector('.pathway-title');
       var label = card.querySelector('.pathway-lbl');
       card.style.setProperty('border-top-color', mix(BASE.border, PEAK.border, p), 'important');
@@ -804,6 +814,18 @@
         title.style.fontWeight = p > 0.5 ? '700' : '500';
         title.style.webkitTextStroke = (p * 0.5).toFixed(2) + 'px ' + mix(BASE.title, PEAK.title, p);
         title.style.textShadow = p > 0.01 ? '0 0 ' + Math.round(p * 16) + 'px rgba(198,90,53,' + (p * 0.3).toFixed(2) + ')' : 'none';
+      }
+      var desc = item.desc;
+      if (desc) {
+        // The line starts typing a little after its heading does, and finishes before the card is fully emphasised.
+        var typeT = clamp((raw - 0.15) / 0.85);
+        var n = Math.round(typeT * item.full.length);
+        if (n !== item.shown) {
+          desc.textContent = item.full.slice(0, n);
+          item.shown = n;
+        }
+        desc.style.setProperty('color', mix(BASE.desc, PEAK.desc, p), 'important');
+        desc.classList.toggle('is-typing', n > 0 && n < item.full.length);
       }
     });
   }
