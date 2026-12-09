@@ -101,6 +101,24 @@
 .swipe-dot{width:6px;height:6px;border-radius:3px;background:rgba(14,77,52,.25);transition:width .4s,background .4s}
 .swipe-dot.on{width:20px;background:#0E4D34}
 .gal-count{font-family:var(--ff-mono);font-size:.7rem;letter-spacing:.12em;color:#252824;font-weight:600;min-width:3ch;text-align:right}
+
+/* ── Airbnb pricing: calmer, easier to scan ───────────────────────── */
+#airbnbs .airbnb-grid { display: flex !important; flex-wrap: wrap; justify-content: center; gap: 1.1rem !important; margin-top: 1.75rem !important; }
+#airbnbs .airbnb-card { flex: 0 1 calc((100% - 2.2rem) / 3); max-width: calc((100% - 2.2rem) / 3); box-sizing: border-box; background: #FFFFFF !important; border: 1px solid rgba(14,77,52,.12) !important; border-top: 3px solid rgba(14,77,52,.5) !important; border-radius: var(--r-m); box-shadow: none !important; padding: 1.6rem 1.5rem 1.5rem; transform: none !important; text-align: left !important; }
+#airbnbs .airbnb-card:hover { transform: none !important; border-color: rgba(14,77,52,.25) !important; border-top-color: rgba(14,77,52,.5) !important; box-shadow: none !important; }
+#airbnbs .airbnb-card.is-featured { border-top-color: #AF4D2B !important; }
+#airbnbs .airbnb-pill { display: block; background: none !important; color: #AF4D2B !important; padding: 0 !important; font-size: .66rem; letter-spacing: .14em; margin-bottom: .6rem; }
+#airbnbs .airbnb-type { font-size: clamp(1.25rem, 1.5vw, 1.4rem); color: #0E4D34 !important; line-height: 1.2; margin-bottom: .35rem; }
+#airbnbs .airbnb-rate { font-size: 1.5rem; color: #0E4D34 !important; margin-bottom: .15rem; }
+#airbnbs .airbnb-note { font-size: .64rem; color: #6B6F66 !important; margin-bottom: 1rem; }
+#airbnbs .airbnb-features { font-size: .9rem; line-height: 1.5; color: #4A4E47 !important; margin-bottom: 1.25rem; gap: .4rem; }
+#airbnbs .airbnb-features li { margin: 0; gap: .45rem; }
+#airbnbs .airbnb-card .btn-lime { box-shadow: none !important; transform: none !important; }
+#airbnbs .airbnb-card .btn-lime:hover { transform: none !important; box-shadow: none !important; }
+#airbnbs .airbnb-card .btn-wa { background: transparent !important; color: #0E4D34 !important; border: 1px solid rgba(14,77,52,.25) !important; box-shadow: none !important; transform: none !important; }
+#airbnbs .airbnb-card .btn-wa:hover { background: rgba(14,77,52,.05) !important; box-shadow: none !important; transform: none !important; }
+@media (max-width: 1000px) { #airbnbs .airbnb-card { flex-basis: calc((100% - 1.1rem) / 2); max-width: calc((100% - 1.1rem) / 2); } }
+@media (max-width: 620px) { #airbnbs .airbnb-card { flex-basis: 100%; max-width: 100%; } }
 </style></head><body><a href="#main" class="sr-only">Skip to main content</a>
 <div id="prog" aria-hidden="true"></div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -390,7 +408,7 @@
         </div>
       </div>
 
-      <div class="airbnb-card" style="border:2px solid #AF4D2B !important;background:#FFFFFF !important">
+      <div class="airbnb-card is-featured">
         <span class="airbnb-pill">Most Popular</span>
         <h3 class="airbnb-type">1-Bedroom Flat</h3>
         <p class="airbnb-rate">Ksh 3,000</p>
