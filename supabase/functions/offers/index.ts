@@ -88,6 +88,8 @@ Deno.serve(async (req) => {
   const { data: profile } = await service.from("staff_profiles").select("role, is_active").eq("id", uid).maybeSingle();
   if (!profile || !profile.is_active) return json({ error: "forbidden" }, 403);
   const canWrite = profile.role === "manager" || profile.role === "admin";
+  // Front desk may save drafts only; a manager or admin publishes them.
+  const canDraft = canWrite || profile.role === "front_desk";
 
   let b: Record<string, any>;
   try {
@@ -105,11 +107,11 @@ Deno.serve(async (req) => {
           .order("created_at", { ascending: false })
           .limit(200);
         if (error) throw error;
-        return json({ offers: (data ?? []).map(shape) });
+        return json({ offers: (data ?? []).map(shape), role: profile.role });
       }
 
       case "create": {
-        if (!canWrite) return json({ error: "forbidden" }, 403);
+        if (!canDraft) return json({ error: "forbidden" }, 403);
         const title = str(b.title, 120);
         const description = str(b.description, 400);
         const category = String(b.category ?? "");
@@ -123,6 +125,9 @@ Deno.serve(async (req) => {
         }
         if ((start && !ISO.test(start)) || (end && !ISO.test(end)) || (start && end && end < start)) {
           return json({ error: "invalid_request", detail: "dates" }, 400);
+        }
+        if (!canWrite && status !== "draft") {
+          return json({ error: "forbidden", detail: "publish_requires_manager" }, 403);
         }
 
         // Optional photo: decode and validate before anything is written.
