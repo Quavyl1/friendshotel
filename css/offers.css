@@ -48,6 +48,8 @@
   font-weight: 600;
   backdrop-filter: blur(6px);
 }
+/* Default badge: solid green so any category, including ones without a rule below, passes contrast */
+.offer-badge { background: #0E4D34; color: #fff; }
 /* Category color coding — quick visual scan, not just text */
 .offer-badge.chef-special  { background: rgba(196,98,58,.85);  color: #fff; }
 .offer-badge.sunday-family { background: rgba(246,241,231,.9);  color: var(--c-green-900); }
@@ -136,3 +138,12 @@
 @media (min-width: 861px) {
   .offers-strip-scroll { display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; }
 }
+
+/* Contrast: opaque badge colours so the white or dark label passes 4.5:1 on any photo */
+.offer-badge.chef-special  { background: #9A3412; color: #fff; }
+.offer-badge.seasonal      { background: #9D2F5E; color: #fff; }
+.offer-badge.event         { background: #7C2D12; color: #fff; }
+.offer-badge.room-package  { background: #1F6B3A; color: #fff; }
+.offer-badge.happy-hour    { background: #1E4E8C; color: #fff; }
+.offer-badge.corporate     { background: #475569; color: #fff; }
+.offer-badge.sunday-family { background: #F6F1E7; color: #0E4D34; }

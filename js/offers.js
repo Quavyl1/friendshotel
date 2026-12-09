@@ -58,48 +58,47 @@
   var CTA_TYPES = {
     'order-whatsapp': {
       buttons: [
-        { label: 'Order Now', style: 'cta-lime', action: 'whatsapp-order' },
-        { label: 'WhatsApp Us', style: 'cta-wa', action: 'whatsapp-order' }
+        { label: 'Order on WhatsApp', style: 'cta-wa', action: 'whatsapp-order' }
       ]
     },
     'reserve-table': {
       buttons: [
-        { label: 'Reserve a Table', style: 'cta-lime', action: 'book-table' }
+        { label: 'Reserve a table on WhatsApp', style: 'cta-wa', action: 'whatsapp-table' }
       ]
     },
     'book-now': {
       buttons: [
-        { label: 'Book Now', style: 'cta-lime', action: 'book-table' }
+        { label: 'Book on WhatsApp', style: 'cta-wa', action: 'whatsapp-book' }
       ]
     },
     'reserve-your-table': {
       buttons: [
-        { label: 'Reserve Your Table', style: 'cta-lime', action: 'book-table' }
+        { label: 'Reserve your table on WhatsApp', style: 'cta-wa', action: 'whatsapp-table' }
       ]
     },
     'check-availability': {
       buttons: [
-        { label: 'Check Availability', style: 'cta-lime', action: 'book-room' }
+        { label: 'Check availability', style: 'cta-lime', action: 'book-room' }
       ]
     },
     'call-reserve': {
       buttons: [
-        { label: 'Call to Reserve', style: 'cta-dark', action: 'call' }
+        { label: 'Call to reserve', style: 'cta-dark', action: 'call' }
       ]
     },
     'enquire-now': {
       buttons: [
-        { label: 'Enquire Now', style: 'cta-lime', action: 'whatsapp-enquire' }
+        { label: 'Chat on WhatsApp', style: 'cta-wa', action: 'whatsapp-enquire' }
       ]
     },
     'whatsapp': {
       buttons: [
-        { label: 'WhatsApp Us', style: 'cta-wa', action: 'whatsapp-enquire' }
+        { label: 'Chat on WhatsApp', style: 'cta-wa', action: 'whatsapp-enquire' }
       ]
     },
     'call': {
       buttons: [
-        { label: 'Call Us', style: 'cta-dark', action: 'call' }
+        { label: 'Call us', style: 'cta-dark', action: 'call' }
       ]
     }
   };
@@ -115,7 +114,7 @@
   }
 
   function iconForAction(action) {
-    if (action === 'whatsapp-order' || action === 'whatsapp-enquire') return icon('wa');
+    if (action.indexOf('whatsapp') === 0) return icon('wa');
     if (action === 'call') return icon('phone');
     return icon('cal');
   }
@@ -126,6 +125,14 @@
     switch (action) {
       case 'whatsapp-order':
         msg = 'Hello Friends Countryside! I\'d like to order: ' + offer.title;
+        window.open('https://wa.me/' + HOTEL_PHONE + '?text=' + encodeURIComponent(msg), '_blank');
+        break;
+      case 'whatsapp-table':
+        msg = 'Hello Friends Countryside! I\'d like to reserve a table for: ' + offer.title;
+        window.open('https://wa.me/' + HOTEL_PHONE + '?text=' + encodeURIComponent(msg), '_blank');
+        break;
+      case 'whatsapp-book':
+        msg = 'Hello Friends Countryside! I\'d like to book: ' + offer.title;
         window.open('https://wa.me/' + HOTEL_PHONE + '?text=' + encodeURIComponent(msg), '_blank');
         break;
       case 'whatsapp-enquire':

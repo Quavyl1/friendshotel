@@ -54,7 +54,7 @@
 
 <div class="nav-ov" id="navOv" role="dialog" aria-modal="true" aria-label="Site navigation">
   <a href="index.html" data-nav data-close-nav>Home</a><a href="rooms.html" data-nav data-close-nav>Rooms &amp; Airbnbs</a><a href="dining.html" data-nav data-close-nav>Signature Dining</a><a href="events.html" data-nav data-close-nav>Events &amp; Packages</a><a href="offers.html" data-nav data-close-nav>Offers</a><a href="about.html" data-nav data-close-nav>About &amp; Values</a><a href="explore.html" data-nav data-close-nav>Explore Siaya</a><a href="contact.html" data-nav data-close-nav>Contact</a>
-  <a href="rooms.html" class="nav-ov-book" onclick="FCHBooking.open();FCH.closeNav();return false;">Reserve a Room</a>
+  <a href="rooms.html" class="nav-ov-book" onclick="FCHBooking.open();FCH.closeNav();return false;">View rooms</a>
   <div class="nav-ov-sub">
     <button type="button" class="ft-linkbtn" onclick="FCH.openPolicy('privacy');FCH.closeNav();">Privacy</button>
     <button type="button" class="ft-linkbtn" onclick="FCH.openPolicy('terms');FCH.closeNav();">Terms</button>
@@ -82,7 +82,7 @@
       </nav>
       <div class="cnav-actions">
         <a class="btn btn-secondary btn-sm cnav-call" href="tel:+254708036877"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.07 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call</a>
-        <button type="button" class="btn btn-primary btn-sm cnav-book" onclick="FCHBooking.open()">Reserve</button>
+        <button type="button" class="btn btn-primary btn-sm cnav-book" onclick="FCHBooking.open()">Book a stay</button>
         <button type="button" class="burger" id="burger" aria-label="Open navigation" aria-expanded="false" aria-controls="navOv"><span></span><span></span><span></span></button>
       </div>
     </div>
@@ -96,7 +96,7 @@
     <p class="page-eyebrow">Offers &amp; deals</p>
     <h1 class="page-title">Current offers<br>from the hotel.</h1>
     <p class="page-sub">Dining specials, room packages and event offers. Each one runs for a set period.</p>
-    <div class="hero-ctas"><a class="btn btn-primary" href="#offers">See current offers</a><a class="btn btn-secondary btn-hero-secondary" href="rooms.html">Browse rooms</a></div>
+    <div class="hero-ctas"><button type="button" class="btn btn-primary" onclick="FCHBooking.open()">Book a stay</button><a class="btn btn-secondary btn-hero-secondary" href="#offers">See current offers</a></div>
   </div>
 </section>
 
@@ -137,7 +137,7 @@
       <h2>Contact</h2>
       <ul>
         <li><a href="tel:+254708036877">+254 708 036 877</a></li>
-        <li><a href="https://wa.me/254708036877" target="_blank" rel="noopener">WhatsApp us</a></li>
+        <li><a href="https://wa.me/254708036877" target="_blank" rel="noopener">Chat on WhatsApp</a></li>
         <li><a href="mailto:friendscountryside2025@gmail.com">Email us</a></li>
         <li><a href="contact.html#faq">FAQs</a></li>
       </ul>
@@ -170,7 +170,7 @@
      loaded (for --accent, --ff-serif, .btn, .fin, etc.)
 
      Trigger it from any CTA with:
-       <button type="button" onclick="FCHBooking.open()">Reserve a Room</button
+       <button type="button" onclick="FCHBooking.open()">Book a stay</button
        <button type="button" onclick="FCHBooking.open('Deluxe Room')">Book Deluxe</button>
 
      On submit this form:
