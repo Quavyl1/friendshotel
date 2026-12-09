@@ -125,6 +125,9 @@
 .pathway-link{font-family:var(--ff-sans);font-size:var(--step--1);font-weight:700;color:#0E4D34;display:inline-flex;align-items:center;gap:.4rem;margin-top:auto !important;transition:gap .2s,color .2s}
 .pathway-card:hover .pathway-link{color:#AF4D2B;gap:.65rem}
 @media(max-width:860px){.pathways-grid{grid-template-columns:1fr}}
+/* Scroll emphasis: the pathway wording grows bolder and warmer as it scrolls into view (set by the script below). */
+.pathway-lbl,.pathway-title{will-change:color,text-shadow}
+@media (prefers-reduced-motion: reduce){.pathway-lbl,.pathway-title{transition:none}}
 
 /* ── ABOUT (Main Background: Cream #F6F0E3) ────────────────── */
 .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
@@ -760,6 +763,58 @@
 </div>
 
 <script src="js/main.js?v=3.0"></script>
+<script>
+/* Pathway emphasis: as each Stay / Dine / Gather card scrolls up, its wording gets bolder and warmer.
+   Scrolling back up reverses it. Past the last card the page scrolls normally.
+   Users who ask for reduced motion keep the plain wording. */
+(function () {
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.pathway-card'));
+  if (!cards.length || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+
+  var BASE = { title: [14, 77, 52], label: [175, 77, 43], border: [14, 77, 52] };
+  var PEAK = { title: [181, 72, 42], label: [224, 102, 47], border: [198, 90, 53] };
+  var STAGGER = 0.25; // each card starts a little after the one before it
+
+  function mix(a, b, t) {
+    return 'rgb(' + [0, 1, 2].map(function (i) { return Math.round(a[i] + (b[i] - a[i]) * t); }).join(',') + ')';
+  }
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function smooth(t) { return t * t * (3 - 2 * t); }
+
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var vh = window.innerHeight;
+    var from = 0.9 * vh;   // card top at this height: effect starts
+    var span = 0.6 * vh;   // distance over which it builds
+    cards.forEach(function (card, i) {
+      var top = card.getBoundingClientRect().top;
+      var p = smooth(clamp((from - top) / span - i * STAGGER));
+      var title = card.querySelector('.pathway-title');
+      var label = card.querySelector('.pathway-lbl');
+      card.style.setProperty('border-top-color', mix(BASE.border, PEAK.border, p), 'important');
+      if (label) {
+        label.style.color = mix(BASE.label, PEAK.label, p);
+        label.style.webkitTextStroke = (p * 0.45).toFixed(2) + 'px ' + mix(BASE.label, PEAK.label, p);
+        label.style.letterSpacing = (0.2 + p * 0.06).toFixed(3) + 'em';
+        label.style.textShadow = p > 0.01 ? '0 0 ' + Math.round(p * 12) + 'px rgba(224,102,47,' + (p * 0.35).toFixed(2) + ')' : 'none';
+      }
+      if (title) {
+        title.style.setProperty('color', mix(BASE.title, PEAK.title, p), 'important');
+        title.style.fontWeight = p > 0.5 ? '700' : '500';
+        title.style.webkitTextStroke = (p * 0.5).toFixed(2) + 'px ' + mix(BASE.title, PEAK.title, p);
+        title.style.textShadow = p > 0.01 ? '0 0 ' + Math.round(p * 16) + 'px rgba(198,90,53,' + (p * 0.3).toFixed(2) + ')' : 'none';
+      }
+    });
+  }
+  function request() {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+  }
+  window.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('resize', request);
+  update();
+})();
+</script>
 <script src="js/guard.js?v=1"></script>
 <script src="js/consent.js?v=2.8"></script>
 </body>
