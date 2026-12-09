@@ -1608,3 +1608,21 @@ html body .ft-map-pin, html body a.ft-map-pin { color: #FFFFFF !important; }
 
 /* Policy links as buttons (audit): reset native button chrome so the look matches the old links */
 button.ft-linkbtn { background: none; border: 0; padding: 0; margin: 0; cursor: pointer; font: inherit; color: inherit; text-align: inherit; text-transform: inherit; letter-spacing: inherit; }
+
+/* ── Readability pass: text on photo heroes, buttons, small accents ── */
+.cnav-logo-sub { color: #E4CD94 !important; }
+.hero .hero-sub, .page-hero .page-sub, .about-hero .about-hero-sub, .contact-hero .contact-hero-sub, .hero-sub {
+  color: #FBF7EE !important;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, .45);
+}
+.page-hero .page-eyebrow, .about-hero .about-eyebrow, .hero-eyebrow { text-shadow: 0 1px 10px rgba(0, 0, 0, .4); }
+.page-hero .btn-primary, .hero .btn-primary { background: #AF4D2B !important; color: #FFFFFF !important; border-color: transparent !important; }
+.page-hero .btn-primary:hover, .hero .btn-primary:hover { background: #963F22 !important; }
+.page-hero .btn-secondary, .page-hero .btn-hero-secondary, .hero .btn-hero-secondary {
+  background: rgba(4, 14, 8, .4) !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid rgba(255, 255, 255, .8) !important;
+}
+.menu-price { color: #9C3F20 !important; }
+.menu-note { color: #4E524B !important; }
+.rv-mini-stars { color: #9A6F1F !important; }
