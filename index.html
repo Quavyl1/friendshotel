@@ -153,7 +153,7 @@
 #book{padding:clamp(2rem,3.8vw,2.85rem) var(--gutter) !important}
 
 /* ── ROOMS (Main Background: Cream #F6F0E3) ────────────────── */
-.rooms-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
+.rooms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.25rem,2.5vw,2rem)}
 .room-card{background:#FFFFFF;border:1px solid rgba(14,77,52,.12);border-radius:var(--r-m);overflow:hidden;display:flex;flex-direction:column;transition:transform .5s ease,border-color .5s;box-shadow:0 4px 18px rgba(37,40,36,.05)}
 .room-card:hover{transform:translateY(-2px);border-color:#AF4D2B;box-shadow:0 10px 28px rgba(37,40,36,.1)}
 .room-img{display:block;aspect-ratio:4/3;overflow:hidden;position:relative}
@@ -219,9 +219,9 @@
 @media (prefers-reduced-motion: reduce){.rv-mini,.rv-feature-link{transition:none}.rv-mini:hover{transform:none}}
 
 /* ── RESPONSIVE ───────────────────────────────────────────── */
-@media(max-width:1100px){.rooms-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.rooms-grid{grid-template-columns:1fr}}
 @media(max-width:900px){.about-grid,.split{grid-template-columns:1fr}.split.rev .split-media{order:0}.rev-grid{grid-template-columns:1fr}}
-@media(max-width:560px){.rooms-grid{grid-template-columns:1fr}.hero-actions .btn-primary{width:100%;justify-content:center}}
+@media(max-width:560px){.hero-actions .btn-primary{width:100%;justify-content:center}}
 </style></head><body><a href="#main" class="sr-only">Skip to main content</a>
 <div id="prog" aria-hidden="true"></div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -395,26 +395,18 @@
     <div class="sec-head sec-head-row rv">
       <div>
         <p class="lbl">Rooms</p>
-        <h2 class="sec-title" id="rooms-h">Four ways to stay.</h2>
-        <p class="sec-sub">Four room types, each opening onto the gardens. Choose the space that fits your stay.</p>
+        <h2 class="sec-title" id="rooms-h">Find your room.</h2>
+        <p class="sec-sub">Garden rooms and suites in Ng'iya. See every room type on our rooms page.</p>
       </div>
       <a class="link-arrow" href="rooms.html">All rooms &amp; Airbnbs <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
     </div>
     <div class="rooms-grid">
-      <article class="room-card rv d1">
-        <a class="room-img" href="rooms.html#room-1" aria-label="Standard Room details"><img src="images/standard-room-1.webp" alt="Standard Room with dark wood bed and patterned mosquito net canopy" width="750" height="888" loading="lazy"></a>
-        <div class="room-body">
-          <h3 class="room-name"><a href="rooms.html#room-1">Standard Room</a></h3>
-          <p class="room-desc">Cozy and affordable, with flower-lined garden views.</p>
-          <div class="room-foot"><div><p class="rate-lbl">Per night</p><p class="rate">Ksh 1,000 – 1,500</p></div><a class="link-arrow" href="rooms.html#room-1">View Standard Room <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
-        </div>
-      </article>
       <article class="room-card rv d2">
         <a class="room-img" href="rooms.html#room-2" aria-label="Deluxe Room details"><img src="images/real-bedroom-canopy.webp" alt="Deluxe Room handcrafted wooden bed with canopy net" width="1200" height="1429" loading="lazy"></a>
         <div class="room-body">
           <h3 class="room-name"><a href="rooms.html#room-2">Deluxe Room</a></h3>
           <p class="room-desc">Extra space opening onto the gardens, with a work desk.</p>
-          <div class="room-foot"><div><p class="rate-lbl">Per night</p><p class="rate">Ksh 2,000</p></div><a class="link-arrow" href="rooms.html#room-2">View Deluxe Room <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+          <div class="room-foot"><div><p class="rate">Ksh 2,000 <small>per night</small></p></div><a class="link-arrow" href="rooms.html#room-2">View Deluxe Room <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
         </div>
       </article>
       <article class="room-card rv d3">
@@ -422,7 +414,7 @@
         <div class="room-body">
           <h3 class="room-name"><a href="rooms.html#room-3">Executive Suite</a></h3>
           <p class="room-desc">Sitting area, kitchen facilities and countryside views.</p>
-          <div class="room-foot"><div><p class="rate-lbl">Per night</p><p class="rate">Ksh 3,000</p></div><a class="link-arrow" href="rooms.html#room-3">View Executive Suite <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+          <div class="room-foot"><div><p class="rate">Ksh 3,000 <small>per night</small></p></div><a class="link-arrow" href="rooms.html#room-3">View Executive Suite <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
         </div>
       </article>
       <article class="room-card rv d4">
@@ -430,7 +422,7 @@
         <div class="room-body">
           <h3 class="room-name"><a href="rooms.html#room-4">Family Room</a></h3>
           <p class="room-desc">Two large beds and garden access, kids under 13 stay free.</p>
-          <div class="room-foot"><div><p class="rate-lbl">Per night</p><p class="rate">Ksh 3,800</p></div><a class="link-arrow" href="rooms.html#room-4">View Family Room <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+          <div class="room-foot"><div><p class="rate">Ksh 3,800 <small>per night</small></p></div><a class="link-arrow" href="rooms.html#room-4">View Family Room <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
         </div>
       </article>
     </div>
