@@ -1592,7 +1592,7 @@ html { scroll-padding-top: 84px; }
 /* CTA band is dark green: light gold */
 .cta-eyebrow { color: #E8D6A8 !important; }
 /* Modal bodies do not scroll the page behind them on touch devices */
-.modal, .policy-body { overscroll-behavior: contain; }
+.rsv-body, .modal, .policy-body { overscroll-behavior: contain; }
 /* Touch: no double-tap zoom delay on controls */
 a, button, label, summary, input, select, textarea { touch-action: manipulation; }
 /* v2.8 follow-up: contrast on dark hero, nav overlay, map pin and review stars */

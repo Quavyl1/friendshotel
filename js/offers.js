@@ -143,12 +143,13 @@
         window.location.href = 'tel:+' + HOTEL_PHONE;
         break;
       case 'book-table':
-        msg = 'Hello Friends Countryside! I\'d like to reserve a table for: ' + offer.title;
-        window.open('https://wa.me/' + HOTEL_PHONE + '?text=' + encodeURIComponent(msg), '_blank');
-        break;
       case 'book-room':
-        msg = 'Hello Friends Countryside! I\'d like to check availability for: ' + offer.title;
-        window.open('https://wa.me/' + HOTEL_PHONE + '?text=' + encodeURIComponent(msg), '_blank');
+        if (window.FCHBooking) {
+          window.FCHBooking.open(offer.title);
+        } else {
+          msg = 'Hello! I\'d like to book: ' + offer.title;
+          window.open('https://wa.me/' + HOTEL_PHONE + '?text=' + encodeURIComponent(msg), '_blank');
+        }
         break;
       default:
         msg = 'Hello! I\'m interested in: ' + offer.title;

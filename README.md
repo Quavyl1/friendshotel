@@ -112,11 +112,12 @@ To provide quality, affordable, safe, and comfortable accommodation through pers
 
 - `index.html`: Simplified, conversion-first home page — hero (primary gold CTA + WhatsApp secondary), icon highlights band, story, “Plan your stay” hub linking to every page, rooms preview, dining teaser, gallery, events teaser, F.R.I.E.N.D.S strip, reviews with the 5.0 Airbnb badge, and a gold book-direct CTA
 - `dining.html`: Dining in Nature — culinary identity, the five signature dishes with WhatsApp ordering, and meal/tea rates
-- `rooms.html`: Detailed accommodation page with hotel rooms, furnished Airbnb rates, and WhatsApp booking links
+- `rooms.html`: Detailed accommodation page with hotel rooms, furnished Airbnb rates, and 3-step interactive booking modal
 - `events.html`: Conferences, wedding venues, packages, equipment rental, camping recreation, and quote form
 - `about.html`: Hotel story, Vision & Mission, F.R.I.E.N.D.S core values, and establishments network
 - `explore.html`: Siaya County guide (Kit Mikayi, Lake Victoria, Ndere Island, Kogelo)
 - `contact.html`: Official contacts, WhatsApp direct links, and step-by-step driving directions
+- `staff/dashboard.html`: Staff bookings dashboard. Lists every request from the website booking form, with confirm, reject, check-in and check-out actions
 - `staff/offers.html`: Staff Offers page (front desk saves drafts, a manager publishes)
 - `netlify.toml`: Deployment and security headers configuration
 
@@ -156,14 +157,11 @@ This site is statically generated and optimized for **Cloudflare Pages** (includ
 
 ---
 
-## Bookings via WhatsApp
+## WhatsApp Agent & Booking Notifications
 
-All bookings and table reservations go to WhatsApp (**`+254 708 036 877`**). Each booking button opens a pre-filled WhatsApp chat. The website does not take bookings or store reservations.
-
-The backend is limited to three things:
-1. **Newsletter sign-ups** (`newsletter-subscribe` Edge Function, table `newsletter_subscribers`).
-2. **Offer updates** (`offers` Edge Function, table `offers`, storage bucket `offer-images`, staff page `staff/offers.html`).
-3. **Email-capture database** (the tables above, with rate limiting through `rate_limits`).
+When a guest submits a reservation request through the **Reserve a Room** modal:
+1. **Direct WhatsApp Agent Notification**: The booking details are structured with reference ID, guest contact info, room preference, dates, guest counts, and special requests, and immediately dispatched to the hotel's WhatsApp agent (**`+254 708 036 877`**).
+2. **Supabase record**: The request is saved as a pending reservation through the `booking-request` Edge Function (Supabase). The Make.com webhook was removed (commit 08fbc50). Staff view and manage bookings in the staff dashboard (`staff/dashboard.html`).
 
 ---
 

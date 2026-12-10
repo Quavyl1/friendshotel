@@ -1,4 +1,4 @@
-> **Superseded.** The Make webhook was removed from the booking dialog (commit 08fbc50). The booking dialog and the booking Edge Functions were removed in the static-site simplification; bookings now open WhatsApp. Bookings, offers and newsletter signups now run on Supabase Edge Functions. This document is kept only as history and does not describe current behaviour.
+> **Superseded.** The Make webhook was removed from the booking dialog (commit 08fbc50). Bookings, offers and newsletter signups now run on Supabase Edge Functions. This document is kept only as history and does not describe current behaviour.
 
 # Make scenario: website booking webhook
 

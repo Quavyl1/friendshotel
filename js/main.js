@@ -82,7 +82,7 @@
     // Hamburger
     burger.addEventListener('click', () => toggleNav());
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') { closeNav(); closePolicy(); }
+      if (e.key === 'Escape') { closeNav(); closeModal(); closePolicy(); }
     });
 
     // Set close icons
@@ -111,6 +111,72 @@
     burger.classList.remove('open');
     burger.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
+  }
+
+  /* ── BOOKING MODAL ─────────────────────────────────────── */
+  function initModal() {
+    const ov = document.getElementById('modalOv');
+    if (!ov) return;
+    ov.addEventListener('click', e => { if (e.target === ov) closeModal(); });
+
+    const ci = document.getElementById('ci');
+    const co = document.getElementById('co');
+    if (ci && co) {
+      const today = new Date().toISOString().split('T')[0];
+      ci.min = today;
+      co.min = today;
+      ci.addEventListener('change', () => { co.min = ci.value; });
+    }
+
+    const form = document.getElementById('bookForm');
+    if (form) form.addEventListener('submit', submitBooking);
+  }
+
+  function openModal(room) {
+    const ov = document.getElementById('modalOv');
+    if (!ov) return;
+    ov.classList.add('open');
+    ov.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (room) {
+      const rt = document.getElementById('rt');
+      if (rt) rt.value = room;
+    }
+    setTimeout(() => {
+      const fn = document.getElementById('fn');
+      if (fn) fn.focus();
+    }, 100);
+  }
+
+  function closeModal() {
+    const ov = document.getElementById('modalOv');
+    if (!ov) return;
+    ov.classList.remove('open');
+    ov.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  function submitBooking(e) {
+    e.preventDefault();
+    const get = id => (document.getElementById(id) || {}).value || '';
+    const fn    = get('fn'), ln = get('ln'), ph = get('ph');
+    const ci    = get('ci'), co = get('co');
+    const rt    = get('rt') || 'Not specified';
+    const notes = get('notes') || 'None';
+    const msg = encodeURIComponent(
+      `Hello Friends Countryside Hotel!\n\nBooking Request:\nName: ${fn} ${ln}\nPhone: ${ph}\nRoom: ${rt}\nCheck-in: ${ci}\nCheck-out: ${co}\nRequests: ${notes}`
+    );
+    window.open(`https://wa.me/254708036877?text=${msg}`, '_blank');
+    const formWrap = document.getElementById('formWrap');
+    const success  = document.getElementById('fSuccess');
+    if (formWrap) formWrap.style.display = 'none';
+    if (success)  success.classList.add('show');
+    setTimeout(() => {
+      e.target.reset();
+      if (formWrap) formWrap.style.display = 'block';
+      if (success)  success.classList.remove('show');
+      closeModal();
+    }, 7000);
   }
 
   /* ── POLICY MODAL ──────────────────────────────────────── */
@@ -295,6 +361,7 @@
 
   /* ── EXPOSE GLOBALS ────────────────────────────────────── */
   window.FCH = {
+    openModal, closeModal,
     openPolicy, closePolicy,
     showToast, scrollTo,
     closeNav, IC, trackEvent,
@@ -305,6 +372,7 @@
     injectIcons();
     initProgress();
     initNav();
+    initModal();
     initPolicy();
     initReveal();
     initFAQ();
