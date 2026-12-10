@@ -1625,3 +1625,18 @@ button.ft-linkbtn { background: none; border: 0; padding: 0; margin: 0; cursor: 
 .about-eyebrow, .about-hero .about-eyebrow { color: #E8D6A8 !important; }
 .contact-hero .lbl { color: #E8D6A8 !important; }
 .about-em-accent, .story-title .about-em-accent { color: #AF4D2B !important; }
+
+/* ── Kenyan-inspired pattern strip under page heroes ───────────
+   Thin woven-style band in the site palette. Pure CSS, no image file. */
+.page-hero::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 8px;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, #C65A35 0 8px, transparent 8px 12px),
+    repeating-linear-gradient(90deg, transparent 0 4px, #C9A96B 4px 8px, transparent 8px 16px),
+    repeating-linear-gradient(90deg, #0E4D34 0 6px, #E8D6A8 6px 12px, #0E4D34 12px 18px, transparent 18px 24px);
+}

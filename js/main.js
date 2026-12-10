@@ -64,10 +64,15 @@
     if (!cnav || !burger || !navOv) return;
 
     // Active nav link
-    const page = location.pathname.split('/').pop() || 'index.html';
+    // Live URLs are clean (/events), local files end in .html (events.html).
+    // Compare bare page names so both forms highlight the right link.
+    const norm = s => (s || '').replace(/^\.?\//, '').replace(/[?#].*$/, '').replace(/\.html$/, '');
+    const here = norm(location.pathname.replace(/\/+$/, '').split('/').pop()) || 'index';
     document.querySelectorAll('.cnav-links a, .nav-ov a[data-nav]').forEach(a => {
-      if (a.getAttribute('href') === page || a.getAttribute('href') === './' + page) {
+      const target = norm(a.getAttribute('href')) || 'index';
+      if (target === here) {
         a.classList.add('active');
+        a.setAttribute('aria-current', 'page');
       }
     });
 
