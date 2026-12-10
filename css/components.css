@@ -1642,7 +1642,8 @@ button.ft-linkbtn { background: none; border: 0; padding: 0; margin: 0; cursor: 
 }
 
 /* ── Facilities & services icon grid (home + rooms) ─────────── */
-.fac-sec { background: #F6F0E3; border-top: 1px solid rgba(14,77,52,.10); border-bottom: 1px solid rgba(14,77,52,.10); }
+.fac-sec { background: #F6F0E3; border-top: 1px solid rgba(14,77,52,.10); border-bottom: 1px solid rgba(14,77,52,.10);
+  padding-top: clamp(2rem, 4vw, 3rem); padding-bottom: clamp(1.5rem, 3vw, 2rem); }
 .fac-head { text-align: center; margin-bottom: clamp(2rem, 5vh, 3rem); }
 .fac-head .lbl { justify-content: center; }
 .fac-grid {

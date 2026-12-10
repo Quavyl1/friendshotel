@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,700;1,300;1,500;1,700&family=Outfit:wght@300;400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/tokens.css?v=2.6">
-<link rel="stylesheet" href="css/components.css?v=2.14">
+<link rel="stylesheet" href="css/components.css?v=2.15">
 <link rel="stylesheet" href="css/footer-simple.css?v=1">
 <script type="application/ld+json">
 {
@@ -132,8 +132,10 @@
 .pathway-desc.is-typing::after{content:"|";margin-left:2px;font-weight:700;color:#AF4D2B;animation:pathCaret 1s steps(1) infinite}
 /* Pinned sequence (desktop and phone): the strip becomes a tall track. The cards stay on screen while the
    visitor scrolls or swipes, one card at a time (Dine, Stay, Gather). When Gather is done, the page carries on. */
-.pw-pinned .pathways-strip{height:325vh;padding:0}
-.pw-pinned .pathways-stage{position:sticky;top:var(--pw-top,0px);height:calc(100vh - var(--pw-top,0px));display:flex;align-items:center;box-sizing:border-box;padding:clamp(1rem,3vh,2rem) var(--gutter)}
+.pw-pinned .pathways-strip{height:auto;padding:0}
+/* The stage is only as tall as its cards. The runway after it gives the scroll distance the animation uses. */
+.pw-pinned .pathways-stage{position:sticky;top:var(--pw-top,0px);display:flex;align-items:center;box-sizing:border-box;padding:clamp(1.5rem,4vh,2.5rem) var(--gutter)}
+.pw-pinned .pathways-strip::after{content:"";display:block;height:100vh}
 .pw-pinned .pathways-grid{width:100%}
 @keyframes pathCaret{50%{opacity:0}}
 
