@@ -374,6 +374,33 @@ button.staff-tab { background: none; border: 0; border-bottom: 2px solid transpa
 .offer-row .staff-btn, .offer-row .offer-row-btn { white-space: nowrap; padding: .42rem .8rem; font-size: .78rem; width: auto; height: auto; border-radius: 999px; }
 .staff-fhint { opacity: .8; }
 </style>
+<style>
+/* ── Readability: this staff page is dark green, so text must be light.
+   The shared tokens are dark text for the light public site, so they are reset here. ── */
+body { background: #0D2818; background-image: none; --text-muted: #E9E4D8; --text-faint: #CFC9BA; }
+.staff-topbar { background: #0A2014; }
+.staff-topbar a, .staff-topbar .staff-logo-tag { color: #E9E4D8 !important; }
+.staff-card, .res-card, .offer-row { background: #16392A; border-color: rgba(246,241,231,.22); }
+.staff-fin, .staff-fta, select.staff-fin { background: #0F2D1F; color: #F6F0E3; border-color: rgba(246,241,231,.35); }
+.staff-fin::placeholder, .staff-fta::placeholder { color: #B9B3A4; opacity: 1; }
+.staff-sub, .staff-title, .res-h { color: #F6F0E3; }
+.staff-sub, .res-sub { color: #E9E4D8; opacity: 1; }
+.staff-logo-tag, .staff-status, .staff-fhint, .staff-save-note, .staff-char-count,
+.res-meta, .res-note, .res-filter-label, .gate-note, .res-empty, .list-count, .list-empty,
+.offer-row-meta, .upload-hint, .upload-text, .date-hint { color: #D9D3C4; opacity: 1; }
+.staff-flbl, .res-body, .res-line, .cat-label-text, .list-count { color: #F6F0E3; }
+.staff-tab { color: #D9D3C4; }
+.staff-tab:hover { color: #F6F0E3; }
+.staff-tab.active { color: #C8A96B; }
+.staff-eyebrow, .staff-view .staff-eyebrow { color: #C8A96B; }
+.staff-btn-ghost { color: #F6F0E3; border-color: rgba(246,241,231,.45); }
+.res-pill { color: #F6F0E3; }
+.res-pill[data-s="pending"] { color: #F5C56B; }
+.res-pill[data-s="confirmed"] { color: #7CF2C0; }
+.res-pill[data-s="checked_in"] { color: #9ED7FF; }
+.res-pill[data-s="checked_out"], .res-pill[data-s="cancelled"], .res-pill[data-s="rejected"] { opacity: 1; color: #D9D3C4; }
+.res-contact a { color: #7CF2C0; }
+</style>
 </head>
 <body class="is-locked">
 
