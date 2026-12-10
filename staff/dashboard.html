@@ -471,7 +471,7 @@ body { background: #0D2818; background-image: none; --text-muted: #E9E4D8; --tex
   <div class="staff-view" data-view="offers">
   <div class="staff-hero">
     <p class="staff-eyebrow">Offers for the website</p>
-    <h1 class="staff-title">Add an offer</h1>
+    <h1 class="staff-title" id="formTitle">Add an offer</h1>
     <p class="staff-sub" id="roleNote">Fill in the boxes below, then press Save as draft. A manager checks it and publishes it to the website.</p>
   </div>
 
@@ -534,6 +534,7 @@ body { background: #0D2818; background-image: none; --text-muted: #E9E4D8; --tex
     <p class="staff-save-note" id="formNote">Fields marked * are required.</p>
 
     <div class="staff-publish-bar" style="display:flex;gap:.6rem;flex-wrap:wrap;justify-content:flex-end;margin-top:1rem">
+      <button type="button" class="staff-btn staff-btn-ghost" id="cancelEditBtn" hidden>Cancel editing</button>
       <button type="button" class="staff-btn staff-btn-ghost" id="saveDraftBtn">Save as draft</button>
       <button type="button" class="staff-btn staff-btn-primary" id="publishBtn" hidden>Publish to website</button>
     </div>
@@ -593,6 +594,9 @@ body { background: #0D2818; background-image: none; --text-muted: #E9E4D8; --tex
   };
   var STATUS_LABELS = { draft: 'Draft · waiting for a manager', published: 'On the website', archived: 'Archived' };
   var role = null;
+  var editingId = null;      // id of the offer being edited, or null when adding
+  var removeImageFlag = false; // true when the user removed the existing photo while editing
+  var offersById = {};
   var uploadedImageData = null;
 
   function $(id) { return document.getElementById(id); }
@@ -617,8 +621,8 @@ body { background: #0D2818; background-image: none; --text-muted: #E9E4D8; --tex
   // ── Who is signed in decides what they can do ──
   function applyRole() {
     var isManager = role === 'manager' || role === 'admin';
-    $('publishBtn').hidden = !isManager;
-    $('roleNote').textContent = isManager
+    $('publishBtn').hidden = !isManager || !!editingId;
+    if (!editingId) $('roleNote').textContent = isManager
       ? 'Save as draft to check it first, or publish it straight to the website.'
       : 'Fill in the boxes below, then press Save as draft. A manager checks it and publishes it to the website.';
   }
@@ -688,7 +692,8 @@ body { background: #0D2818; background-image: none; --text-muted: #E9E4D8; --tex
     });
   }
 
-  $('saveDraftBtn').addEventListener('click', function () { save('draft'); });
+  $('saveDraftBtn').addEventListener('click', function () { if (editingId) saveEdit(); else save('draft'); });
+  $('cancelEditBtn').addEventListener('click', function () { exitEdit(); });
   $('publishBtn').addEventListener('click', function () { save('published'); });
   $('f-desc').addEventListener('input', function () {
     $('descCount').textContent = this.value.length + ' / 180';
@@ -733,6 +738,7 @@ body { background: #0D2818; background-image: none; --text-muted: #E9E4D8; --tex
           return;
         }
         uploadedImageData = dataUrl;
+        removeImageFlag = false;
         $('uploadPreviewImg').src = dataUrl;
         $('uploadPrompt').style.display = 'none';
         $('uploadPreview').classList.add('show');
@@ -746,6 +752,7 @@ body { background: #0D2818; background-image: none; --text-muted: #E9E4D8; --tex
   function removePhoto(e) {
     e.stopPropagation();
     uploadedImageData = null;
+    if (editingId) removeImageFlag = true;
     $('f-image').value = '';
     $('uploadPrompt').style.display = '';
     $('uploadPreview').classList.remove('show');
@@ -755,8 +762,10 @@ body { background: #0D2818; background-image: none; --text-muted: #E9E4D8; --tex
 
   // ── List of offers ──
   function offerActions(o) {
-    if (role !== 'manager' && role !== 'admin') return '';
+    var isManager = role === 'manager' || role === 'admin';
     var out = '';
+    if (isManager || o.status === 'draft') out += '<button type="button" class="staff-btn staff-btn-ghost offer-row-btn" data-act="edit" data-id="' + esc(o.id) + '">Edit</button>';
+    if (!isManager) return out;
     if (o.status === 'draft') out += '<button type="button" class="staff-btn staff-btn-ghost offer-row-btn" data-act="publish" data-id="' + esc(o.id) + '">Publish</button>';
     if (o.status === 'published') out += '<button type="button" class="staff-btn staff-btn-ghost offer-row-btn" data-act="draft" data-id="' + esc(o.id) + '">Take off website</button>';
     out += '<button type="button" class="staff-btn staff-btn-ghost offer-row-btn delete" data-act="delete" data-id="' + esc(o.id) + '">Remove</button>';
@@ -785,6 +794,8 @@ body { background: #0D2818; background-image: none; --text-muted: #E9E4D8; --tex
       role = data.role || role;
       applyRole();
       var list = data.offers || [];
+      offersById = {};
+      list.forEach(function (o) { offersById[o.id] = o; });
       $('listCount').textContent = list.length ? list.length + (list.length === 1 ? ' offer' : ' offers') : 'No offers yet.';
       box.innerHTML = list.length
         ? list.map(offerRow).join('')
@@ -800,6 +811,7 @@ body { background: #0D2818; background-image: none; --text-muted: #E9E4D8; --tex
     var btn = e.target.closest('button[data-act]');
     if (!btn) return;
     var act = btn.dataset.act;
+    if (act === 'edit') { startEdit(btn.dataset.id); return; }
     if (act === 'delete' && !confirm('Remove this offer? It cannot be undone.')) return;
     btn.disabled = true;
     var req = act === 'delete'
@@ -813,6 +825,88 @@ body { background: #0D2818; background-image: none; --text-muted: #E9E4D8; --tex
       btn.disabled = false;
     });
   });
+
+  // ── Edit an existing offer ──
+  // Front desk edits drafts. A manager edits any offer. Status is not changed here: use Publish or Take off website.
+  function startEdit(id) {
+    var o = offersById[id];
+    if (!o) { toast('Refresh the list, then try again.'); return; }
+    editingId = id;
+    removeImageFlag = false;
+    uploadedImageData = null;
+    $('f-title').value = o.title || '';
+    $('f-category').value = o.category || 'chef-special';
+    $('f-desc').value = o.description || '';
+    $('descCount').textContent = $('f-desc').value.length + ' / 180';
+    $('f-price').value = String(o.price || '').replace(/[^\d]/g, '');
+    $('f-start').value = o.startDate || '';
+    $('f-end').value = o.endDate || '';
+    $('f-image').value = '';
+    if (o.imageUrl) {
+      $('uploadPreviewImg').src = o.imageUrl;
+      $('uploadPrompt').style.display = 'none';
+      $('uploadPreview').classList.add('show');
+    } else {
+      $('uploadPrompt').style.display = '';
+      $('uploadPreview').classList.remove('show');
+    }
+    $('formTitle').textContent = 'Edit offer';
+    $('saveDraftBtn').textContent = 'Save changes';
+    $('cancelEditBtn').hidden = false;
+    applyRole();
+    setNote(o.status === 'published'
+      ? 'This offer is on the website. Your changes go live when you save.'
+      : 'Change what you need, then press Save changes.', false);
+    $('offerForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function exitEdit() {
+    editingId = null;
+    removeImageFlag = false;
+    $('formTitle').textContent = 'Add an offer';
+    $('saveDraftBtn').textContent = 'Save as draft';
+    $('cancelEditBtn').hidden = true;
+    resetForm();
+    applyRole();
+  }
+  function saveEdit() {
+    var v = formValues();
+    var problem = validate(v);
+    if (problem) { setNote(problem, true); toast(problem); return; }
+    var payload = {
+      id: editingId,
+      title: v.title,
+      category: v.category,
+      description: v.description,
+      price: v.price,
+      startDate: v.startDate,
+      endDate: v.endDate,
+      ctaType: CATEGORY_CONFIG[v.category].defaultCTA
+    };
+    if (uploadedImageData) payload.imageData = uploadedImageData;
+    else if (removeImageFlag) payload.removeImage = true;
+
+    var buttons = [$('saveDraftBtn'), $('cancelEditBtn')];
+    buttons.forEach(function (b) { b.disabled = true; });
+    setNote('Saving…', false);
+    FCHStaff.callFunction('offers', 'update', payload).then(function () {
+      toast('Changes saved.');
+      exitEdit();
+      loadOffers();
+    }).catch(function (err) {
+      var msg;
+      if (err.status === 403 && err.body && err.body.detail === 'published_requires_manager') msg = 'Only a manager can change an offer that is already on the website.';
+      else if (err.status === 403) msg = 'You cannot change this offer.';
+      else if (err.status === 404) msg = 'This offer no longer exists. Refresh the list.';
+      else if (err.status === 400 && err.body && err.body.detail === 'dates') msg = 'Check the dates. The end date must be on or after the start date.';
+      else if (err.status === 400 && err.body && err.body.error === 'invalid_image') msg = 'That photo could not be used. Try a JPG or PNG.';
+      else if (err.status === 401) msg = 'Your session ended. Please sign in again.';
+      else msg = 'Something went wrong and the changes were not saved. Check your connection and try again.';
+      setNote(msg, true);
+      toast(msg);
+    }).then(function () {
+      buttons.forEach(function (b) { b.disabled = false; });
+    });
+  }
 
   // staff-auth.js calls window.FCHReservations once sign-in is confirmed (and on sign-out).
   // The bookings list (staff-bookings.js) loads first, so chain to it and also load offers.

@@ -1,7 +1,7 @@
 // Offers (replaces the Make offer webhooks).
 // GET  /functions/v1/offers                        → published offers inside their date window (public, RLS enforced)
 // POST /functions/v1/offers  Authorization: Bearer <staff token>
-//      actions: list (any active staff) | create, set_status (manager or admin)
+//      actions: list (any active staff) | create, update (front desk: drafts only; manager or admin: any), set_status (manager or admin), delete (manager or admin)
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const CORS = {
@@ -169,6 +169,82 @@ Deno.serve(async (req) => {
           return json({ error: "server_error" }, 500);
         }
         return json({ offer: shape(data) }, 201);
+      }
+
+      case "update": {
+        // Edits an existing offer. Front desk may edit drafts only, and the status does not change.
+        // A manager or admin may edit any offer. Use set_status to publish or take an offer off the website.
+        if (!canDraft) return json({ error: "forbidden" }, 403);
+        if (!UUID.test(String(b.id ?? ""))) return json({ error: "invalid_request" }, 400);
+        const { data: row, error: selErr } = await service.from("offers").select("id, status, image_path").eq("id", b.id).maybeSingle();
+        if (selErr) throw selErr;
+        if (!row) return json({ error: "not_found" }, 404);
+        if (!canWrite && row.status !== "draft") return json({ error: "forbidden", detail: "published_requires_manager" }, 403);
+
+        const title = str(b.title, 120);
+        const description = str(b.description, 400);
+        const category = String(b.category ?? "");
+        const cta = String(b.ctaType ?? "check-availability");
+        const start = b.startDate ? String(b.startDate) : null;
+        const end = b.endDate ? String(b.endDate) : null;
+        if (title.length < 2 || description.length < 2) return json({ error: "invalid_request", detail: "title_and_description" }, 400);
+        if (!CATEGORIES.includes(category) || !CTAS.includes(cta)) {
+          return json({ error: "invalid_request", detail: "category_or_cta" }, 400);
+        }
+        if ((start && !ISO.test(start)) || (end && !ISO.test(end)) || (start && end && end < start)) {
+          return json({ error: "invalid_request", detail: "dates" }, 400);
+        }
+
+        // Photo: a new photo replaces the old one, removeImage clears it, and neither keeps the current photo.
+        let image: { bytes: Uint8Array; type: string } | null = null;
+        if (b.imageData) {
+          image = decodeImage(String(b.imageData));
+          if (!image) return json({ error: "invalid_image" }, 400);
+        }
+        let imagePath: string | null | undefined = undefined; // undefined = leave the column alone
+        let newImagePath: string | null = null;
+        if (image) {
+          newImagePath = `${row.id}-${crypto.randomUUID()}.${IMAGE_TYPES[image.type]}`;
+          const { error: upErr } = await service.storage
+            .from("offer-images")
+            .upload(newImagePath, image.bytes, { contentType: image.type, upsert: false });
+          if (upErr) {
+            console.error("offer image upload", upErr);
+            return json({ error: "image_upload_failed" }, 500);
+          }
+          imagePath = newImagePath;
+        } else if (b.removeImage === true) {
+          imagePath = null;
+        }
+
+        const patch: Record<string, unknown> = {
+          title,
+          category,
+          description,
+          price_text: str(b.price, 40),
+          start_date: start,
+          end_date: end,
+          cta_type: cta,
+        };
+        if (imagePath !== undefined) patch.image_path = imagePath;
+
+        const { data, error } = await service.from("offers").update(patch)
+          .eq("id", row.id)
+          .select("id, title, category, description, price_text, start_date, end_date, image_path, cta_type, status, created_at")
+          .maybeSingle();
+        if (error || !data) {
+          if (newImagePath) await service.storage.from("offer-images").remove([newImagePath]);
+          if (error) {
+            console.error("offer update", error);
+            return json({ error: "server_error" }, 500);
+          }
+          return json({ error: "not_found" }, 404);
+        }
+        // Remove the old photo only after the offer points at the new one.
+        if (imagePath !== undefined && row.image_path && row.image_path !== imagePath) {
+          await service.storage.from("offer-images").remove([row.image_path]);
+        }
+        return json({ offer: shape(data) });
       }
 
       case "set_status": {
