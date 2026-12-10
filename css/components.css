@@ -1640,3 +1640,27 @@ button.ft-linkbtn { background: none; border: 0; padding: 0; margin: 0; cursor: 
     repeating-linear-gradient(90deg, transparent 0 4px, #C9A96B 4px 8px, transparent 8px 16px),
     repeating-linear-gradient(90deg, #0E4D34 0 6px, #E8D6A8 6px 12px, #0E4D34 12px 18px, transparent 18px 24px);
 }
+
+/* ── Facilities & services icon grid (home + rooms) ─────────── */
+.fac-sec { background: #F6F0E3; border-top: 1px solid rgba(14,77,52,.10); border-bottom: 1px solid rgba(14,77,52,.10); }
+.fac-head { text-align: center; margin-bottom: clamp(2rem, 5vh, 3rem); }
+.fac-head .lbl { justify-content: center; }
+.fac-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(.75rem, 2vw, 1.25rem);
+}
+@media (max-width: 900px) { .fac-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.fac-card {
+  background: #fff; border: 1px solid rgba(14,77,52,.07); border-radius: 16px;
+  padding: clamp(1.4rem, 3vw, 2rem) 1rem;
+  display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center;
+  box-shadow: 0 1px 2px rgba(14,77,52,.05), 0 8px 24px rgba(14,77,52,.06);
+}
+.fac-ic {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: #FBEAE3; color: #AF4D2B;
+  display: grid; place-items: center;
+}
+.fac-ic svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.fac-name { font-size: .98rem; font-weight: 600; color: #252824; line-height: 1.3; }
