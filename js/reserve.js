@@ -270,7 +270,7 @@
     flag(isValidPhone(phoneEl.value.trim()), 'phone', phoneEl);
 
     var em = emailEl.value.trim();
-    flag(!em || isValidEmail(em), 'email', emailEl);
+    flag(isValidEmail(em), 'email', emailEl);
 
     return { ok: !first, firstEl: first };
   }
@@ -497,6 +497,7 @@
     name_required: 'Please enter your full name.',
     phone_required: 'Please check your phone number.',
     invalid_email: 'Please check your email address.',
+    email_required: 'Please enter your email address.',
     room_required: 'Please choose a room or unit.',
     invalid_request: 'We could not accept that request. Please check the details and try again.'
   };

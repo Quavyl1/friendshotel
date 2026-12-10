@@ -1,7 +1,7 @@
 // POST /functions/v1/booking-request
 // Creates a PENDING reservation with a 24-hour hold. Staff confirm it later.
 // No payment is taken. Body: { room_type (slug), check_in, check_out, adults, children,
-//   first_name, last_name, email?, phone, special_requests?, stay_type, property_location? }
+//   first_name, last_name, email, phone, special_requests?, stay_type, property_location? }
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const CORS = {
@@ -60,7 +60,8 @@ Deno.serve(async (req) => {
   }
   if (firstName.length < 2) return json({ error: "name_required" }, 400);
   if (phone.replace(/\D/g, "").length < 9) return json({ error: "phone_required" }, 400);
-  if (email && !EMAIL.test(email)) return json({ error: "invalid_email" }, 400);
+  if (!email) return json({ error: "email_required" }, 400);
+  if (!EMAIL.test(email)) return json({ error: "invalid_email" }, 400);
 
   const specialRequests = [location ? `Location: ${location}.` : "", notes].filter(Boolean).join(" ");
 

@@ -335,12 +335,12 @@
               <input type="tel" id="fchb-phone" autocomplete="tel" inputmode="tel" value="+254 " placeholder="+254 7XX XXX XXX">
             </label>
             <label class="rsv-field">
-              <span class="rsv-lbl">Email <em>optional</em></span>
-              <input type="email" spellcheck="false" id="fchb-email" autocomplete="email" inputmode="email" placeholder="jane@example.com">
+              <span class="rsv-lbl">Email</span>
+              <input type="email" spellcheck="false" id="fchb-email" autocomplete="email" inputmode="email" placeholder="jane@example.com" required aria-required="true">
             </label>
           </div>
           <div class="rsv-err" aria-live="polite" id="err-phone">Enter a phone number we can reach on WhatsApp.</div>
-          <div class="rsv-err" aria-live="polite" id="err-email">That email doesn't look right.</div>
+          <div class="rsv-err" aria-live="polite" id="err-email">Enter an email address we can reach you on.</div>
 
           <button type="button" class="rsv-add" id="fchbAddReq" aria-expanded="false" aria-controls="fchb-requests-wrap">+ Add a special request</button>
           <div class="rsv-fold" id="fchb-requests-wrap" hidden>
