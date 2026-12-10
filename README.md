@@ -117,8 +117,8 @@ To provide quality, affordable, safe, and comfortable accommodation through pers
 - `about.html`: Hotel story, Vision & Mission, F.R.I.E.N.D.S core values, and establishments network
 - `explore.html`: Siaya County guide (Kit Mikayi, Lake Victoria, Ndere Island, Kogelo)
 - `contact.html`: Official contacts, WhatsApp direct links, and step-by-step driving directions
-- `staff/dashboard.html`: Staff bookings dashboard. Lists every request from the website booking form, with confirm, reject, check-in and check-out actions
-- `staff/offers.html`: Staff Offers page (front desk saves drafts, a manager publishes)
+- `staff/dashboard.html`: Staff dashboard with two tabs. **Bookings** lists every request from the website booking form, with confirm, reject, check-in and check-out actions. **Offers** lets front desk save drafts and a manager publish, including a photo upload
+- `staff/offers.html`: Redirects to the Offers tab of `staff/dashboard.html` (kept so old links work)
 - `netlify.toml`: Deployment and security headers configuration
 
 ---

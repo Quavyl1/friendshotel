@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0D2818">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Bookings · Friends Countryside Staff</title>
+<title>Staff dashboard · Friends Countryside</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700&family=Outfit:wght@300;400;500;600;700&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
@@ -325,14 +325,61 @@ body.is-locked .staff-topbar, body.is-locked .staff-wrap { display: none !import
 .res-result { margin: 12px 0; font-size: .9rem; color: #7CF2C0; }
 .res-result[hidden] { display: none; }
 @media (max-width: 640px) { .book-grid { grid-template-columns: 1fr; } }
+/* ── Stage 4: sign-in gate and reservations ── */
+.staff-gate { position: fixed; inset: 0; z-index: 500; display: none; place-items: center; padding: 1.25rem; background: #0D2818; }
+body.is-locked .staff-gate { display: grid; }
+body.is-locked .staff-topbar, body.is-locked .staff-wrap { display: none !important; }
+.gate-card { width: min(420px, 100%); display: grid; gap: 10px; }
+.gate-card label { font-size: .85rem; }
+.gate-card .staff-fin { width: 100%; }
+.gate-title { margin: 0 0 6px; font-size: 1.5rem; font-family: 'Cormorant Garamond', serif; }
+.gate-note { margin: 4px 0 0; font-size: .78rem; opacity: .7; }
+.gate-error { margin: 0; font-size: .85rem; color: #FF9C84; }
+.gate-error[hidden] { display: none; }
+.res-tools { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
+.res-filter-label { font-size: .85rem; opacity: .8; }
+.res-toast { min-height: 0; margin: 0 0 10px; font-size: .88rem; }
+.res-toast:empty { display: none; }
+.res-empty { opacity: .7; }
+.res-card { border: 1px solid rgba(247,244,238,.1); border-radius: 14px; padding: 16px; margin-bottom: 12px; background: rgba(247,244,238,.03); }
+.res-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; margin-bottom: 8px; }
+.res-ref { font-family: 'DM Mono', monospace; font-size: .85rem; letter-spacing: .04em; }
+.res-pill { font-size: .7rem; padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(247,244,238,.2); text-transform: uppercase; letter-spacing: .06em; }
+.res-pill[data-s="pending"] { color: #F5C56B; border-color: rgba(245,197,107,.5); }
+.res-pill[data-s="expired"] { color: #f87171; border-color: rgba(248,113,113,.5); }
+.res-pill[data-s="confirmed"] { color: #7CF2C0; border-color: rgba(124,242,192,.5); }
+.res-pill[data-s="checked_in"] { color: #9ED7FF; border-color: rgba(158,215,255,.5); }
+.res-pill[data-s="checked_out"], .res-pill[data-s="cancelled"], .res-pill[data-s="rejected"] { opacity: .6; }
+.res-body { display: grid; gap: 4px; font-size: .9rem; }
+.res-line { margin: 0; }
+.res-meta, .res-note { font-size: .82rem; opacity: .8; }
+.res-contact a { color: #7CF2C0; }
+.res-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 12px; }
+.res-h { margin: 0 0 4px; font-size: 1.25rem; font-family: 'Cormorant Garamond', serif; }
+.res-sub { margin: 0 0 14px; font-size: .85rem; opacity: .75; }
+.book-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.book-grid label { display: grid; gap: 6px; font-size: .85rem; }
+.book-grid .full { grid-column: 1 / -1; }
+.book-grid .staff-fin, .book-grid .staff-fta { width: 100%; }
+.res-result { margin: 12px 0; font-size: .9rem; color: #7CF2C0; }
+.res-result[hidden] { display: none; }
+@media (max-width: 640px) { .book-grid { grid-template-columns: 1fr; } }
+
+/* Tabs: a real button needs its default look removed */
+button.staff-tab { background: none; border: 0; border-bottom: 2px solid transparent; font-family: inherit; }
 </style>
 <style>[hidden]{display:none !important}</style>
+<style>
+.offer-row .res-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+.offer-row .staff-btn, .offer-row .offer-row-btn { white-space: nowrap; padding: .42rem .8rem; font-size: .78rem; width: auto; height: auto; border-radius: 999px; }
+.staff-fhint { opacity: .8; }
+</style>
 </head>
 <body class="is-locked">
 
 <div id="staffGate" class="staff-gate">
   <form id="gateForm" class="staff-card gate-card" novalidate>
-    <p class="staff-eyebrow">Staff only</p>
+    <p class="staff-eyebrow">Friends Countryside · Staff</p>
     <h1 class="gate-title">Sign in to the staff dashboard</h1>
     <label for="gateEmail">Email</label>
     <input class="staff-fin" type="email" id="gateEmail" autocomplete="username" required>
@@ -340,18 +387,16 @@ body.is-locked .staff-topbar, body.is-locked .staff-wrap { display: none !import
     <input class="staff-fin" type="password" id="gatePassword" autocomplete="current-password" required>
     <p class="gate-error" id="gateError" role="alert" hidden></p>
     <button type="submit" class="staff-btn staff-btn-primary" id="gateSubmit">Sign in</button>
-    <p class="gate-note">Accounts are created by the hotel manager. Your session ends when you close this tab.</p>
+    <p class="gate-note">Forgot your password? Ask the hotel manager. Your session ends when you close this tab.</p>
   </form>
 </div>
 
 <div class="staff-topbar">
   <div>
     <div class="staff-logo">Friends <em>Countryside</em></div>
-    <span class="staff-logo-tag">Bookings</span>
+    <span class="staff-logo-tag">Staff dashboard</span>
   </div>
   <div class="staff-topbar-right">
-    <div class="staff-status"><span class="status-dot"></span> Connected</div>
-    <a href="./offers.html" style="font-size:.82rem;color:var(--text-muted);text-decoration:none">Offers</a>
     <button type="button" class="staff-btn staff-btn-ghost" id="signOutBtn" hidden>Sign out</button>
     <a href="../index.html" style="font-size:.82rem;color:var(--text-muted);text-decoration:none">View site →</a>
   </div>
@@ -359,13 +404,19 @@ body.is-locked .staff-topbar, body.is-locked .staff-wrap { display: none !import
 
 <div class="staff-wrap">
 
+  <nav class="staff-tabs" role="tablist" aria-label="Staff sections">
+    <button type="button" class="staff-tab active" role="tab" aria-selected="true" data-tab="bookings">Bookings</button>
+    <button type="button" class="staff-tab" role="tab" aria-selected="false" data-tab="offers">Offers</button>
+  </nav>
+
+  <div class="staff-view active" data-view="bookings">
   <div class="staff-hero">
     <p class="staff-eyebrow">Booking requests</p>
     <h1 class="staff-title">Requests from the website booking form.</h1>
     <p class="staff-sub">Each request arrives here and also opens as a WhatsApp message. Confirm or reject it, then check guests in and out.</p>
   </div>
 
-  <div class="staff-view active" data-view="reservations">
+  <div>
     <div class="staff-card">
       <div class="list-toolbar">
         <p class="list-count" id="resCount">Loading reservations…</p>
@@ -388,9 +439,368 @@ body.is-locked .staff-topbar, body.is-locked .staff-wrap { display: none !import
     </div>
   </div>
 
+  </div>
+
+  <div class="staff-view" data-view="offers">
+  <div class="staff-hero">
+    <p class="staff-eyebrow">Offers for the website</p>
+    <h1 class="staff-title">Add an offer</h1>
+    <p class="staff-sub" id="roleNote">Fill in the boxes below, then press Save as draft. A manager checks it and publishes it to the website.</p>
+  </div>
+
+  <form id="offerForm" class="staff-card" novalidate>
+
+    <div class="staff-fg">
+      <label class="staff-flbl" for="f-title">Offer name <span class="req">*</span></label>
+      <input class="staff-fin" type="text" id="f-title" placeholder="e.g. Mother's Day Family Lunch" maxlength="120" required>
+    </div>
+
+    <div class="staff-fg">
+      <label class="staff-flbl" for="f-category">What kind of offer is it? <span class="req">*</span></label>
+      <select class="staff-fin" id="f-category" required>
+        <option value="chef-special">Chef special (food)</option>
+        <option value="sunday-family">Sunday family meal</option>
+        <option value="seasonal">Seasonal offer</option>
+        <option value="event">Event</option>
+        <option value="room-package">Room package</option>
+        <option value="happy-hour">Happy hour</option>
+        <option value="corporate">Corporate rate</option>
+      </select>
+    </div>
+
+    <div class="staff-fg">
+      <label class="staff-flbl" for="f-desc">Description <span class="req">*</span></label>
+      <textarea class="staff-fta" id="f-desc" rows="3" maxlength="180" placeholder="One or two sentences. What is it, and what is included?" required></textarea>
+      <div class="staff-char-count" id="descCount">0 / 180</div>
+    </div>
+
+    <div class="staff-row2">
+      <div class="staff-fg">
+        <label class="staff-flbl" for="f-price">Price in Ksh <span class="staff-fhint">. Numbers only</span></label>
+        <input class="staff-fin" type="text" inputmode="numeric" id="f-price" placeholder="e.g. 2500" maxlength="12">
+      </div>
+      <div class="staff-fg">
+        <label class="staff-flbl" for="f-start">Starts <span class="req">*</span></label>
+        <input class="staff-fin" type="date" id="f-start" required>
+      </div>
+      <div class="staff-fg">
+        <label class="staff-flbl" for="f-end">Ends <span class="staff-fhint">. Leave empty if it runs until removed</span></label>
+        <input class="staff-fin" type="date" id="f-end">
+      </div>
+    </div>
+
+    <div class="staff-fg">
+      <label class="staff-flbl">Photo <span class="staff-fhint">. Optional. Any phone photo works; we resize it</span></label>
+      <div class="upload-zone" id="uploadZone">
+        <input type="file" id="f-image" accept="image/jpeg,image/png,image/webp">
+        <div id="uploadPrompt">
+          <p class="upload-text">Tap or click to choose a photo</p>
+          <p class="upload-hint">JPG, PNG or WEBP</p>
+        </div>
+        <div class="upload-preview" id="uploadPreview">
+          <img id="uploadPreviewImg" src="" alt="Photo preview">
+          <div class="upload-preview-remove" id="uploadRemove" role="button" tabindex="0" aria-label="Remove photo">×</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="staff-save-note" id="formNote">Fields marked * are required.</p>
+
+    <div class="staff-publish-bar" style="display:flex;gap:.6rem;flex-wrap:wrap;justify-content:flex-end;margin-top:1rem">
+      <button type="button" class="staff-btn staff-btn-ghost" id="saveDraftBtn">Save as draft</button>
+      <button type="button" class="staff-btn staff-btn-primary" id="publishBtn" hidden>Publish to website</button>
+    </div>
+  </form>
+
+  <div class="staff-card" style="margin-top:1.5rem">
+    <div class="list-toolbar">
+      <p class="list-count" id="listCount">Loading offers…</p>
+      <button type="button" class="staff-btn staff-btn-ghost" id="refreshListBtn">Refresh</button>
+    </div>
+    <div id="offersList"></div>
+  </div>
+
+  </div>
+
 </div>
 
-<script src="./js/staff-auth.js?v=4"></script>
-<script src="./js/staff-bookings.js?v=1"></script>
+<div id="staffToast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  // Tabs: Bookings / Offers. Remembers the tab in the URL hash (#offers).
+  function show(name) {
+    document.querySelectorAll('.staff-tab').forEach(function (t) {
+      var on = t.dataset.tab === name;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('.staff-view').forEach(function (v) {
+      v.classList.toggle('active', v.dataset.view === name);
+    });
+    if (history.replaceState) history.replaceState(null, '', '#' + name);
+  }
+  document.querySelectorAll('.staff-tab').forEach(function (t) {
+    t.addEventListener('click', function () { show(t.dataset.tab); });
+  });
+  if (location.hash === '#offers') show('offers');
+})();
+</script>
+<script src="./js/staff-bookings.js?v=2"></script>
+<script>
+(function () {
+  'use strict';
+
+  var CATEGORY_CONFIG = {
+    'chef-special':  { defaultCTA: 'order-whatsapp' },
+    'sunday-family': { defaultCTA: 'reserve-table' },
+    'seasonal':      { defaultCTA: 'book-now' },
+    'event':         { defaultCTA: 'reserve-table' },
+    'room-package':  { defaultCTA: 'check-availability' },
+    'happy-hour':    { defaultCTA: 'call-reserve' },
+    'corporate':     { defaultCTA: 'enquire-now' }
+  };
+  var CATEGORY_LABELS = {
+    'chef-special': 'Chef special', 'sunday-family': 'Sunday family meal', 'seasonal': 'Seasonal offer',
+    'event': 'Event', 'room-package': 'Room package', 'happy-hour': 'Happy hour', 'corporate': 'Corporate rate'
+  };
+  var STATUS_LABELS = { draft: 'Draft · waiting for a manager', published: 'On the website', archived: 'Archived' };
+  var role = null;
+  var uploadedImageData = null;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function toast(msg) {
+    var t = $('staffToast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(function () { t.classList.remove('show'); }, 4200);
+  }
+  function setNote(msg, isError) {
+    var n = $('formNote');
+    n.textContent = msg;
+    n.style.color = isError ? '#FF9C84' : '';
+  }
+
+  // ── Who is signed in decides what they can do ──
+  function applyRole() {
+    var isManager = role === 'manager' || role === 'admin';
+    $('publishBtn').hidden = !isManager;
+    $('roleNote').textContent = isManager
+      ? 'Save as draft to check it first, or publish it straight to the website.'
+      : 'Fill in the boxes below, then press Save as draft. A manager checks it and publishes it to the website.';
+  }
+
+  // ── Form ──
+  function formValues() {
+    return {
+      title: $('f-title').value.trim(),
+      category: $('f-category').value,
+      description: $('f-desc').value.trim(),
+      price: $('f-price').value.replace(/[^\d]/g, ''),
+      startDate: $('f-start').value,
+      endDate: $('f-end').value || ''
+    };
+  }
+  function validate(v) {
+    if (v.title.length < 2) return 'Type a name for the offer.';
+    if (v.description.length < 2) return 'Write a short description.';
+    if (!v.startDate) return 'Choose a start date.';
+    if (v.endDate && v.endDate < v.startDate) return 'The end date is before the start date.';
+    return null;
+  }
+  function resetForm() {
+    $('offerForm').reset();
+    uploadedImageData = null;
+    $('f-image').value = '';
+    $('uploadPrompt').style.display = '';
+    $('uploadPreview').classList.remove('show');
+    $('descCount').textContent = '0 / 180';
+    setNote('Fields marked * are required.', false);
+  }
+
+  function save(status) {
+    var v = formValues();
+    var problem = validate(v);
+    if (problem) { setNote(problem, true); toast(problem); return; }
+    var payload = {
+      title: v.title,
+      category: v.category,
+      description: v.description,
+      price: v.price,
+      startDate: v.startDate,
+      endDate: v.endDate,
+      ctaType: CATEGORY_CONFIG[v.category].defaultCTA,
+      status: status
+    };
+    if (uploadedImageData) payload.imageData = uploadedImageData;
+
+    var buttons = [$('saveDraftBtn'), $('publishBtn')];
+    buttons.forEach(function (b) { b.disabled = true; });
+    setNote('Saving…', false);
+    FCHStaff.callFunction('offers', 'create', payload).then(function () {
+      resetForm();
+      toast(status === 'published' ? 'Published. It is now on the website.' : 'Saved as a draft. A manager will check it.');
+      loadOffers();
+    }).catch(function (err) {
+      var msg;
+      if (err.status === 403) msg = 'Only a manager can publish. Your offer was not saved. Use Save as draft.';
+      else if (err.status === 400 && err.body && err.body.detail === 'dates') msg = 'Check the dates. The end date must be on or after the start date.';
+      else if (err.status === 400 && err.body && err.body.error === 'invalid_image') msg = 'That photo could not be used. Try a JPG or PNG.';
+      else if (err.status === 401) msg = 'Your session ended. Please sign in again.';
+      else msg = 'Something went wrong and the offer was not saved. Check your connection and try again.';
+      setNote(msg, true);
+      toast(msg);
+    }).then(function () {
+      buttons.forEach(function (b) { b.disabled = false; });
+    });
+  }
+
+  $('saveDraftBtn').addEventListener('click', function () { save('draft'); });
+  $('publishBtn').addEventListener('click', function () { save('published'); });
+  $('f-desc').addEventListener('input', function () {
+    $('descCount').textContent = this.value.length + ' / 180';
+  });
+
+  // ── Photo: phone photos are big, so resize before upload ──
+  function shrinkImage(img) {
+    var MAX_BYTES = 2 * 1024 * 1024;
+    var longSides = [1600, 1200, 900];
+    var qualities = [0.85, 0.75, 0.6];
+    var longest = Math.max(img.naturalWidth, img.naturalHeight);
+    if (!longest) return null;
+    for (var si = 0; si < longSides.length; si++) {
+      var scale = Math.min(1, longSides[si] / longest);
+      var w = Math.max(1, Math.round(img.naturalWidth * scale));
+      var h = Math.max(1, Math.round(img.naturalHeight * scale));
+      var canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      var ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, w, h);
+      for (var qi = 0; qi < qualities.length; qi++) {
+        var url = canvas.toDataURL('image/jpeg', qualities[qi]);
+        var bytes = Math.floor((url.length - url.indexOf(',') - 1) * 3 / 4);
+        if (bytes <= MAX_BYTES) return url;
+      }
+    }
+    return null;
+  }
+  function handleFile(file) {
+    if (!file.type.startsWith('image/')) { toast('Please choose a photo file.'); $('f-image').value = ''; return; }
+    var reader = new FileReader();
+    reader.onload = function (e) {
+      var img = new Image();
+      img.onload = function () {
+        var dataUrl = shrinkImage(img);
+        if (!dataUrl) {
+          $('f-image').value = '';
+          toast('This photo is too large, even after resizing. Try a different one.');
+          return;
+        }
+        uploadedImageData = dataUrl;
+        $('uploadPreviewImg').src = dataUrl;
+        $('uploadPrompt').style.display = 'none';
+        $('uploadPreview').classList.add('show');
+      };
+      img.onerror = function () { $('f-image').value = ''; toast('Could not read that photo. Try a JPG or PNG.'); };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+  $('f-image').addEventListener('change', function () { if (this.files && this.files[0]) handleFile(this.files[0]); });
+  function removePhoto(e) {
+    e.stopPropagation();
+    uploadedImageData = null;
+    $('f-image').value = '';
+    $('uploadPrompt').style.display = '';
+    $('uploadPreview').classList.remove('show');
+  }
+  $('uploadRemove').addEventListener('click', removePhoto);
+  $('uploadRemove').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') removePhoto(e); });
+
+  // ── List of offers ──
+  function offerActions(o) {
+    if (role !== 'manager' && role !== 'admin') return '';
+    var out = '';
+    if (o.status === 'draft') out += '<button type="button" class="staff-btn staff-btn-ghost offer-row-btn" data-act="publish" data-id="' + esc(o.id) + '">Publish</button>';
+    if (o.status === 'published') out += '<button type="button" class="staff-btn staff-btn-ghost offer-row-btn" data-act="draft" data-id="' + esc(o.id) + '">Take off website</button>';
+    out += '<button type="button" class="staff-btn staff-btn-ghost offer-row-btn delete" data-act="delete" data-id="' + esc(o.id) + '">Remove</button>';
+    return out;
+  }
+  function offerRow(o) {
+    var img = o.imageUrl
+      ? '<img class="offer-row-img" src="' + esc(o.imageUrl) + '" alt="">'
+      : '<div class="offer-row-img" style="display:flex;align-items:center;justify-content:center;color:var(--text-faint);font-size:.6rem">No photo</div>';
+    var meta = [CATEGORY_LABELS[o.category] || o.category];
+    if (o.price) meta.push('Ksh ' + Number(String(o.price).replace(/[^\d]/g, '') || 0).toLocaleString('en-KE'));
+    if (o.startDate) meta.push(o.startDate + (o.endDate ? ' to ' + o.endDate : ' onwards'));
+    return '<div class="offer-row">' + img +
+      '<div class="offer-row-body">' +
+        '<div class="offer-row-title">' + esc(o.title) + '</div>' +
+        '<div class="offer-row-meta">' + esc(meta.join(' · ')) + '</div>' +
+        '<div class="res-actions">' + offerActions(o) + '</div>' +
+      '</div>' +
+      '<span class="offer-row-status ' + esc(o.status) + '">' + esc(STATUS_LABELS[o.status] || o.status) + '</span>' +
+    '</div>';
+  }
+  function loadOffers() {
+    var box = $('offersList');
+    $('listCount').textContent = 'Loading offers…';
+    return FCHStaff.callFunction('offers', 'list').then(function (data) {
+      role = data.role || role;
+      applyRole();
+      var list = data.offers || [];
+      $('listCount').textContent = list.length ? list.length + (list.length === 1 ? ' offer' : ' offers') : 'No offers yet.';
+      box.innerHTML = list.length
+        ? list.map(offerRow).join('')
+        : '<p class="list-empty">Offers you add will appear here.</p>';
+    }).catch(function () {
+      $('listCount').textContent = 'Could not load offers.';
+      box.innerHTML = '<p class="list-empty">Check your connection, then press Refresh.</p>';
+    });
+  }
+  $('refreshListBtn').addEventListener('click', loadOffers);
+
+  $('offersList').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    var act = btn.dataset.act;
+    if (act === 'delete' && !confirm('Remove this offer? It cannot be undone.')) return;
+    btn.disabled = true;
+    var req = act === 'delete'
+      ? FCHStaff.callFunction('offers', 'delete', { id: btn.dataset.id })
+      : FCHStaff.callFunction('offers', 'set_status', { id: btn.dataset.id, status: act === 'publish' ? 'published' : 'draft' });
+    req.then(function () {
+      toast(act === 'delete' ? 'Offer removed.' : (act === 'publish' ? 'Published. It is now on the website.' : 'Taken off the website.'));
+      loadOffers();
+    }).catch(function () {
+      toast('Something went wrong. Please try again.');
+      btn.disabled = false;
+    });
+  });
+
+  // staff-auth.js calls window.FCHReservations once sign-in is confirmed (and on sign-out).
+  // The bookings list (staff-bookings.js) loads first, so chain to it and also load offers.
+  var bookingsHook = window.FCHReservations || {};
+  window.FCHReservations = {
+    init: function () { if (bookingsHook.init) bookingsHook.init(); loadOffers(); },
+    lock: function () {
+      if (bookingsHook.lock) bookingsHook.lock();
+      role = null; $('offersList').innerHTML = ''; $('listCount').textContent = '';
+    }
+  };
+
+  applyRole();
+})();
+</script>
+<script src="./js/staff-auth.js?v=5"></script>
 </body>
 </html>
