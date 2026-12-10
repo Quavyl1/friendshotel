@@ -597,6 +597,7 @@ body { background: #0D2818; background-image: none; --text-muted: #E9E4D8; --tex
   var editingId = null;      // id of the offer being edited, or null when adding
   var removeImageFlag = false; // true when the user removed the existing photo while editing
   var offersById = {};
+  var editingPrice = '';       // the price text as saved, so an untouched price is sent unchanged
   var uploadedImageData = null;
 
   function $(id) { return document.getElementById(id); }
@@ -639,6 +640,7 @@ body { background: #0D2818; background-image: none; --text-muted: #E9E4D8; --tex
     };
   }
   function validate(v) {
+    if (!v.category) return 'Choose what kind of offer it is.';
     if (v.title.length < 2) return 'Type a name for the offer.';
     if (v.description.length < 2) return 'Write a short description.';
     if (!v.startDate) return 'Choose a start date.';
@@ -692,7 +694,15 @@ body { background: #0D2818; background-image: none; --text-muted: #E9E4D8; --tex
     });
   }
 
-  $('saveDraftBtn').addEventListener('click', function () { if (editingId) saveEdit(); else save('draft'); });
+  $('saveDraftBtn').addEventListener('click', function () {
+    try {
+      if (editingId) saveEdit(); else save('draft');
+    } catch (err) {
+      console.error(err);
+      setNote('Something went wrong and the changes were not saved. Refresh the page and try again.', true);
+      toast('Something went wrong and the changes were not saved.');
+    }
+  });
   $('cancelEditBtn').addEventListener('click', function () { exitEdit(); });
   $('publishBtn').addEventListener('click', function () { save('published'); });
   $('f-desc').addEventListener('input', function () {
@@ -835,7 +845,8 @@ body { background: #0D2818; background-image: none; --text-muted: #E9E4D8; --tex
     removeImageFlag = false;
     uploadedImageData = null;
     $('f-title').value = o.title || '';
-    $('f-category').value = o.category || 'chef-special';
+    $('f-category').value = o.category || '';
+    editingPrice = o.price || '';
     $('f-desc').value = o.description || '';
     $('descCount').textContent = $('f-desc').value.length + ' / 180';
     $('f-price').value = String(o.price || '').replace(/[^\d]/g, '');
@@ -854,13 +865,19 @@ body { background: #0D2818; background-image: none; --text-muted: #E9E4D8; --tex
     $('saveDraftBtn').textContent = 'Save changes';
     $('cancelEditBtn').hidden = false;
     applyRole();
-    setNote(o.status === 'published'
-      ? 'This offer is on the website. Your changes go live when you save.'
-      : 'Change what you need, then press Save changes.', false);
+    var oldCategory = !$('f-category').value;
+    if (oldCategory) {
+      setNote('This offer was saved with an old category. Choose the kind of offer, then press Save changes.', true);
+    } else {
+      setNote(o.status === 'published'
+        ? 'This offer is on the website. Your changes go live when you save.'
+        : 'Change what you need, then press Save changes.', false);
+    }
     $('offerForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function exitEdit() {
     editingId = null;
+    editingPrice = '';
     removeImageFlag = false;
     $('formTitle').textContent = 'Add an offer';
     $('saveDraftBtn').textContent = 'Save as draft';
@@ -877,7 +894,7 @@ body { background: #0D2818; background-image: none; --text-muted: #E9E4D8; --tex
       title: v.title,
       category: v.category,
       description: v.description,
-      price: v.price,
+      price: (v.price === editingPrice.replace(/[^\d]/g, '') ? editingPrice : v.price),
       startDate: v.startDate,
       endDate: v.endDate,
       ctaType: CATEGORY_CONFIG[v.category].defaultCTA
@@ -900,6 +917,7 @@ body { background: #0D2818; background-image: none; --text-muted: #E9E4D8; --tex
       else if (err.status === 400 && err.body && err.body.detail === 'dates') msg = 'Check the dates. The end date must be on or after the start date.';
       else if (err.status === 400 && err.body && err.body.error === 'invalid_image') msg = 'That photo could not be used. Try a JPG or PNG.';
       else if (err.status === 401) msg = 'Your session ended. Please sign in again.';
+      else if (err.status === 400 && err.body && err.body.detail === 'category_or_cta') msg = 'Choose a valid kind of offer, then try again.';
       else msg = 'Something went wrong and the changes were not saved. Check your connection and try again.';
       setNote(msg, true);
       toast(msg);
