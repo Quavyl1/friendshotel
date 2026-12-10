@@ -170,3 +170,19 @@ When a guest submits a reservation request through the **Reserve a Room** modal:
 This site also supports Netlify with pre-configured `netlify.toml`:
 1. Connect repository in [Netlify](https://app.netlify.com).
 2. Or drag-and-drop the unzipped project folder into [app.netlify.com/drop](https://app.netlify.com/drop).
+
+## Working on this repo (maintainers)
+
+Workspace snapshots drop `.git/config` and can leave a shallow clone. That removes the `origin` remote and hides older commits. Restore them with:
+
+```bash
+bash scripts/repo-setup.sh
+```
+
+To push, supply the GitHub token in the environment for that one run. It is never stored:
+
+```bash
+GITHUB_TOKEN=... bash scripts/push.sh
+```
+
+`push.sh` refuses to push unless `main` on origin is an ancestor of the current HEAD (fast-forward only).
