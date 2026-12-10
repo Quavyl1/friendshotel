@@ -1,7 +1,7 @@
 /* Staff sign-in for the dashboard (Supabase Auth, password sign-in).
    Only the publishable key is used here. The service-role key never reaches the browser.
    The session is kept in sessionStorage, so it ends when the browser tab closes.
-   Data is protected by the staff-bookings Edge Function, which checks the token and the staff role.
+   Data is protected by the offers Edge Function, which checks the token and the staff role.
    Hiding the page is not the security. The function is. */
 (function () {
   'use strict';
@@ -10,7 +10,6 @@
   var PUBLIC_KEY = 'sb_publishable_9XC2AmM-dhZzXn85c2Ae0A_NUWHOGt_';
   var STORE = 'fch_staff_session';
   var listeners = [];
-  var catalogue = null;
 
   function $(id) { return document.getElementById(id); }
   function read() { try { return JSON.parse(sessionStorage.getItem(STORE) || 'null'); } catch (e) { return null; } }
@@ -62,12 +61,11 @@
 
   function signOut() {
     write(null);
-    catalogue = null;
     emit();
   }
 
   // Calls a staff Edge Function with the signed-in token.
-  // 401 ends the session. 403 ends it only for staff-bookings, which the gate uses to spot non-staff accounts.
+  // 401 ends the session. 403 ends it only for the offers function, which the gate uses to spot non-staff accounts.
   function callFunction(fn, action, body) {
     return accessToken().then(function (tok) {
       if (!tok) {
@@ -81,7 +79,7 @@
         body: JSON.stringify(Object.assign({ action: action }, body || {}))
       }).then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (j) {
-          if (r.status === 401 || (r.status === 403 && fn === 'staff-bookings')) { write(null); emit(); }
+          if (r.status === 401 || (r.status === 403 && fn === 'offers')) { write(null); emit(); }
           if (!r.ok) {
             var err = new Error((j && j.error) || 'request_failed');
             err.status = r.status;
@@ -94,31 +92,30 @@
     });
   }
 
-  function call(action, body) { return callFunction('staff-bookings', action, body); }
+  function call(action, body) { return callFunction('offers', action, body); }
 
   // ── Gate ────────────────────────────────────────────────
   function lock(message) {
     document.body.classList.add('is-locked');
     if ($('signOutBtn')) $('signOutBtn').hidden = true;
     if ($('gatePassword')) $('gatePassword').value = '';
+    if (window.FCHReservations && window.FCHReservations.lock) window.FCHReservations.lock();
     if ($('gateError')) {
       $('gateError').textContent = message || '';
       $('gateError').hidden = !message;
     }
-    if (window.FCHReservations && window.FCHReservations.lock) window.FCHReservations.lock();
   }
 
   function unlock() {
     document.body.classList.remove('is-locked');
     if ($('gateError')) $('gateError').hidden = true;
     if ($('signOutBtn')) $('signOutBtn').hidden = false;
-    if (window.FCHReservations && window.FCHReservations.init) window.FCHReservations.init(catalogue);
+    if (window.FCHReservations && window.FCHReservations.init) window.FCHReservations.init();
   }
 
   // Confirms the session belongs to a staff member, then unlocks the page.
   function verify() {
-    return call('catalogue').then(function (data) {
-      catalogue = data;
+    return call('list').then(function () {
       unlock();
     }).catch(function (err) {
       if (err.status === 403) {
@@ -127,7 +124,7 @@
       } else if (err.status === 401) {
         lock('');
       } else {
-        lock('We could not reach the booking system. Refresh and try again.');
+        lock('We could not reach the server. Refresh and try again.');
       }
     });
   }
@@ -162,7 +159,7 @@
     if (read()) verify(); else lock('');
   }
 
-  window.FCHStaff = { call: call, callFunction: callFunction, signOut: signOut, catalogue: function () { return catalogue; } };
+  window.FCHStaff = { call: call, callFunction: callFunction, signOut: signOut };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();

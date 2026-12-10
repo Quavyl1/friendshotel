@@ -18,7 +18,7 @@
   const POLICIES = {
     privacy: {
       title: 'Privacy Policy',
-      html: `<h3>1. Who We Are</h3><p>Friends Countryside Hotel, 700m from Ng’iya Center, Wagwer Secondary School, Siaya County, Kenya. This policy explains how we handle personal data collected via this website and our WhatsApp channel.</p><h3>2. What We Collect</h3><p>When you submit a booking request or lead magnet form, we collect: your name, phone number, email address, stay dates, room preference, and any special requests you voluntarily provide.</p><h3>3. How We Use Your Data</h3><ul><li>To confirm and manage your room reservation</li><li>To send rates, packages, or guides you requested</li><li>To respond to your enquiries via WhatsApp or email</li><li>To improve our services and communications</li></ul><h3>4. Who We Share It With</h3><p>We do not sell, rent, or share your data with third parties for marketing. Data is shared only with service providers (WhatsApp, email) solely to fulfil your request.</p><h3>5. Data Retention</h3><p>Booking data is retained for up to 3 years for accounting and legal purposes. Email list data is retained until you unsubscribe.</p><h3>6. Your Rights</h3><p>You have the right to access, correct, or delete your personal data at any time. Email friendscountryside2025@gmail.com to exercise these rights.</p><h3>7. Cookies and Analytics</h3><p>Essential cookies keep the site working. Only if you click Accept analytics in the cookie banner do we measure visits with Google Analytics, using IP anonymisation. We do not use advertising cookies. You can change your choice any time with Cookie settings in the footer.</p><p><em>Last updated: October 2026</em></p>`
+      html: `<h3>1. Who We Are</h3><p>Friends Countryside Hotel, 700m from Ng’iya Market, Wagwer Secondary School, Siaya County, Kenya. This policy explains how we handle personal data collected via this website and our WhatsApp channel.</p><h3>2. What We Collect</h3><p>When you submit a booking request or lead magnet form, we collect: your name, phone number, email address, stay dates, room preference, and any special requests you voluntarily provide.</p><h3>3. How We Use Your Data</h3><ul><li>To confirm and manage your room reservation</li><li>To send rates, packages, or guides you requested</li><li>To respond to your enquiries via WhatsApp or email</li><li>To improve our services and communications</li></ul><h3>4. Who We Share It With</h3><p>We do not sell, rent, or share your data with third parties for marketing. Data is shared only with service providers (WhatsApp, email) solely to fulfil your request.</p><h3>5. Data Retention</h3><p>Booking data is retained for up to 3 years for accounting and legal purposes. Email list data is retained until you unsubscribe.</p><h3>6. Your Rights</h3><p>You have the right to access, correct, or delete your personal data at any time. Email friendscountryside2025@gmail.com to exercise these rights.</p><h3>7. Cookies and Analytics</h3><p>Essential cookies keep the site working. Only if you click Accept analytics in the cookie banner do we measure visits with Google Analytics, using IP anonymisation. We do not use advertising cookies. You can change your choice any time with Cookie settings in the footer.</p><p><em>Last updated: October 2026</em></p>`
     },
     terms: {
       title: 'Terms & Conditions',
@@ -82,7 +82,7 @@
     // Hamburger
     burger.addEventListener('click', () => toggleNav());
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') { closeNav(); closeModal(); closePolicy(); }
+      if (e.key === 'Escape') { closeNav(); closePolicy(); }
     });
 
     // Set close icons
@@ -111,72 +111,6 @@
     burger.classList.remove('open');
     burger.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
-  }
-
-  /* ── BOOKING MODAL ─────────────────────────────────────── */
-  function initModal() {
-    const ov = document.getElementById('modalOv');
-    if (!ov) return;
-    ov.addEventListener('click', e => { if (e.target === ov) closeModal(); });
-
-    const ci = document.getElementById('ci');
-    const co = document.getElementById('co');
-    if (ci && co) {
-      const today = new Date().toISOString().split('T')[0];
-      ci.min = today;
-      co.min = today;
-      ci.addEventListener('change', () => { co.min = ci.value; });
-    }
-
-    const form = document.getElementById('bookForm');
-    if (form) form.addEventListener('submit', submitBooking);
-  }
-
-  function openModal(room) {
-    const ov = document.getElementById('modalOv');
-    if (!ov) return;
-    ov.classList.add('open');
-    ov.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    if (room) {
-      const rt = document.getElementById('rt');
-      if (rt) rt.value = room;
-    }
-    setTimeout(() => {
-      const fn = document.getElementById('fn');
-      if (fn) fn.focus();
-    }, 100);
-  }
-
-  function closeModal() {
-    const ov = document.getElementById('modalOv');
-    if (!ov) return;
-    ov.classList.remove('open');
-    ov.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
-
-  function submitBooking(e) {
-    e.preventDefault();
-    const get = id => (document.getElementById(id) || {}).value || '';
-    const fn    = get('fn'), ln = get('ln'), ph = get('ph');
-    const ci    = get('ci'), co = get('co');
-    const rt    = get('rt') || 'Not specified';
-    const notes = get('notes') || 'None';
-    const msg = encodeURIComponent(
-      `Hello Friends Countryside Hotel!\n\nBooking Request:\nName: ${fn} ${ln}\nPhone: ${ph}\nRoom: ${rt}\nCheck-in: ${ci}\nCheck-out: ${co}\nRequests: ${notes}`
-    );
-    window.open(`https://wa.me/254708036877?text=${msg}`, '_blank');
-    const formWrap = document.getElementById('formWrap');
-    const success  = document.getElementById('fSuccess');
-    if (formWrap) formWrap.style.display = 'none';
-    if (success)  success.classList.add('show');
-    setTimeout(() => {
-      e.target.reset();
-      if (formWrap) formWrap.style.display = 'block';
-      if (success)  success.classList.remove('show');
-      closeModal();
-    }, 7000);
   }
 
   /* ── POLICY MODAL ──────────────────────────────────────── */
@@ -361,7 +295,6 @@
 
   /* ── EXPOSE GLOBALS ────────────────────────────────────── */
   window.FCH = {
-    openModal, closeModal,
     openPolicy, closePolicy,
     showToast, scrollTo,
     closeNav, IC, trackEvent,
@@ -372,7 +305,6 @@
     injectIcons();
     initProgress();
     initNav();
-    initModal();
     initPolicy();
     initReveal();
     initFAQ();

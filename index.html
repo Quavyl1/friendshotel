@@ -233,7 +233,7 @@
 
 <div class="nav-ov" id="navOv" role="dialog" aria-modal="true" aria-label="Site navigation">
   <a href="index.html" data-nav data-close-nav>Home</a><a href="rooms.html" data-nav data-close-nav>Rooms &amp; Airbnbs</a><a href="dining.html" data-nav data-close-nav>Signature Dining</a><a href="events.html" data-nav data-close-nav>Events &amp; Packages</a><a href="about.html" data-nav data-close-nav>About &amp; Values</a><a href="explore.html" data-nav data-close-nav>Explore Siaya</a><a href="contact.html" data-nav data-close-nav>Contact</a>
-  <a href="rooms.html" class="nav-ov-book" onclick="FCHBooking.open();FCH.closeNav();return false;">View rooms</a>
+  <a href="rooms.html" class="nav-ov-book" onclick="FCH.closeNav()">View rooms</a>
   <div class="nav-ov-sub">
     <button type="button" class="ft-linkbtn" onclick="FCH.openPolicy('privacy');FCH.closeNav();">Privacy</button>
     <button type="button" class="ft-linkbtn" onclick="FCH.openPolicy('terms');FCH.closeNav();">Terms</button>
@@ -261,7 +261,7 @@
       </nav>
       <div class="cnav-actions">
         <a class="btn btn-secondary btn-sm cnav-call" href="tel:+254708036877"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.07 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call</a>
-        <button type="button" class="btn btn-primary btn-sm cnav-book" onclick="FCHBooking.open()">Book a stay</button>
+        <a class="btn btn-primary btn-sm cnav-book" href="https://wa.me/254708036877?text=Hello%20Friends%20Countryside%20Hotel%21%20I%27d%20like%20to%20book%20a%20stay." target="_blank" rel="noopener">Book a stay</a>
         <button type="button" class="burger" id="burger" aria-label="Open navigation" aria-expanded="false" aria-controls="navOv"><span></span><span></span><span></span></button>
       </div>
     </div>
@@ -279,7 +279,7 @@
     <h1 class="hero-title">Where Friendship<br><em>Meets Nature.</em></h1>
     <p class="hero-sub">Garden rooms, farm-to-table dining, and event halls in Ng'iya, Siaya County.</p>
     <div class="hero-actions">
-      <button type="button" class="btn btn-primary" onclick="FCHBooking.open()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Book a stay</button>
+      <a class="btn btn-primary" href="https://wa.me/254708036877?text=Hello%20Friends%20Countryside%20Hotel%21%20I%27d%20like%20to%20book%20a%20stay." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Book a stay</a>
       <a class="btn btn-secondary btn-hero-secondary" href="rooms.html">Explore Rooms</a>
       <a class="hero-link" href="https://wa.me/254708036877?text=Hello!%20I%27d%20like%20to%20book%20at%20Friends%20Countryside%20Hotel." target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Book on WhatsApp</a>
     </div>
@@ -458,7 +458,7 @@
   <h2 class="cta-title rv" id="cta-h">Ready to escape to the countryside?</h2>
   <p class="cta-sub rv">Best rates when you book with us directly, no platform fees.</p>
   <div class="cta-btns rv">
-    <button type="button" class="btn btn-dark" onclick="FCHBooking.open()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Book a stay</button>
+    <a class="btn btn-dark" href="https://wa.me/254708036877?text=Hello%20Friends%20Countryside%20Hotel%21%20I%27d%20like%20to%20book%20a%20stay." target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Book a stay</a>
     <a class="btn btn-wa" href="https://wa.me/254708036877?text=Hello!%20I'd%20like%20to%20book." target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Chat on WhatsApp</a>
   </div>
 </section>
@@ -516,219 +516,6 @@
   </div>
 </footer>
 
-<!-- ============================================================
-     FRIENDS COUNTRYSIDE HOTEL — BOOKING MODAL
-     ============================================================
-     Drop this block in just before </body> on every page.
-     Requires: css/tokens.css and css/components.css already
-     loaded (for --accent, --ff-serif, .btn, .fin, etc.)
-
-     Trigger it from any CTA with:
-       <button type="button" onclick="FCHBooking.open()">Book a stay</button
-       <button type="button" onclick="FCHBooking.open('Deluxe Room')">Book Deluxe</button>
-
-     On submit this form:
-       1. POSTs the booking details to the booking-request Edge Function (Supabase).
-       2. The function stores the request as a pending hold and returns a reference.
-       3. Opens WhatsApp with a pre-filled message to the guest's own device.
-     ============================================================ -->
-
-<link rel="stylesheet" href="css/reserve.css?v=3.3">
-
-<div class="rsv-overlay" id="fchbOverlay" role="dialog" aria-modal="true" aria-labelledby="rsvTitle" aria-hidden="true">
-  <div class="rsv-modal">
-
-    <header class="rsv-head">
-      <button type="button" class="rsv-close" id="fchbClose" aria-label="Close booking form">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-      <div class="rsv-eyebrow"><span class="rsv-pulse" aria-hidden="true"></span>Reservations · Online</div>
-      <h2 class="rsv-title" id="rsvTitle">Reserve your stay</h2>
-      <div class="rsv-sub">Under a minute. We will be in touch to confirm.</div>
-      <div class="rsv-tabs" role="group" aria-label="Booking type">
-        <button type="button" class="rsv-tab" id="rsvTabHotel" aria-pressed="true">Hotel rooms</button>
-        <button type="button" class="rsv-tab" id="rsvTabAirbnb" aria-pressed="false">Airbnb booking</button>
-      </div>
-    </header>
-
-    <form id="fchbForm" class="rsv-form" novalidate>
-      <div class="rsv-body">
-
-        <!-- 01 ROOM -->
-        <section class="rsv-sec" aria-labelledby="rsvSec1">
-          <div class="rsv-sec-h"><span class="rsv-num">01</span><span id="rsvSec1">Choose a room</span></div>
-          <div class="rsv-rooms" id="fchbRooms" role="radiogroup" aria-label="Room type">
-            <button type="button" class="rsv-room" role="radio" aria-checked="false" data-room="Standard Room">
-              <span class="rsv-room-name">Standard Room</span>
-              <span class="rsv-room-rate">Ksh 1,000 – 1,500</span>
-              <span class="rsv-room-tick" aria-hidden="true">✓</span>
-            </button>
-            <button type="button" class="rsv-room" role="radio" aria-checked="false" data-room="Deluxe Room">
-              <span class="rsv-room-name">Deluxe Room</span>
-              <span class="rsv-room-rate">Ksh 2,000</span>
-              <span class="rsv-room-tick" aria-hidden="true">✓</span>
-            </button>
-            <button type="button" class="rsv-room" role="radio" aria-checked="false" data-room="Executive Suite">
-              <span class="rsv-room-name">Executive Suite</span>
-              <span class="rsv-room-rate">Ksh 3,000</span>
-              <span class="rsv-room-tick" aria-hidden="true">✓</span>
-            </button>
-            <button type="button" class="rsv-room" role="radio" aria-checked="false" data-room="Family Room">
-              <span class="rsv-room-name">Family Room</span>
-              <span class="rsv-room-rate">From Ksh 3,800</span>
-              <span class="rsv-room-tick" aria-hidden="true">✓</span>
-            </button>
-          </div>
-          <div class="rsv-rooms rsv-units" id="fchbUnits" role="radiogroup" aria-label="Airbnb unit" hidden>
-            <button type="button" class="rsv-room" role="radio" aria-checked="false" data-room="Studio Apartment">
-              <span class="rsv-room-name">Studio Apartment</span>
-              <span class="rsv-room-rate">Ksh 2,000 / day</span>
-              <span class="rsv-room-sub">Kitchenette · en-suite</span>
-              <span class="rsv-room-tick" aria-hidden="true">✓</span>
-            </button>
-            <button type="button" class="rsv-room" role="radio" aria-checked="false" data-room="One-Bedroom">
-              <span class="rsv-room-name">One-Bedroom</span>
-              <span class="rsv-room-rate">Ksh 3,000 / day</span>
-              <span class="rsv-room-sub">Private bedroom · full kitchen</span>
-              <span class="rsv-room-tick" aria-hidden="true">✓</span>
-            </button>
-            <button type="button" class="rsv-room" role="radio" aria-checked="false" data-room="Two-Bedroom">
-              <span class="rsv-room-name">Two-Bedroom</span>
-              <span class="rsv-room-rate">Ksh 4,000 / day</span>
-              <span class="rsv-room-sub">Family sitting area · dining</span>
-              <span class="rsv-room-tick" aria-hidden="true">✓</span>
-            </button>
-            <button type="button" class="rsv-room" role="radio" aria-checked="false" data-room="Three-Bedroom">
-              <span class="rsv-room-name">Three-Bedroom</span>
-              <span class="rsv-room-rate">Ksh 4,500 / day</span>
-              <span class="rsv-room-sub">Spacious lounge · balcony or garden</span>
-              <span class="rsv-room-tick" aria-hidden="true">✓</span>
-            </button>
-            <button type="button" class="rsv-room" role="radio" aria-checked="false" data-room="Five-Bedroom Villa">
-              <span class="rsv-room-name">Five-Bedroom Villa</span>
-              <span class="rsv-room-rate">Ksh 8,000 / day</span>
-              <span class="rsv-room-sub">Private compound · 10+ guests</span>
-              <span class="rsv-room-tick" aria-hidden="true">✓</span>
-            </button>
-          </div>
-          <div class="rsv-loc" id="fchbLocWrap" hidden>
-            <span class="rsv-lbl">Location</span>
-            <div class="rsv-chips" role="group" aria-label="Airbnb location">
-              <button type="button" class="rsv-chip" data-location="Siaya Town" aria-pressed="false">Siaya Town</button>
-              <button type="button" class="rsv-chip" data-location="Ng’iya Countryside" aria-pressed="false">Ng’iya Countryside</button>
-            </div>
-            <div class="rsv-err" aria-live="polite" id="err-location">Choose a location.</div>
-          </div>
-          <div class="rsv-err" aria-live="polite" id="err-room">Pick one to continue.</div>
-        </section>
-
-        <!-- 02 DATES -->
-        <section class="rsv-sec" aria-labelledby="rsvSec2">
-          <div class="rsv-sec-h"><span class="rsv-num">02</span><span id="rsvSec2">Dates</span><span class="rsv-nights" id="rsvNights" aria-live="polite"></span></div>
-          <div class="rsv-chips" role="group" aria-label="Quick dates">
-            <button type="button" class="rsv-chip" data-quick="tonight">Tonight</button>
-            <button type="button" class="rsv-chip" data-quick="tomorrow">Tomorrow</button>
-            <button type="button" class="rsv-chip" data-quick="weekend">This weekend</button>
-          </div>
-          <div class="rsv-row2">
-            <label class="rsv-field">
-              <span class="rsv-lbl">Check-in</span>
-              <input type="date" id="fchb-ci" required>
-            </label>
-            <label class="rsv-field">
-              <span class="rsv-lbl">Check-out</span>
-              <input type="date" id="fchb-co" required>
-            </label>
-          </div>
-          <div class="rsv-err" aria-live="polite" id="err-ci">Pick a check-in date from today onwards.</div>
-          <div class="rsv-err" aria-live="polite" id="err-co">Check-out must be at least one night after check-in.</div>
-        </section>
-
-        <!-- 03 GUESTS -->
-        <section class="rsv-sec" aria-labelledby="rsvSec3">
-          <div class="rsv-sec-h"><span class="rsv-num">03</span><span id="rsvSec3">Guests</span></div>
-          <div class="rsv-row2">
-            <div class="rsv-counter">
-              <span class="rsv-counter-l">Adults</span>
-              <div class="rsv-ctrl">
-                <button type="button" class="rsv-step" data-adj="adults" data-dir="-1" aria-label="Decrease adults">−</button>
-                <span class="rsv-val" id="fchb-adults-val" aria-live="polite">2</span>
-                <button type="button" class="rsv-step" data-adj="adults" data-dir="1" aria-label="Increase adults">+</button>
-              </div>
-            </div>
-            <div class="rsv-counter">
-              <span class="rsv-counter-l">Children<small>Under 13 stay free</small></span>
-              <div class="rsv-ctrl">
-                <button type="button" class="rsv-step" data-adj="children" data-dir="-1" aria-label="Decrease children">−</button>
-                <span class="rsv-val" id="fchb-children-val" aria-live="polite">0</span>
-                <button type="button" class="rsv-step" data-adj="children" data-dir="1" aria-label="Increase children">+</button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 04 YOU -->
-        <section class="rsv-sec" aria-labelledby="rsvSec4">
-          <div class="rsv-sec-h"><span class="rsv-num">04</span><span id="rsvSec4">Your details</span></div>
-          <label class="rsv-field">
-            <span class="rsv-lbl">Full name</span>
-            <input type="text" id="fchb-name" autocomplete="name" placeholder="Jane Akinyi">
-          </label>
-          <div class="rsv-err" aria-live="polite" id="err-name">Enter your name.</div>
-          <div class="rsv-row2">
-            <label class="rsv-field">
-              <span class="rsv-lbl">WhatsApp / phone</span>
-              <input type="tel" id="fchb-phone" autocomplete="tel" inputmode="tel" value="+254 " placeholder="+254 7XX XXX XXX">
-            </label>
-            <label class="rsv-field">
-              <span class="rsv-lbl">Email <em>optional</em></span>
-              <input type="email" spellcheck="false" id="fchb-email" autocomplete="email" inputmode="email" placeholder="jane@example.com">
-            </label>
-          </div>
-          <div class="rsv-err" aria-live="polite" id="err-phone">Enter a phone number we can reach on WhatsApp.</div>
-          <div class="rsv-err" aria-live="polite" id="err-email">That email doesn't look right.</div>
-
-          <button type="button" class="rsv-add" id="fchbAddReq" aria-expanded="false" aria-controls="fchb-requests-wrap">+ Add a special request</button>
-          <div class="rsv-fold" id="fchb-requests-wrap" hidden>
-            <label class="rsv-field">
-              <span class="rsv-lbl">Special requests</span>
-              <textarea id="fchb-requests" rows="2" placeholder="Early check-in, extra bed, dietary needs, airport pickup…"></textarea>
-            </label>
-          </div>
-        </section>
-
-      </div>
-
-      <footer class="rsv-foot">
-        <div class="rsv-sum" id="fchbSummary" aria-live="polite"></div>
-        <button type="submit" class="rsv-submit" id="fchbSubmit">
-          <span id="fchbSubmitLabel">Send request</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </button>
-        <div class="rsv-fine">Free cancellation up to 48 hours before check-in · Confirmed by our team</div>
-      </footer>
-    </form>
-
-    <div class="rsv-success" id="fchbSuccess" role="status">
-      <div class="rsv-ok" aria-hidden="true">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-      </div>
-      <h3 class="rsv-ok-title">Request received</h3>
-      <div class="rsv-ok-sub">Your request has gone to our WhatsApp desk. If WhatsApp didn't open, tap below to send it.</div>
-      <div class="rsv-ref" id="fchbRef"></div>
-      <div class="rsv-btns">
-        <a class="rsv-btn rsv-btn-wa" id="fchbWaBtn" target="_blank" rel="noopener">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          Send on WhatsApp
-        </a>
-        <button type="button" class="rsv-btn rsv-btn-ghost" id="fchbDone">Done</button>
-      </div>
-    </div>
-
-  </div>
-</div>
-
-<script src="js/reserve.js?v=3.4"></script>
 
 
 

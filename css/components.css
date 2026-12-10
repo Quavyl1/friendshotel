@@ -44,7 +44,6 @@
   transition: transform var(--dur-fast) var(--ease-out);
 }
 .cnav-links a:hover { color: var(--c-ivory); }
-.cnav-links a:hover::after, .cnav-links a.active::after { transform: scaleX(1); }
 .cnav-links a.active { color: var(--c-ivory); }
 .cnav-book {
   background: var(--accent); color: var(--c-green-900);
@@ -511,7 +510,6 @@
 /* ── BRAND LOGO ────────────────────────────────────────────── */
 .cnav-logo { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; }
 .cnav-logo-img { width: 40px; height: 40px; border-radius: 50%; object-fit: contain; flex-shrink: 0; background: rgba(3,12,6,.6); border: 1.5px solid var(--accent); }
-.cnav-logo-text { display: flex; flex-direction: column; line-height: 1.1; }
 .cnav-logo-title { font-family: var(--ff-serif); font-size: var(--step-1); font-weight: 700; color: var(--c-ivory); }
 .cnav-logo-sub { font-family: var(--ff-mono); font-size: .65rem; letter-spacing: .08em; text-transform: none; color: var(--accent); }
 
@@ -1589,19 +1587,17 @@ html { scroll-padding-top: 84px; }
 /* Hover for terracotta buttons: keep a visible change now that the base colour is darker */
 .btn-primary:hover, .btn-lime:hover, .cnav-book:hover, .ft-nl-btn:hover, .ft-nl2-form button:hover, .btn-dark:hover { background: #943F21 !important; }
 /* Dark sections: footer and the before-you-arrive panel use light text tokens */
-.footer, .ft-faq { --text-primary: #F6F0E3; --text-faint: rgba(246, 240, 227, 0.74); --text-muted: rgba(246, 240, 227, 0.86); }
 .footer .ft-hours, .footer .ft-addr, .ft-faq p, .ft-faq .faq-body, .ft-faq .faq-a p { color: rgba(246, 240, 227, 0.86) !important; }
 .page-hero .page-eyebrow, .hero-eyebrow, .page-eyebrow { color: #E8D6A8 !important; }
 /* CTA band is dark green: light gold */
 .cta-eyebrow { color: #E8D6A8 !important; }
 /* Modal bodies do not scroll the page behind them on touch devices */
-.rsv-body, .modal, .policy-body { overscroll-behavior: contain; }
+.modal, .policy-body { overscroll-behavior: contain; }
 /* Touch: no double-tap zoom delay on controls */
 a, button, label, summary, input, select, textarea { touch-action: manipulation; }
 /* v2.8 follow-up: contrast on dark hero, nav overlay, map pin and review stars */
 .hero .hero-eyebrow, .hero-eyebrow, .page-eyebrow { color: #E8D6A8 !important; }
 .nav-ov-book { color: #F0A588 !important; }
-.ft-map-pin { color: #FFFFFF !important; }
 .rating-num, .rating-stars, .rev-stars { color: #7A5A22 !important; }
 html body .nav-ov a.nav-ov-book, html body a.nav-ov-book { color: #F0A588 !important; }
 html body .ft-map-pin, html body a.ft-map-pin { color: #FFFFFF !important; }
@@ -1616,7 +1612,6 @@ button.ft-linkbtn { background: none; border: 0; padding: 0; margin: 0; cursor: 
   text-shadow: 0 1px 14px rgba(0, 0, 0, .45);
 }
 .page-hero .page-eyebrow, .about-hero .about-eyebrow, .hero-eyebrow { text-shadow: 0 1px 10px rgba(0, 0, 0, .4); }
-.page-hero .btn-primary, .hero .btn-primary { background: #AF4D2B !important; color: #FFFFFF !important; border-color: transparent !important; }
 .page-hero .btn-primary:hover, .hero .btn-primary:hover { background: #963F22 !important; }
 .page-hero .btn-secondary, .page-hero .btn-hero-secondary, .hero .btn-hero-secondary {
   background: rgba(4, 14, 8, .4) !important;
@@ -1625,7 +1620,6 @@ button.ft-linkbtn { background: none; border: 0; padding: 0; margin: 0; cursor: 
 }
 .menu-price { color: #9C3F20 !important; }
 .menu-note { color: #4E524B !important; }
-.rv-mini-stars { color: #9A6F1F !important; }
 /* ── Contrast pass (scan with animations off): gold text on light or green backgrounds ── */
 .rv-mini-stars { color: #8A6314 !important; }
 .about-eyebrow, .about-hero .about-eyebrow { color: #E8D6A8 !important; }
