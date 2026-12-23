@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /staff/
 
-Sitemap: https://friendscountryside.co.ke/sitemap.xml
+Sitemap: https://friendshotel.co.ke/sitemap.xml
