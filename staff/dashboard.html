@@ -424,6 +424,7 @@ body { background: #0D2818; background-image: none; --text-muted: #E9E4D8; --tex
     <span class="staff-logo-tag">Staff dashboard</span>
   </div>
   <div class="staff-topbar-right">
+    <a href="https://friendshotel.co.ke/staff/dashboard#offers" class="staff-btn staff-btn-ghost" id="offersGuestsLink" style="text-decoration:none">Offers &amp; guest check</a>
     <button type="button" class="staff-btn staff-btn-ghost" id="signOutBtn" hidden>Sign out</button>
     <a href="../index.html" style="font-size:.82rem;color:var(--text-muted);text-decoration:none">View site →</a>
   </div>
@@ -572,6 +573,11 @@ body { background: #0D2818; background-image: none; --text-muted: #E9E4D8; --tex
     t.addEventListener('click', function () { show(t.dataset.tab); });
   });
   if (location.hash === '#offers') show('offers');
+  // Follow the hash when a link to #offers or #bookings is clicked on this page.
+  window.addEventListener('hashchange', function () {
+    if (location.hash === '#offers') show('offers');
+    else if (location.hash === '#bookings') show('bookings');
+  });
 })();
 </script>
 <script src="./js/staff-bookings.js?v=2"></script>
