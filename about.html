@@ -27,7 +27,8 @@
 <title>About Us | Friends Countryside Hotel, Ng'iya Siaya</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,700;1,300;1,500;1,700&family=Outfit:wght@300;400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,700;1,300;1,500;1,700&family=Outfit:wght@300;400;500;600&family=DM+Mono:wght@400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,700;1,300;1,500;1,700&family=Outfit:wght@300;400;500;600&family=DM+Mono:wght@400&display=swap"></noscript>
 <link rel="stylesheet" href="css/tokens.css?v=2.6">
 <link rel="stylesheet" href="css/components.css?v=2.15">
 <link rel="stylesheet" href="css/footer-simple.css?v=1">
@@ -192,7 +193,7 @@
 
 <!-- HERO -->
 <section class="about-hero" aria-label="About Friends Countryside Hotel">
-  <img class="about-hero-bg" src="images/hero.webp" alt="Friends Countryside Hotel grounds" width="1400" height="933" fetchpriority="high">
+  <img class="about-hero-bg" src="images/hero.webp" srcset="images/hero-800.webp 800w, images/hero.webp 1196w" sizes="(max-width: 900px) 100vw, 1200px" alt="Friends Countryside Hotel grounds" width="1400" height="933" fetchpriority="high">
   <div class="about-hero-grad" aria-hidden="true"></div>
   <div class="about-hero-content">
     <p class="about-eyebrow">
@@ -219,7 +220,7 @@
         <p class="story-body">Our dining in nature celebrates both tradition and freshness: farm-to-table vegetables harvested straight from our gardens, authentic African and Continental dishes prepared with natural flavors, and outdoor dining surrounded by colorful blossoms and shaded greenery. Every meal is a reminder that friendship grows best where nature thrives.</p>
       </div>
       <div class="rv-r d2">
-        <img class="story-img" src="images/real-garden-sculpture.webp" alt="Friends Countryside Hotel gardens, mature jacaranda and cottages in Ng'iya" width="1200" height="1595" loading="lazy">
+        <img class="story-img" src="images/real-garden-sculpture.webp" srcset="images/real-garden-sculpture-800.webp 800w, images/real-garden-sculpture.webp 1203w" sizes="(max-width: 900px) 100vw, 1200px" alt="Friends Countryside Hotel gardens, mature jacaranda and cottages in Ng'iya" width="1200" height="1595" loading="lazy">
       </div>
     </div>
   </div>
@@ -329,7 +330,7 @@
 
       <div style="text-align:center">
         <div style="background:#FFFFFF;border:1px solid var(--border);border-radius:var(--r-m);padding:1.5rem;box-shadow:0 20px 48px rgba(3,12,6,.5)">
-          <img src="images/friends-flyer.webp" alt="Friends Countryside Hotel Official Brochure Flyer" width="853" height="1280" style="width:100%;max-width:340px;height:auto;border-radius:var(--r-s);margin:0 auto;display:block" loading="lazy">
+          <img src="images/friends-flyer.webp" srcset="images/friends-flyer-800.webp 800w, images/friends-flyer.webp 853w" sizes="(max-width: 900px) 100vw, 1200px" alt="Friends Countryside Hotel Official Brochure Flyer" width="853" height="1280" style="width:100%;max-width:340px;height:auto;border-radius:var(--r-s);margin:0 auto;display:block" loading="lazy">
           <p style="font-family:var(--ff-mono);font-size:var(--step--1);letter-spacing:.12em;text-transform:uppercase;color:#7A5A22;margin-top:1rem">Official 2026 Brochure</p>
         </div>
       </div>
@@ -528,7 +529,7 @@
        3. Opens WhatsApp with a pre-filled message to the guest's own device.
      ============================================================ -->
 
-<link rel="stylesheet" href="css/reserve.css?v=3.3">
+<link rel="stylesheet" href="css/reserve.css?v=3.4">
 
 <div class="rsv-overlay" id="fchbOverlay" role="dialog" aria-modal="true" aria-labelledby="rsvTitle" aria-hidden="true">
   <div class="rsv-modal">

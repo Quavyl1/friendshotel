@@ -160,7 +160,7 @@
   width: 100%; min-width: 0; padding: 12px 14px; border-radius: 10px;
   background: rgba(0, 0, 0, .28); color: var(--rsv-text);
   border: 1px solid rgba(246, 240, 227, .14);
-  font: 500 .95rem 'Outfit', sans-serif; outline: none; color-scheme: dark;
+  font: 500 1rem 'Outfit', sans-serif; outline: none; color-scheme: dark; /* 16px stops iOS zoom on focus */
   transition: border-color .2s, box-shadow .2s, background .2s;
   -webkit-appearance: none; appearance: none;
 }
